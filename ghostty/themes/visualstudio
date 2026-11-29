@@ -1,0 +1,23 @@
+# Sinh từ lua/theme/palettes/visualstudio.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+background = #1e1e1e
+foreground = #dcdcdc
+cursor-color = #dcdcdc
+cursor-text = #1e1e1e
+selection-background = #264f78
+selection-foreground = cell-foreground
+palette = 0=#1e1e1e
+palette = 1=#f44747
+palette = 2=#57a64a
+palette = 3=#dcdcaa
+palette = 4=#569cd6
+palette = 5=#d8a0df
+palette = 6=#4ec9b0
+palette = 7=#dcdcdc
+palette = 8=#808080
+palette = 9=#f44747
+palette = 10=#57a64a
+palette = 11=#dcdcaa
+palette = 12=#569cd6
+palette = 13=#d8a0df
+palette = 14=#4ec9b0
+palette = 15=#f1f1f1

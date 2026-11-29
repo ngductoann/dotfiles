@@ -1,0 +1,4 @@
+# Style của config: tab, dòng tới 140, hàm ngắn giữ 1 dòng (function() ... end)
+indent_type = "Tabs"
+column_width = 140
+collapse_simple_statement = "FunctionOnly"

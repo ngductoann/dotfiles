@@ -1,0 +1,23 @@
+# Sinh từ lua/theme/palettes/vscode.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+background = #121314
+foreground = #bbbebf
+cursor-color = #bbbebf
+cursor-text = #121314
+selection-background = #245c73
+selection-foreground = cell-foreground
+palette = 0=#121314
+palette = 1=#f48771
+palette = 2=#72c892
+palette = 3=#e5ba7d
+palette = 4=#569cd6
+palette = 5=#d2a8ff
+palette = 6=#4ec9b0
+palette = 7=#bbbebf
+palette = 8=#8b949e
+palette = 9=#f48771
+palette = 10=#72c892
+palette = 11=#e5ba7d
+palette = 12=#569cd6
+palette = 13=#d2a8ff
+palette = 14=#4ec9b0
+palette = 15=#ededed

@@ -1,0 +1,43 @@
+# Ghostty — tương đương alacritty/alacritty.toml, thêm ligature.
+# Symlink: ~/.config/ghostty/config -> ~/.config/nvim/ghostty/config
+
+# Giữ xterm-256color như Alacritty: ssh vào máy không có terminfo "xterm-ghostty" vẫn chạy.
+# tmux bù RGB/undercurl/sync qua terminal-features.
+term = xterm-256color
+
+# --- Font + ligature -------------------------------------------------------
+font-family = IosevkaTerm Nerd Font
+font-size = 12
+# Ghostty bật sẵn calt/liga; ghi rõ để không phụ thuộc mặc định.
+# Muốn tắt: đổi thành -calt / -liga.
+font-feature = +calt
+font-feature = +liga
+
+# --- Cửa sổ ----------------------------------------------------------------
+window-padding-x = 0
+window-padding-y = 0
+window-padding-balance = true
+window-decoration = auto
+confirm-close-surface = false
+
+# --- Cursor ----------------------------------------------------------------
+cursor-style = block
+cursor-style-blink = false
+# shell integration mặc định đổi cursor thành thanh dọc ở prompt; giữ block như Alacritty.
+shell-integration-features = no-cursor
+
+# --- Chuột / clipboard -----------------------------------------------------
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+# OSC52 đọc + ghi (= osc52 = "CopyPaste")
+clipboard-read = allow
+clipboard-write = allow
+
+# --- Phím ------------------------------------------------------------------
+keybind = shift+enter=text:\x1b\r
+keybind = ctrl+shift+t=toggle_fullscreen
+keybind = ctrl+shift+n=new_window
+
+# --- Màu: ghostty/themes/<tên>, sinh từ palette nvim bởi scripts/themes.lua ---
+# Đổi theme cho cả nvim + alacritty + ghostty + tmux: ~/.config/nvim/scripts/link-dotfiles.sh <tên>
+theme = onedark

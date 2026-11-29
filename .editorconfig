@@ -1,0 +1,74 @@
+# Khớp stylua.toml: Lua dùng tab, dòng tới 140
+# Lưu ý: shfmt, prettier, ruff... cũng đọc file này (max_line_length => printWidth của prettier)
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.lua]
+indent_style = tab
+indent_size = 4
+max_line_length = 140
+
+# C / C++ (clang-format vẫn ưu tiên .clang-format nếu có)
+[*.{c,h,cc,cpp,cxx,hh,hpp,hxx,ino}]
+indent_style = space
+indent_size = 4
+
+# Java / Kotlin
+[*.{java,kt,kts,gradle}]
+indent_style = space
+indent_size = 4
+
+# Rust: theo rustfmt
+[*.rs]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+# Go: gofmt bắt buộc tab
+[{*.go,go.mod,go.sum,go.work}]
+indent_style = tab
+indent_size = 4
+
+# Python: PEP 8 / ruff
+[*.{py,pyi}]
+indent_style = space
+indent_size = 4
+max_line_length = 88
+
+# Web: JS/TS, HTML, CSS
+[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,svelte,html,css,scss,sass,less}]
+indent_style = space
+indent_size = 2
+
+# Data / config
+[*.{json,jsonc,json5,scm,yml,yaml,toml,xml}]
+indent_style = space
+indent_size = 2
+
+# Shell (shfmt đọc indent_style/indent_size)
+[*.{sh,bash,zsh}]
+indent_style = space
+indent_size = 2
+
+[{tmux.conf,*.tmux}]
+indent_style = space
+indent_size = 2
+
+# Makefile bắt buộc tab
+[{Makefile,makefile,GNUmakefile,*.mk}]
+indent_style = tab
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
+indent_size = 2
+
+[*.{bat,cmd,ps1}]
+end_of_line = crlf

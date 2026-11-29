@@ -1,0 +1,45 @@
+# Sinh từ lua/theme/palettes/visualstudio.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+[colors.primary]
+background = "#1e1e1e"
+foreground = "#dcdcdc"
+
+[colors.cursor]
+text = "#1e1e1e"
+cursor = "#dcdcdc"
+
+[colors.selection]
+text = "CellForeground"
+background = "#264f78"
+
+[colors.normal]
+black   = "#1e1e1e"
+red     = "#f44747"
+green   = "#57a64a"
+yellow  = "#dcdcaa"
+blue    = "#569cd6"
+magenta = "#d8a0df"
+cyan    = "#4ec9b0"
+white   = "#dcdcdc"
+
+[colors.bright]
+black   = "#808080"
+red     = "#f44747"
+green   = "#57a64a"
+yellow  = "#dcdcaa"
+blue    = "#569cd6"
+magenta = "#d8a0df"
+cyan    = "#4ec9b0"
+white   = "#f1f1f1"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "#e8e8e8", background = "#653306" }
+focused_match = { foreground = "#1e1e1e", background = "#e8a33d" }
+
+[colors.hints]
+start = { foreground = "#1e1e1e", background = "#dcdcaa" }
+end = { foreground = "#57a64a", background = "#3f3f46" }
+
+[colors.footer_bar]
+foreground = "#dcdcdc"
+background = "#3f3f46"
