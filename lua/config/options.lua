@@ -20,10 +20,25 @@ o.list = true
 o.listchars = { tab = "│ ", nbsp = "␣" }
 o.fillchars = { eob = " ", diff = "╱" }
 if vim.fn.exists("+winborder") == 1 then
-	o.winborder = "rounded" -- nvim 0.11+
+	-- Viền phẳng (dấu cách cùng nền float) như mini.pick/oil: hover, signature, diagnostic... cùng một kiểu
+	o.winborder = "solid" -- nvim 0.11+
 end
+-- Con trỏ cùng màu khối mode của statusline (group Cursor<Mode> ở lua/theme/highlights.lua; qua tmux cần ccolour)
+o.guicursor = table.concat({
+	"n-o-sm:block-CursorNormal",
+	"v-ve:block-CursorVisual",
+	"c:block-CursorCommand",
+	"ci:ver25-CursorCommand",
+	"i:ver25-CursorInsert",
+	"r-cr:hor20-CursorReplace",
+	"t:block-blinkon500-blinkoff500-TermCursor",
+}, ",")
+-- Dòng wrap (markdown/text, hoặc :set wrap): thụt theo indent, có dấu ↪
+o.breakindent = true
+o.showbreak = "↪ "
 o.pumheight = 10
-o.shortmess:append({ I = true, c = true, C = true, W = true })
+-- S: số kết quả tìm hiện ở statusline (plugins/mini-statusline.lua), không qua message
+o.shortmess:append({ I = true, c = true, C = true, W = true, S = true })
 
 -- Soạn thảo
 o.expandtab = true
@@ -68,7 +83,8 @@ o.numberwidth = 2 -- số dòng chỉ rộng bằng số chữ số cần thiế
 o.foldlevel = 99
 o.foldlevelstart = 99
 o.foldenable = true
-o.foldtext = "" -- native (nvim 0.10+): giữ nguyên màu syntax của dòng đầu
+-- Dòng đầu giữ màu Tree-sitter + chip số dòng (config/ui.lua)
+o.foldtext = "v:lua.require'config.ui'.foldtext()"
 o.fillchars:append({ fold = " " })
 
 o.showtabline = 0 -- tự bật khi >= 2 buffer/tab (plugins/mini-tabline.lua)

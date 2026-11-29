@@ -12,16 +12,26 @@ else
 	au("TextYankPost", { callback = function() (vim.hl or vim.highlight).on_yank() end })
 end
 
--- Chỉ tô dòng con trỏ và dùng số dòng tương đối ở split đang focus.
+-- Chỉ tô dòng con trỏ và dùng số dòng tương đối ở split đang focus; split file không focus nền tối nhẹ
+-- (namespace user_inactive, màu ở theme/highlights.lua M.inactive).
 -- Bỏ qua float. Tắt bằng :setlocal => giá trị global của cửa sổ giữ lựa chọn gốc (`vim.go`).
+local inactive_ns = require("theme").inactive_ns
 local function is_float() return vim.api.nvim_win_get_config(0).relative ~= "" end
 local function leave()
 	local wo = vim.wo[0][0]
 	vim.w.user_ui = { cul = wo.cursorline, rnu = wo.relativenumber, buf = vim.api.nvim_get_current_buf() }
 	wo.cursorline, wo.relativenumber = false, false
+	if vim.bo.buftype == "" then
+		vim.api.nvim_win_set_hl_ns(0, inactive_ns)
+		vim.w.user_inactive = true
+	end
 end
 local function restore(saved)
 	local wo = vim.wo[0][0]
+	if vim.w.user_inactive then -- đổi ns => vẽ lại cả cửa sổ: chỉ khi đã gắn
+		vim.api.nvim_win_set_hl_ns(0, 0)
+		vim.w.user_inactive = nil
+	end
 	if saved and saved.buf == vim.api.nvim_get_current_buf() then
 		wo.cursorline, wo.relativenumber = saved.cul, saved.rnu
 	elseif vim.bo.buftype == "" and not wo.cursorline and not wo.relativenumber then
@@ -56,6 +66,43 @@ au("BufWinEnter", {
 			leave()
 		end
 	end,
+})
+
+-- Số dòng hiện tại cùng màu khối mode của statusline (group CursorLineNr<Mode> ở theme/highlights.lua).
+-- Chỉ đổi link khi nhóm mode đổi (đổi highlight => vẽ lại toàn màn hình).
+-- Cùng bảng mode của mini.statusline (terminal/r/! => Other)
+local MODE_HL = {
+	n = "Normal",
+	i = "Insert",
+	v = "Visual",
+	V = "Visual",
+	["\22"] = "Visual",
+	s = "Visual",
+	S = "Visual",
+	["\19"] = "Visual",
+	R = "Replace",
+	c = "Command",
+}
+local mode_hl
+local function mode_color()
+	local m = MODE_HL[vim.api.nvim_get_mode().mode:sub(1, 1)] or "Other"
+	if m ~= mode_hl then
+		mode_hl = m
+		vim.api.nvim_set_hl(0, "CursorLineNr", { link = "CursorLineNr" .. m })
+	end
+end
+au("ModeChanged", { callback = mode_color })
+au("ColorScheme", {
+	callback = function()
+		mode_hl = nil -- theme vừa đặt lại CursorLineNr
+		mode_color()
+	end,
+})
+
+-- Văn bản: ngắt dòng mềm (showbreak/breakindent ở config/options.lua)
+au("FileType", {
+	pattern = { "markdown", "text" },
+	callback = function() vim.opt_local.wrap = true end,
 })
 
 -- Nhớ vị trí con trỏ

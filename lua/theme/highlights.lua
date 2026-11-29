@@ -50,7 +50,9 @@ function M.custom(c, hl)
 	end
 	g.DiagnosticVirtualTextMore = { fg = c.fg_muted }
 	g.DiagnosticFloatSource = { fg = c.fg_muted }
-	g.DiagnosticFloatTitle = { fg = c.accent, bg = float_bg, bold = true }
+	-- Tiêu đề float dùng chung: diagnostic, hover, signature (config/ui.lua)
+	g.FloatTitle = { fg = c.accent, bg = float_bg, bold = true }
+	g.DiagnosticFloatTitle = "FloatTitle"
 	-- Tag nguồn [LSP] [SNIP]... (plugins/blink.lua): mỗi nguồn một màu, nguồn lạ => BlinkCmpSource mờ
 	g.BlinkCmpSourceLSP = { fg = c.accent }
 	g.BlinkCmpSourceSNIP = "Macro" -- cùng màu kind snip
@@ -93,7 +95,86 @@ function M.custom(c, hl)
 	for name, color in pairs(sev) do
 		g["DiagnosticSign" .. name] = chip(color, c.bg)
 	end
+
+	-- Màu mode (config/autocmds.lua, guicursor ở config/options.lua): số dòng hiện tại + con trỏ cùng màu khối mode của statusline. Theme không có
+	-- MiniStatuslineMode* (vd. link mặc định của mini sang Cursor/Diff*) => màu vai trò mode_*.
+	local mode_role = {
+		Normal = c.mode_normal,
+		Insert = c.info,
+		Visual = c.mode_visual,
+		Replace = c.mode_replace,
+		Command = c.mode_command,
+		Other = c.hint,
+	}
+	local visual
+	for mode, fallback in pairs(mode_role) do
+		local color = hex(hl("MiniStatuslineMode" .. mode).bg) or fallback
+		g["CursorLineNr" .. mode] = { fg = color, bold = true }
+		g["Cursor" .. mode] = { fg = c.bg, bg = color }
+		if mode == "Visual" then
+			visual = color
+		end
+	end
+	-- Vùng chọn nhuộm màu mode visual (cùng tông con trỏ/số dòng/khối mode), chữ giữ màu syntax
+	g.Visual = { bg = blend(visual, c.bg, 0.22) }
+	g.VisualNOS = { bg = blend(visual, c.bg, 0.14) }
+	-- Tìm kiếm: mọi kết quả = nền nhạt (chữ giữ màu syntax), kết quả đang đứng = chip đậm.
+	-- IncSearch cũng là màu yank/paste (vim.hl.hl_op) => cùng một "đang chọn".
+	g.Search = { bg = blend(c.cursearch, c.bg, 0.25) }
+	g.CurSearch = { fg = c.bg, bg = c.cursearch, bold = true }
+	g.IncSearch = "CurSearch"
+	-- Inlay hint (<leader>uh): chip mờ nghiêng, cùng kiểu chip diagnostic => tách khỏi code
+	g.LspInlayHint = { fg = c.fg_muted, bg = blend(c.fg_muted, c.bg, 0.12), italic = true }
+	-- Fold đóng (config/ui.lua foldtext): dòng đầu giữ màu syntax, không nền; chip số dòng cuối dòng
+	g.Folded = { fg = c.fg_muted }
+	g.UserFoldCount = { fg = c.fg_muted, bg = blend(c.fg_muted, c.bg, 0.15), italic = true }
+	g.CursorLineNr = "CursorLineNrNormal"
+
+	-- Chữ: comment nghiêng, keyword điều khiển đậm => phân cấp bằng kiểu chữ, không thêm màu
+	g.Comment = vim.tbl_extend("force", hl("Comment"), { italic = true })
+	local keyword = hl("Keyword")
+	for _, name in ipairs({ "@keyword.return", "@keyword.conditional", "@keyword.repeat", "@keyword.exception" }) do
+		local spec = hl(name)
+		g[name] = vim.tbl_extend("force", next(spec) and spec or keyword, { bold = true })
+	end
+	-- Bớt màu: biến chữ thường, dấu câu mờ => màu chỉ còn cho keyword/function/string/type
+	g["@variable"] = { fg = c.fg }
+	g["@lsp.type.variable"] = "@variable"
+	g["@punctuation.bracket"] = { fg = c.comment }
+	g["@punctuation.delimiter"] = { fg = c.fg_muted }
+	-- Ngoặc khớp: gạch chân đậm thay vì khối nền
+	g.MatchParen = { fg = c.accent, bold = true, underline = true }
+
+	-- Winbar (config/winbar.lua, chỉ khi có >= 2 split file): split đang focus chữ sáng, split khác mờ
+	g.WinBar = { fg = c.fg_secondary, bg = c.bg, bold = true }
+	g.WinBarNC = { fg = c.fg_muted, bg = c.bg }
+	-- Starter (plugins/mini-starter.lua): tiêu đề accent, dòng phụ mờ, phím tắt = chữ đầu màu accent
+	-- Logo: gradient accent → hint từ trên xuống
+	for i = 1, 6 do
+		g["MiniStarterArt" .. i] = { fg = blend(c.accent, c.hint, 1 - (i - 1) / 5) }
+	end
+	g.MiniStarterTitle = { fg = c.fg_emphasis, bold = true }
+	g.MiniStarterHeader = { fg = c.fg_muted }
+	g.MiniStarterSection = { fg = c.accent, bold = true }
+	g.MiniStarterItem = { fg = c.fg_secondary }
+	g.MiniStarterItemPrefix = { fg = c.accent, bold = true }
+	g.MiniStarterItemBullet = { fg = c.fg_faint }
+	g.MiniStarterCurrent = { fg = c.fg_emphasis, bold = true }
+	g.MiniStarterQuery = { fg = c.warn, bold = true }
+	g.MiniStarterInactive = { fg = c.fg_faint }
+	g.MiniStarterDir = { fg = c.fg_muted }
+	g.MiniStarterFooter = { fg = c.fg_faint }
 	return g
+end
+
+-- Nền split file không focus (namespace riêng, gắn từng cửa sổ ở config/autocmds.lua): pha nhẹ về phía nền
+-- popup. Không dùng NormalNC global: nó tô cả float không focus (hover, notify, preview picker).
+function M.inactive(c)
+	local bg = require("theme").blend(c.bg_menu, c.bg, 0.5)
+	return {
+		Normal = { fg = c.fg, bg = bg },
+		WinBarNC = { fg = c.fg_muted, bg = bg },
+	}
 end
 
 return M

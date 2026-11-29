@@ -63,7 +63,9 @@ end
 -- Cột phải cao hết màn hình (outline). Màn hình hẹp thì về panel.
 local function side()
 	local W, H, top = screen()
-	if W < 120 then return panel() end
+	if W < 120 then
+		return panel()
+	end
 	return {
 		anchor = "NE",
 		width = size(W, 0.33, 40, 64),
@@ -89,7 +91,9 @@ end
 -- Vị trí con trỏ chụp lúc mở (khi picker mở, con trỏ đã nằm trong picker).
 local function at_cursor(width)
 	local pos = vim.fn.screenpos(0, vim.fn.line("."), vim.fn.col("."))
-	if pos.row == 0 then return palette(0.4, 50, 80, 16) end -- con trỏ ngoài màn hình
+	if pos.row == 0 then -- con trỏ ngoài màn hình
+		return palette(0.4, 50, 80, 16)
+	end
 	return function()
 		local W, H, top = screen()
 		local w = clamp(width or 50, math.min(50, W - BORDER), W - BORDER)
@@ -146,7 +150,9 @@ local layout_of = {
 
 local function layout_for(name, local_opts)
 	local l = layout_of[name] or "files"
-	if type(l) == "function" then l = l(local_opts) end
+	if type(l) == "function" then
+		l = l(local_opts)
+	end
 	return layouts[l]
 end
 
@@ -173,7 +179,9 @@ local prefix_hl -- định nghĩa MiniPickPromptPrefix của theme, để trả 
 local busy_shown = false
 
 local function set_busy(busy)
-	if busy == busy_shown then return end
+	if busy == busy_shown then
+		return
+	end
 	busy_shown = busy
 	if busy then
 		local get = function(name) return vim.api.nvim_get_hl(0, { name = name, link = false }) end
@@ -189,7 +197,9 @@ local function flat_hl()
 	busy_shown = false
 	prefix_hl = vim.api.nvim_get_hl(0, { name = "MiniPickPromptPrefix" }) -- giữ dạng link nếu có
 	prefix_hl.default = nil -- default=true thì set_hl không ghi đè được bản busy
-	if vim.tbl_isempty(prefix_hl) then prefix_hl = { link = "MiniPickPrompt" } end
+	if vim.tbl_isempty(prefix_hl) then
+		prefix_hl = { link = "MiniPickPrompt" }
+	end
 	vim.api.nvim_set_hl(0, "MiniPickBorder", { link = "MiniPickNormal" })
 	vim.api.nvim_set_hl(0, "MiniPickBorderBusy", { link = "MiniPickNormal" })
 end
@@ -202,7 +212,9 @@ local function flat_setup()
 		group = g,
 		pattern = "winhighlight",
 		callback = function()
-			if vim.bo.filetype ~= "minipick" then return end
+			if vim.bo.filetype ~= "minipick" then
+				return
+			end
 			set_busy(vim.v.option_new:find("FloatBorder:MiniPickBorderBusy", 1, true) ~= nil)
 		end,
 	})

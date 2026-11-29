@@ -20,6 +20,8 @@
 local M = {}
 
 M.config = { colors = {}, palettes = {}, highlights = {} }
+-- Namespace nền split file không focus (gắn từng cửa sổ ở config/autocmds.lua, màu ở highlights.lua M.inactive)
+M.inactive_ns = vim.api.nvim_create_namespace("user_inactive")
 
 -- Pha màu: a*t + b*(1-t) (hex "#rrggbb")
 function M.blend(a, b, t)
@@ -145,7 +147,7 @@ function M.load(palette)
 		user = user(c)
 	end
 	user = user or {}
-	local set = function(group, spec) vim.api.nvim_set_hl(0, group, type(spec) == "string" and { link = spec } or spec) end
+	local set = function(group, spec, ns) vim.api.nvim_set_hl(ns or 0, group, type(spec) == "string" and { link = spec } or spec) end
 
 	local groups = vim.api.nvim_get_runtime_file(("lua/theme/groups/%s.lua"):format(palette), false)[1]
 	if not groups then
@@ -161,6 +163,9 @@ function M.load(palette)
 	end
 	for group, spec in pairs(user) do
 		set(group, spec)
+	end
+	for group, spec in pairs(theme.inactive(c)) do
+		set(group, spec, M.inactive_ns)
 	end
 end
 

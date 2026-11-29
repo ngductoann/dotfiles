@@ -37,7 +37,7 @@ local function neotest()
 		status = { virtual_text = true, signs = true },
 		output = { open_on_run = false }, -- xem output lỗi: <leader>to
 		quickfix = { open = false },
-		floating = { border = "rounded" },
+		floating = { border = "solid" },
 		icons = { passed = "✓", failed = "✗", running = "⟳", skipped = "○", unknown = "?" },
 	})
 	return neotest_mod

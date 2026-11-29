@@ -9,6 +9,7 @@
 --   vim.pack (*)                   mọi plugins/*.lua    (0.12+)
 -- Kiểm tra nhanh sau khi update: scripts/check.sh
 -- queries/{ecma,typescript}/injections.scm: bỏ pattern của các parser chưa cài để giảm thời gian compile.
+vim.g.user_start_ns = vim.uv.hrtime() -- footer starter (plugins/mini-starter.lua)
 vim.loader.enable() -- cache bytecode Lua, giảm thời gian require
 
 vim.g.mapleader = " "
@@ -35,6 +36,8 @@ end
 require("config.options")
 require("config.keymaps")
 require("config.autocmds")
+require("config.winbar")
+require("config.ui")
 
 -- nvim < 0.12 (vd server qua SSH): chưa có vim.pack => chỉ dùng phần native ở trên
 if vim.fn.has("nvim-0.12") == 0 then

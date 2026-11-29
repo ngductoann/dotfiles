@@ -110,7 +110,9 @@ api.nvim_create_autocmd({ "CursorMoved", "BufEnter", "ModeChanged" }, {
 })
 api.nvim_create_autocmd("BufWipeout", {
 	group = aug,
-	callback = function(ev) store[ev.buf], index[ev.buf], drawn[ev.buf] = nil, nil, nil end,
+	callback = function(ev)
+		store[ev.buf], index[ev.buf], drawn[ev.buf] = nil, nil, nil
+	end,
 })
 
 -- ─── Config ──────────────────────────────────────────────────────────────────
@@ -130,7 +132,7 @@ vim.diagnostic.config({
 	underline = { severity = { min = vim.diagnostic.severity.WARN } },
 	update_in_insert = false,
 	float = {
-		border = "rounded",
+		border = "solid",
 		title = { { " Diagnostics ", "DiagnosticFloatTitle" } },
 		title_pos = "left",
 		header = "",

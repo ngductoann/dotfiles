@@ -83,6 +83,8 @@ MS.setup({
 				"%=",
 				{ hl = "MiniStatuslineFilename", strings = { diagnostics() } },
 				{ hl = "MiniStatuslineFilename", strings = { lsp() } },
+				-- [3/12] khi đang highlight kết quả tìm (shortmess+=S: không lặp lại ở message)
+				{ hl = "MiniStatuslineFilename", strings = { MS.section_searchcount({ trunc_width = 75 }) } },
 				{ hl = "MiniStatuslineFileinfo", strings = { MS.section_fileinfo({ trunc_width = math.huge }) } },
 				{ hl = mode_hl, strings = { "%l:%v" } },
 			})

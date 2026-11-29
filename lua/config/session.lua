@@ -2,11 +2,15 @@
 -- Tự ghi lại session khi thoát nếu đã lưu/mở session đó trước.
 local M = {}
 
+local dir = vim.fn.stdpath("data") .. "/session"
 local function name() return (vim.fn.getcwd():gsub("[/\\:]", "_")) .. ".vim" end
+
+-- Có session cho cwd chưa (không cần setup mini.sessions: starter gọi lúc khởi động)
+function M.exists() return vim.uv.fs_stat(dir .. "/" .. name()) ~= nil end
 
 function M.setup()
 	if not _G.MiniSessions then
-		vim.fn.mkdir(vim.fn.stdpath("data") .. "/session", "p")
+		vim.fn.mkdir(dir, "p")
 		require("mini.sessions").setup({ autoread = false, autowrite = true, verbose = { write = false } })
 	end
 end
