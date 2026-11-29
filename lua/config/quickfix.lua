@@ -375,6 +375,7 @@ api.nvim_create_autocmd("BufWinEnter", {
 		local wo = vim.wo[win][0]
 		wo.number, wo.relativenumber, wo.signcolumn, wo.statuscolumn = false, false, "no", ""
 		wo.wrap, wo.list, wo.cursorline, wo.winfixheight = false, false, true, true
+		wo.cursorlineopt = "both"
 		wo.winbar = "%!v:lua.require'config.quickfix'.winbar()"
 		wo.winhighlight = "WinBar:QfWinBar,WinBarNC:QfWinBar"
 		-- :copen không có botright => vẫn đưa quickfix xuống đáy, rộng hết màn hình

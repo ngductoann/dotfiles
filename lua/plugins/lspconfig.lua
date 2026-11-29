@@ -49,8 +49,7 @@ local function pick_items(items, title)
 		local text = ("%s│%d│%d│ %s"):format(rel, it.lnum, it.col, vim.trim(it.text or ""))
 		return { text = text, path = path, lnum = it.lnum, col = it.col }
 	end, items)
-	-- layout "lsp": khung rộng + preview cạnh bên như các picker LSP khác
-	MiniPick.start(P.with_layout("lsp", { source = { name = ("%s (%d)"):format(title, #list), items = list } }))
+	MiniPick.start(P.with_layout("lsp", { source = { name = title, items = list } }))
 end
 
 -- Nhảy qua LSP: 1 kết quả => nhảy thẳng, nhiều => mini.pick (thay quickfix mặc định).

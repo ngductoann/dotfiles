@@ -35,12 +35,21 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 -- Git signs: setup khi mở file đầu tiên (gitsigns tự attach mọi buffer đã load)
 local function gitsigns_setup()
 	vim.cmd.packadd({ "gitsigns.nvim", bang = true }) -- packadd!: chỉ thêm rtp, bỏ setup() mặc định
-	require("gitsigns").setup({
-		-- Không vẽ cột sign riêng: trạng thái git thể hiện bằng màu số dòng
+	local gs = require("gitsigns")
+	local signs = {
+		add = { text = "▏" },
+		change = { text = "▏" },
+		delete = { text = "▏" },
+		topdelete = { text = "▏" },
+		changedelete = { text = "▏" },
+		untracked = { text = "▏" },
+	}
+	gs.setup({
+		signs = signs,
+		signs_staged = signs,
 		signcolumn = false,
-		numhl = true,
+		numhl = false,
 		on_attach = function(buf)
-			local gs = require("gitsigns")
 			local function m(mode, l, r, desc) map(mode, l, r, { buffer = buf, desc = desc }) end
 			m("n", "]h", function() gs.nav_hunk("next") end, "Next hunk")
 			m("n", "[h", function() gs.nav_hunk("prev") end, "Prev hunk")
@@ -54,6 +63,8 @@ local function gitsigns_setup()
 			m("n", "<leader>gd", function() diff_toggle(gs) end, "Diff this (toggle)")
 		end,
 	})
+	-- Bật renderer statuscolumn trước khi Gitsigns cập nhật hunk lần đầu.
+	gs.statuscolumn(0, 1)
 end
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 	group = vim.api.nvim_create_augroup("user_gitsigns", { clear = true }),

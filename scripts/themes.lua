@@ -38,7 +38,7 @@ cursor = "${fg}"
 
 [colors.selection]
 text = "CellForeground"
-background = "${bg_visual}"
+background = "${bg_selection}"
 
 [colors.normal]
 black   = "${ansi0}"
@@ -62,8 +62,8 @@ white   = "${ansi15}"
 
 # Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
 [colors.search]
-matches = { foreground = "${fg_bright}", background = "${bg_search}" }
-focused_match = { foreground = "${bg}", background = "${cursearch}" }
+matches = { foreground = "CellForeground", background = "${bg_search_match}" }
+focused_match = { foreground = "${fg_emphasis}", background = "${bg_search_current}" }
 
 [colors.hints]
 start = { foreground = "${bg}", background = "${yellow}" }
@@ -79,8 +79,12 @@ background = ${bg}
 foreground = ${fg}
 cursor-color = ${fg}
 cursor-text = ${bg}
-selection-background = ${bg_visual}
+selection-background = ${bg_selection}
 selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = ${bg_search_match}
+search-selected-foreground = ${fg_emphasis}
+search-selected-background = ${bg_search_current}
 ]==]
 
 -- Bố cục status bar giải thích ở tmux/tmux.conf. Mode chỉ thể hiện bằng màu khối session + giờ:
@@ -89,7 +93,7 @@ local tmux = [==[
 set -g @mode-color "#{?client_prefix,${prefix},#{?pane_in_mode,${mode_visual},#{?synchronize-panes,${mode_replace},${mode_normal}}}}"
 
 set -g status-style "bg=${bg},fg=${fg_secondary}"
-set -g window-style        "bg=${bg_menu}"   # pane không active: nền khác một bậc để phân biệt
+set -g window-style        "bg=${bg_inactive}" # pane không active: cùng nền split không focus của nvim
 set -g window-active-style "bg=${bg}"        # nền pane active = nền nvim
 
 set -g status-left "#[bg=#{E:@mode-color},fg=${bg},bold] #S #[default] "
@@ -126,18 +130,18 @@ set  -g message-style            "bg=${bg_raised},fg=${fg}"
 set  -g message-command-style    "bg=${bg_raised},fg=${accent}"
 
 # Copy mode: selection = Visual nvim, kết quả tìm = Search/CurSearch nvim
-setw -g mode-style                    "bg=${bg_visual},fg=${fg}"
-setw -g copy-mode-match-style         "bg=${bg_search},fg=${fg_bright}"
-setw -g copy-mode-current-match-style "bg=${cursearch},fg=${bg},bold"
+setw -g mode-style                    "bg=${bg_selection},fg=${fg}"
+setw -g copy-mode-match-style         "bg=${bg_search_match},fg=${fg}"
+setw -g copy-mode-current-match-style "bg=${bg_search_current},fg=${fg_emphasis},bold"
 setw -g copy-mode-mark-style          "bg=${error},fg=${bg}"
 setw -g copy-mode-position-style      "bg=${bg_raised},fg=${fg}"
 
 # Popup / menu = float nvim (NormalFloat, FloatBorder, PmenuSel)
-set  -g popup-style              "bg=${bg}"
-set  -g popup-border-style       "fg=${fg_muted}"
-set  -g menu-style               "bg=${bg},fg=${fg}"
-set  -g menu-border-style        "fg=${fg_muted}"
-set  -g menu-selected-style      "bg=${bg_raised},fg=${fg_emphasis},bold"
+set  -g popup-style              "bg=${bg_float},fg=${fg}"
+set  -g popup-border-style       "fg=${border}"
+set  -g menu-style               "bg=${bg_float},fg=${fg}"
+set  -g menu-border-style        "fg=${border}"
+set  -g menu-selected-style      "bg=${bg_selected},fg=${fg_emphasis},bold"
 
 set  -g display-panes-colour        "${bg_raised}"
 set  -g display-panes-active-colour "${accent}"

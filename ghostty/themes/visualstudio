@@ -3,8 +3,12 @@ background = #1e1e1e
 foreground = #dcdcdc
 cursor-color = #dcdcdc
 cursor-text = #1e1e1e
-selection-background = #264f78
+selection-background = #4e4050
 selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #443724
+search-selected-foreground = #f1f1f1
+search-selected-background = #5d4728
 palette = 0=#1e1e1e
 palette = 1=#f44747
 palette = 2=#57a64a

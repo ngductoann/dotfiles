@@ -8,14 +8,16 @@ term = xterm-256color
 # --- Font + ligature -------------------------------------------------------
 font-family = IosevkaTerm Nerd Font
 font-size = 12
+# Giãn dòng nhẹ như Alacritty.
+adjust-cell-height = 10%
 # Ghostty bật sẵn calt/liga; ghi rõ để không phụ thuộc mặc định.
 # Muốn tắt: đổi thành -calt / -liga.
 font-feature = +calt
 font-feature = +liga
 
 # --- Cửa sổ ----------------------------------------------------------------
-window-padding-x = 0
-window-padding-y = 0
+window-padding-x = 12
+window-padding-y = 8
 window-padding-balance = true
 window-decoration = auto
 confirm-close-surface = false

@@ -2,6 +2,14 @@
 --   gd: bật/tắt cột size + mtime   g.: hiện/ẩn dotfile   <C-p>: bật/tắt preview
 --   q/<Esc>: đóng float   <leader>e: mở oil thay buffer hiện tại (không float)
 -- Cột trái hiện git status từng file (oil-git-status: index | working tree)
+--
+--   ~/.config/nvim/lua                    ← tiêu đề: thư mục cha mờ, thư mục hiện tại accent
+--        config/                         ← thư mục accent đậm, icon accent nhạt
+--   M    init.lua                         ← cột 1 = index (staged, màu added), cột 2 = working tree
+--     ?  new.lua                          ← untracked
+--     ·  nvim.log                         ← ignored: chấm mờ (không lặp "!!")
+--        .stylua.toml                     ← dotfile chữ mờ
+-- Màu Oil* / OilGitStatus* ở lua/theme/highlights.lua.
 
 vim.pack.add({
 	"https://github.com/stevearc/oil.nvim",
@@ -10,13 +18,32 @@ vim.pack.add({
 
 local map = vim.keymap.set
 
--- Style phẳng (giống mini.pick): viền là dấu cách cùng nền float (FloatBorder có nền
+-- Style phẳng: viền là dấu cách cùng nền float (FloatBorder có nền
 -- = NormalFloat ở mọi theme), vẫn giữ hàng trên để hiện title (đường dẫn / tên file preview).
 local FLAT = { " ", " ", " ", " ", " ", " ", " ", " " }
 
 local detail = false
 local cols_simple = { "icon" }
-local cols_detail = { "icon", { "size", highlight = "Comment" }, { "mtime", highlight = "Comment", format = "%d/%m/%y %H:%M" } }
+local cols_detail = {
+	"icon",
+	{ "size", highlight = "OilMeta" },
+	{ "mtime", highlight = "OilMeta", format = "%d/%m/%y %H:%M" },
+}
+
+-- Tiêu đề float: " ~/.config/nvim/lua " => phần cha mờ, tên thư mục hiện tại nổi (list chunk của nvim_win_set_config)
+local function win_title(winid)
+	local name = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(winid))
+	local path = name:match("^oil://(.*)$")
+	if not path then -- adapter khác (ssh, trash): giữ nguyên tên
+		return " " .. name .. " "
+	end
+	path = vim.fn.fnamemodify(path, ":~"):gsub("/$", "")
+	local parent, base = path:match("^(.*/)([^/]+)$")
+	if not parent then
+		return { { " " .. path .. " ", "FloatTitle" } }
+	end
+	return { { " " .. parent, "OilTitleDir" }, { base .. " ", "FloatTitle" } }
+end
 
 -- Lazy: setup lần đầu bấm "-" hoặc lần đầu vào buffer thư mục (nvim . / :e dir)
 local oil_ready = false
@@ -28,7 +55,15 @@ local function oil_setup()
 	require("oil").setup({
 		columns = cols_simple,
 		-- Giữ hai cột sign cho trạng thái index và working tree.
-		win_options = { statuscolumn = "%s", signcolumn = "yes:2", number = false, relativenumber = false, wrap = false, cursorline = true },
+		win_options = {
+			statuscolumn = "%s",
+			signcolumn = "yes:2",
+			number = false,
+			relativenumber = false,
+			wrap = false,
+			cursorline = true,
+			cursorlineopt = "both",
+		},
 		delete_to_trash = true, -- xoá vào trash (khôi phục được: g\ mở trash)
 		skip_confirm_for_simple_edits = true, -- tạo/đổi tên đơn giản khỏi hỏi
 		watch_for_changes = true, -- file đổi ngoài nvim => oil tự reload
@@ -44,6 +79,8 @@ local function oil_setup()
 			max_height = 0.8,
 			border = FLAT,
 			preview_split = "right",
+			get_win_title = win_title,
+			win_options = { winblend = 0 },
 		},
 		preview_win = {
 			-- Bỏ preview file lớn (>1MB) cho khỏi lag
@@ -75,7 +112,14 @@ local function oil_setup()
 			},
 		},
 	})
-	require("oil-git-status").setup({ show_ignored = true })
+	-- Mỗi file 2 ô: index | working tree. Bỏ ký hiệu lặp: "??" => " ?", "!!" => " ·"
+	require("oil-git-status").setup({
+		show_ignored = true,
+		symbols = {
+			index = { ["?"] = " ", ["!"] = " " },
+			working_tree = { ["!"] = "·" },
+		},
+	})
 end
 
 map("n", "-", function()

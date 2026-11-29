@@ -3,7 +3,8 @@
 --   lua/theme/palettes/<tên>.lua   màu gốc (nền, chữ, màu nhấn) của một preset
 --   lua/theme/init.lua (M.roles)   vai trò: accent, error, mode_normal… trỏ tới tên màu gốc
 --   lua/theme/groups/<tên>.lua     highlight gốc của theme (chép tĩnh từ bản nvim/VS Code gốc)
---   lua/theme/highlights.lua       group riêng của config (M.custom, áp sau groups/)
+--   lua/theme/syntax.lua           cân bằng độ nhấn cú pháp từ groups/
+--   lua/theme/highlights.lua       giao diện chung cho mọi preset
 --   colors/<tên>.lua               một dòng: require("theme").load("<tên>")
 --
 -- Đổi màu (gọi trước `colorscheme`, hoặc sau đó cũng được: tự nạp lại):
@@ -36,9 +37,16 @@ end
 -- Vai trò mặc định, dùng chung cho mọi palette. Giá trị: tên màu khác, hex, hoặc function(c) -> hex.
 M.roles = {
 	-- UI
-	accent = "blue", -- tmux (viền pane active, cờ zoom), tag nguồn [LSP] của blink
+	accent = "blue", -- tmux (viền pane active, cờ zoom), ký tự khớp trong menu Blink
 	border = "fg_muted",
 	cursearch = "orange", -- nền chip kết quả tìm hiện tại (CurSearch/IncSearch)
+	bg_inactive = function(c) return M.blend(c.fg, c.bg, 0.03) end,
+	bg_float = function(c) return M.blend(c.fg, c.bg, 0.06) end,
+	bg_line = function(c) return M.blend(c.fg, c.bg, 0.08) end,
+	bg_selected = function(c) return M.blend(c.accent, c.bg_float, 0.18) end,
+	bg_selection = function(c) return M.blend(c.mode_visual, c.bg, 0.26) end,
+	bg_search_match = function(c) return M.blend(c.cursearch, c.bg, 0.19) end,
+	bg_search_current = function(c) return M.blend(c.cursearch, c.bg, 0.31) end,
 
 	-- Trạng thái: diagnostic, thông báo
 	error = "red",
@@ -50,12 +58,13 @@ M.roles = {
 	changed = "orange",
 	removed = "red",
 
-	-- Màu mode (tmux, theo chip mode của mini.statusline trong theme gốc): normal, copy mode, sync panes;
-	-- command: tag nguồn [CMD] của blink
+	-- Màu mode cho statusline, con trỏ, số dòng và trạng thái tmux tương ứng.
 	mode_normal = "accent",
+	mode_insert = "blue",
 	mode_visual = "purple",
 	mode_replace = "red",
 	mode_command = "fg_emphasis",
+	mode_other = "hint",
 
 	-- 16 màu ANSI (alacritty, ghostty; không dùng :terminal): 0–7 thường, 8–15 sáng. Palette có bảng ANSI riêng thì ghi đè.
 	ansi0 = "bg",
@@ -78,8 +87,8 @@ M.roles = {
 	-- Nền pha từ màu nhấn để giữ độ tương phản của chữ trên diff
 	bg_diff_add = function(c) return M.blend(c.added, c.bg, 0.15) end,
 	bg_diff_delete = function(c) return M.blend(c.removed, c.bg, 0.14) end,
-	bg_diff_change = function(c) return M.blend(c.blue, c.bg, 0.10) end,
-	bg_diff_text = function(c) return M.blend(c.blue, c.bg, 0.15) end,
+	bg_diff_change = function(c) return M.blend(c.changed, c.bg, 0.10) end,
+	bg_diff_text = function(c) return M.blend(c.changed, c.bg, 0.22) end,
 }
 
 -- Giải tham chiếu: mỗi khoá thành hex. Báo lỗi khi thiếu màu, tham chiếu vòng hoặc giá trị không phải hex.
@@ -127,9 +136,63 @@ function M.colors(palette)
 	return resolve(spec, palette), background
 end
 
+local function apply(groups, ns)
+	for name, spec in pairs(groups) do
+		vim.api.nvim_set_hl(ns or 0, name, type(spec) == "string" and { link = spec } or spec)
+	end
+end
+
+-- Neovim dùng chung một group cho các tên chỉ khác chữ hoa/thường.
+local function overlay(groups, names, layer)
+	local keys = vim.tbl_keys(layer)
+	table.sort(keys)
+	for _, name in ipairs(keys) do
+		local key = name:lower()
+		local canonical = names[key] or name
+		names[key] = canonical
+		groups[canonical] = layer[name]
+	end
+end
+
+-- Đọc màu từ các lớp đang dựng. Group vắng mặt kế thừa mặc định của Neovim.
+local function foreground(groups, names, name)
+	local seen = {}
+	while name do
+		local key = name:lower()
+		if seen[key] then
+			return
+		end
+		seen[key] = true
+		local spec = groups[names[key]] or vim.api.nvim_get_hl(0, { name = name, create = false })
+		if type(spec) == "string" then
+			name = spec
+		elseif spec.link then
+			name = spec.link
+		else
+			return type(spec.fg) == "number" and ("#%06x"):format(spec.fg) or spec.fg
+		end
+	end
+end
+
+function M.is_active() return M.palette ~= nil and vim.g.colors_name == M.palette end
+
 function M.load(palette)
 	palette = palette or "onedark"
 	local c, background = M.colors(palette)
+	local groups = vim.api.nvim_get_runtime_file(("lua/theme/groups/%s.lua"):format(palette), false)[1]
+	if not groups then
+		error(("theme(%s): thiếu lua/theme/groups/%s.lua"):format(palette, palette), 0)
+	end
+	-- loadfile dùng cache theo mtime của vim.loader.
+	local base = assert(loadfile(groups))()(c)
+	package.loaded["theme.syntax"] = nil
+	package.loaded["theme.highlights"] = nil
+	local syntax = require("theme.syntax")
+	local ui = require("theme.highlights")
+	local user = M.config.highlights
+	if type(user) == "function" then
+		user = user(c)
+	end
 
 	vim.o.termguicolors = true
 	if vim.o.background ~= background then
@@ -137,36 +200,18 @@ function M.load(palette)
 		vim.o.background = background
 	end
 	vim.cmd.highlight("clear")
-	vim.g.colors_name = palette
+
+	-- Preset → cú pháp → giao diện → tùy chỉnh. Lớp sau thay cả group.
+	local editor, names = {}, {}
+	local function fg(name) return foreground(editor, names, name) end
+	overlay(editor, names, base)
+	overlay(editor, names, syntax.groups(c, base, fg))
+	overlay(editor, names, ui.custom(c, base, fg))
+	overlay(editor, names, user or {})
+	apply(editor)
+	apply(ui.inactive(c), M.inactive_ns)
 	M.palette = palette
-
-	package.loaded["theme.highlights"] = nil
-	local theme = require("theme.highlights")
-	local user = M.config.highlights
-	if type(user) == "function" then
-		user = user(c)
-	end
-	user = user or {}
-	local set = function(group, spec, ns) vim.api.nvim_set_hl(ns or 0, group, type(spec) == "string" and { link = spec } or spec) end
-
-	local groups = vim.api.nvim_get_runtime_file(("lua/theme/groups/%s.lua"):format(palette), false)[1]
-	if not groups then
-		error(("theme(%s): thiếu lua/theme/groups/%s.lua"):format(palette, palette), 0)
-	end
-	-- loadfile (không dofile): vim.loader cache bytecode theo mtime => sửa file vẫn nạp lại ngay
-	for group, spec in pairs(assert(loadfile(groups))()(c)) do
-		set(group, spec)
-	end
-	local hl = function(name) return vim.api.nvim_get_hl(0, { name = name, link = false }) end
-	for group, spec in pairs(theme.custom(c, hl)) do
-		set(group, spec)
-	end
-	for group, spec in pairs(user) do
-		set(group, spec)
-	end
-	for group, spec in pairs(theme.inactive(c)) do
-		set(group, spec, M.inactive_ns)
-	end
+	vim.g.colors_name = palette
 end
 
 function M.setup(opts)
@@ -175,8 +220,8 @@ function M.setup(opts)
 	if opts and opts.highlights ~= nil then
 		M.config.highlights = opts.highlights
 	end
-	if M.palette and vim.g.colors_name == M.palette then
-		M.load(M.palette)
+	if M.is_active() then
+		vim.cmd.colorscheme(M.palette)
 	end
 end
 

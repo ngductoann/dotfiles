@@ -7,7 +7,7 @@ import = ["~/.config/alacritty/themes/onedark.toml"]
 TERM = "xterm-256color"
 
 [window]
-padding = { x = 0, y = 0 }
+padding = { x = 12, y = 8 } # nền padding = nền nvim (config/ui.lua đồng bộ qua OSC 11)
 dynamic_padding = true
 decorations = "full"
 
@@ -17,6 +17,8 @@ multiplier = 3
 
 [font]
 size = 12.0
+offset = { x = 0, y = 2 } # giãn dòng nhẹ
+glyph_offset = { x = 0, y = 1 } # giữ chữ ở giữa dòng
 
 [font.normal]
 family = "CaskaydiaCove Nerd Font"

@@ -5,15 +5,6 @@ vim.pack.add({
 
 local is_file_buffer = require("config.buffer").is_file_buffer
 
--- Tag nguồn ở cuối mỗi dòng menu: [LSP] [SNIP] [BUF]... nguồn lạ => tên viết hoa
-local source_tags = { lsp = "LSP", snippets = "SNIP", buffer = "BUF", path = "PATH", lazydev = "LSP", cmdline = "CMD" }
-local function source_tag(ctx) return "[" .. (source_tags[ctx.source_id] or ctx.source_name:upper()) .. "]" end
--- Màu theo tag: BlinkCmpSource<TAG> (theme/highlights.lua); tag không có màu riêng => BlinkCmpSource
-local function source_tag_hl(ctx)
-	local tag = source_tags[ctx.source_id]
-	return tag and ("BlinkCmpSource" .. tag) or "BlinkCmpSource"
-end
-
 local function visible_buffers()
 	local seen, buffers = {}, {}
 	for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
@@ -28,8 +19,6 @@ local function visible_buffers()
 	return buffers
 end
 
--- Không viền (bỏ qua 'winborder'): menu/doc tách khỏi code bằng nền. winhighlight mặc định của
--- blink đã dùng đúng các group BlinkCmp* mà theme tô => không khai báo lại.
 require("blink.cmp").setup({
 	-- blink tự chặn buffer prompt và vim.b.completion = false; thêm bigfile
 	enabled = function() return vim.bo.filetype ~= "bigfile" end,
@@ -82,32 +71,31 @@ require("blink.cmp").setup({
 	completion = {
 		menu = {
 			border = "none",
-			max_height = 14,
-			min_width = 24,
+			max_height = 8,
 			scrollbar = false,
-			-- icon kind (codicons như VSCode, màu BlinkCmpKind<Kind> = màu Tree-sitter) | label | [nguồn] màu theo nguồn
 			draw = {
-				padding = 1,
+				padding = { 1, 2 },
+				gap = 1,
+				snippet_indicator = "",
 				columns = {
 					{ "kind_icon" },
-					{ "label", "label_description", gap = 1 },
-					{ "source_tag" },
+					{ "label" },
+					{ "label_description" },
 				},
 				components = {
-					source_tag = { text = source_tag, highlight = source_tag_hl },
-					label = { width = { fill = true, max = 50 } },
-					label_description = { width = { max = 24 } },
+					kind_icon = { text = function(ctx) return ctx.kind_icon end },
+					label = { width = { max = 36 } },
+					label_description = { width = { max = 14 } },
 				},
 			},
 		},
 		documentation = {
 			auto_show = true,
-			auto_show_delay_ms = 200,
-			-- padded: viền trống cùng nền doc => có lề chữ mà không vẽ khung
-			window = { border = "padded", scrollbar = false },
+			auto_show_delay_ms = 300,
+			window = { border = "none", desired_min_width = 36, max_width = 64, max_height = 14, scrollbar = false },
 		},
 		-- preselect=false: Enter chỉ nhận gợi ý khi đã chọn (<C-n>/<C-p>/<Up>/<Down>), không thì xuống dòng
-		-- max_items: lọc + xếp hạng vẫn trên toàn bộ kết quả, chỉ cắt bớt số dòng phải vẽ (mặc định 200)
+		-- Giới hạn danh sách có thể duyệt sau khi lọc và xếp hạng.
 		list = { max_items = 50, selection = { preselect = false, auto_insert = false } },
 	},
 	sources = {
@@ -116,7 +104,7 @@ require("blink.cmp").setup({
 			-- Hiện nguồn nhanh trước khi LSP chậm trả kết quả; Blink sẽ cập nhật menu sau.
 			lsp = { timeout_ms = 100 },
 			lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
-			-- Sau "." / ":" / "->" chỉ cần member từ LSP => ẩn snippet (đỡ rác, đỡ lọc)
+			-- Ẩn snippet khi phiên completion bắt đầu từ ký tự trigger của nguồn.
 			snippets = {
 				should_show_items = function(ctx) return ctx.trigger.initial_kind ~= "trigger_character" end,
 			},
@@ -137,6 +125,5 @@ require("blink.cmp").setup({
 	-- Rust (binary tải sẵn theo tag 1.*) nhanh hơn; thiếu binary (offline) thì tự dùng Lua.
 	-- Đặt g:blink_fuzzy = "lua" để ép dùng Lua.
 	fuzzy = { implementation = vim.g.blink_fuzzy or "prefer_rust", sorts = { "exact", "score", "sort_text" } },
-	-- Chỉ chữ ký (show_documentation mặc định tắt), doc đầy đủ xem bằng K
-	signature = { enabled = true, window = { border = "padded" } },
+	signature = { enabled = true, window = { border = "none", max_width = 64 } },
 })

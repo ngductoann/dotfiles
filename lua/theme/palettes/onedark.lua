@@ -45,7 +45,7 @@ return {
 	bg_visual = "bg3",
 	bg_search = "#6b4f1f", -- tmux/alacritty: kết quả tìm (nvim dùng nền bg_yellow + chữ tối)
 	fg_faint = "#565656",
-	fg_muted = "#757575",
+	fg_muted = "#838383",
 	comment = "grey",
 	gray = "light_grey",
 	fg_secondary = "#b2b2b2",
@@ -59,4 +59,5 @@ return {
 	changed = "blue",
 	mode_normal = "green",
 	mode_command = "yellow",
+	mode_other = "cyan",
 }

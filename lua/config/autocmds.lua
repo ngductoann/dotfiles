@@ -7,31 +7,31 @@ end
 -- Highlight vùng vừa yank / paste (vim.hl.hl_op + TextPutPost: nvim 0.13+).
 -- nvim cũ (vd server qua SSH): chỉ yank, tránh lỗi event không tồn tại làm hỏng cả file này
 if vim.fn.has("nvim-0.13") == 1 then
-	au({ "TextYankPost", "TextPutPost" }, { callback = function() vim.hl.hl_op() end })
+	au({ "TextYankPost", "TextPutPost" }, { callback = function() vim.hl.hl_op({ higroup = "Visual" }) end })
 else
-	au("TextYankPost", { callback = function() (vim.hl or vim.highlight).on_yank() end })
+	au("TextYankPost", { callback = function() (vim.hl or vim.highlight).on_yank({ higroup = "Visual" }) end })
 end
 
--- Chỉ tô dòng con trỏ và dùng số dòng tương đối ở split đang focus; split file không focus nền tối nhẹ
+-- Chỉ tô dòng con trỏ và dùng số dòng tương đối ở split đang focus; split file không focus có nền riêng
 -- (namespace user_inactive, màu ở theme/highlights.lua M.inactive).
 -- Bỏ qua float. Tắt bằng :setlocal => giá trị global của cửa sổ giữ lựa chọn gốc (`vim.go`).
-local inactive_ns = require("theme").inactive_ns
+local theme = require("theme")
 local function is_float() return vim.api.nvim_win_get_config(0).relative ~= "" end
+local function set_inactive(win, enabled)
+	if enabled ~= (vim.w[win].user_inactive == true) then
+		vim.api.nvim_win_set_hl_ns(win, enabled and theme.inactive_ns or 0)
+		vim.w[win].user_inactive = enabled or nil
+	end
+end
 local function leave()
 	local wo = vim.wo[0][0]
 	vim.w.user_ui = { cul = wo.cursorline, rnu = wo.relativenumber, buf = vim.api.nvim_get_current_buf() }
 	wo.cursorline, wo.relativenumber = false, false
-	if vim.bo.buftype == "" then
-		vim.api.nvim_win_set_hl_ns(0, inactive_ns)
-		vim.w.user_inactive = true
-	end
+	set_inactive(0, theme.is_active() and vim.bo.buftype == "")
 end
 local function restore(saved)
 	local wo = vim.wo[0][0]
-	if vim.w.user_inactive then -- đổi ns => vẽ lại cả cửa sổ: chỉ khi đã gắn
-		vim.api.nvim_win_set_hl_ns(0, 0)
-		vim.w.user_inactive = nil
-	end
+	set_inactive(0, false)
 	if saved and saved.buf == vim.api.nvim_get_current_buf() then
 		wo.cursorline, wo.relativenumber = saved.cul, saved.rnu
 	elseif vim.bo.buftype == "" and not wo.cursorline and not wo.relativenumber then
@@ -85,10 +85,16 @@ local MODE_HL = {
 }
 local mode_hl
 local function mode_color()
-	local m = MODE_HL[vim.api.nvim_get_mode().mode:sub(1, 1)] or "Other"
-	if m ~= mode_hl then
-		mode_hl = m
-		vim.api.nvim_set_hl(0, "CursorLineNr", { link = "CursorLineNr" .. m })
+	if not theme.is_active() then
+		return
+	end
+	local link = "CursorLineNr" .. (MODE_HL[vim.api.nvim_get_mode().mode:sub(1, 1)] or "Other")
+	if link ~= mode_hl then
+		local current = vim.api.nvim_get_hl(0, { name = "CursorLineNr", create = false }).link
+		if current == (mode_hl or "CursorLineNrNormal") then
+			vim.api.nvim_set_hl(0, "CursorLineNr", { link = link })
+			mode_hl = link
+		end
 	end
 end
 au("ModeChanged", { callback = mode_color })
@@ -96,6 +102,11 @@ au("ColorScheme", {
 	callback = function()
 		mode_hl = nil -- theme vừa đặt lại CursorLineNr
 		mode_color()
+		for _, win in ipairs(vim.api.nvim_list_wins()) do
+			local saved = vim.w[win].user_ui
+			local buf = vim.api.nvim_win_get_buf(win)
+			set_inactive(win, theme.is_active() and saved ~= nil and saved.buf == buf and vim.bo[buf].buftype == "")
+		end
 	end,
 })
 
@@ -103,6 +114,15 @@ au("ColorScheme", {
 au("FileType", {
 	pattern = { "markdown", "text" },
 	callback = function() vim.opt_local.wrap = true end,
+})
+-- Markdown: ẩn ký hiệu **, `, [](url) trên các dòng không có con trỏ (dòng đang sửa vẫn hiện đủ).
+-- Màu @markup.* ở lua/theme/highlights.lua
+au("FileType", {
+	pattern = "markdown",
+	callback = function()
+		vim.opt_local.conceallevel = 2
+		vim.opt_local.concealcursor = ""
+	end,
 })
 
 -- Nhớ vị trí con trỏ
@@ -173,7 +193,6 @@ au("FileType", {
 	pattern = "bigfile",
 	callback = function(ev)
 		local ft = vim.b[ev.buf].bigfile_syntax
-		vim.b[ev.buf].miniindentscope_disable = true
 		vim.bo[ev.buf].undofile = false
 		for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
 			bigfile_window(win)

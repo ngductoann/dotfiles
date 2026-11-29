@@ -149,8 +149,6 @@ end
 -- đúng buf_id mỗi lần refresh => đặt ở đây (lặp lại vô hại).
 local function buffer_setup(content, buf)
 	vim.b[buf].ministatusline_disable = true
-	-- Item thụt 2 ô (bullet) => indentscope tưởng là một scope
-	vim.b[buf].miniindentscope_disable = true
 	local move = function(dir)
 		return function() starter.update_current_item(dir, buf) end
 	end

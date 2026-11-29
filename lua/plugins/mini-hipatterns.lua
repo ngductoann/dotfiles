@@ -74,13 +74,13 @@ local function tw_group(_, match)
 	-- match: "hover:bg-red-500" / "text-white" -> lấy phần màu ở cuối
 	local key = match:match("%-(%a+%-%d+)$") or match:match("%-(%a+)$")
 	local hex = key and tw_table()[key]
-	return hex and hipatterns.compute_hex_color_group(hex, "bg") or nil
+	return hex and hipatterns.compute_hex_color_group(hex, "line") or nil
 end
 
--- Tag comment -> nhóm màu (lua/theme/highlights.lua). Chỉ khớp khi theo sau là ":" hoặc "(",
--- vd "TODO:", "FIX(toan):" — tránh tô nhầm hằng số / identifier như TEST_CASE, INFO
+-- Tag comment -> nhóm màu (lua/theme/highlights.lua). Dấu ":" là bắt buộc,
+-- vd "TODO:", "FIX(toan):" — tránh tô nhầm lời gọi hàm như TEST(...)
 local tags = {
-	Fix = { "FIX", "FIXME", "BUG", "ISSUE" },
+	Fixme = { "FIX", "FIXME", "BUG", "ISSUE" },
 	Todo = { "TODO" },
 	Hack = { "HACK" },
 	Warn = { "WARN", "WARNING", "XXX" },
@@ -89,9 +89,9 @@ local tags = {
 	Test = { "TEST", "TESTING", "PASSED", "FAILED" },
 }
 
--- Một pattern cho mọi tag (từ IN HOA + ":" / "(") rồi tra bảng, thay vì mỗi tag một pattern
--- => mỗi dòng chỉ quét 1 lần thay vì ~20 lần khi vẽ lại
+-- Dùng chung pattern cho mọi tag rồi tra bảng màu.
 local tag_group = {}
+local tag_patterns = { "%f[%w_]()%u+():", "%f[%w_]()%u+()%([^()]*%):" }
 for group, words in pairs(tags) do
 	for _, w in ipairs(words) do
 		tag_group[w] = "MiniHipatterns" .. group
@@ -100,8 +100,8 @@ end
 
 hipatterns.setup({
 	highlighters = {
-		hex_color = hipatterns.gen_highlighter.hex_color(),
-		tag = { pattern = "%f[%w]()%u+()[:(]", group = function(_, match) return tag_group[match] end },
+		hex_color = hipatterns.gen_highlighter.hex_color({ style = "line" }),
+		tag = { pattern = vim.deepcopy(tag_patterns), group = function(_, match) return tag_group[match] end },
 		-- (variant:)?utility-màu-sắcđộ hoặc utility-white/black, dừng trước "/opacity".
 		-- Khớp rộng "x-y", tw_group chỉ tô khi phần cuối là màu Tailwind
 		tailwind = {
@@ -118,10 +118,39 @@ for _, words in pairs(tags) do
 	vim.list_extend(all_tags, words)
 end
 table.sort(all_tags)
-local todo_pattern = "\\b(" .. table.concat(all_tags, "|") .. ")[:(]"
+local todo_pattern = "\\b(" .. table.concat(all_tags, "|") .. ")(\\([^()]*\\))?:"
+local todo_ns = vim.api.nvim_create_namespace("TodoPickerTags")
+local function show_todos(buf, items, query)
+	MiniPick.default_show(buf, items, query, { show_icons = true })
+	vim.api.nvim_buf_clear_namespace(buf, todo_ns, 0, -1)
+
+	local lines = vim.api.nvim_buf_get_lines(buf, 0, #items, false)
+	local tab_spaces = string.rep(" ", vim.o.tabstop)
+	for i, item in ipairs(items) do
+		-- MiniPick thay tab trong nội dung và thêm icon trước đường dẫn.
+		local content = item:match("^[^%z]+%z%d+%z%d+%z(.*)$")
+		if content then
+			content = content:gsub("%z", "│"):gsub("[\r\n]", " "):gsub("\t", tab_spaces)
+			local offset = #lines[i] - #content
+			for _, pattern in ipairs(tag_patterns) do
+				for start_col, end_col in content:gmatch(pattern) do
+					local group = tag_group[content:sub(start_col, end_col - 1)]
+					if group then
+						vim.api.nvim_buf_set_extmark(buf, todo_ns, i - 1, offset + start_col - 1, {
+							end_col = offset + end_col - 1,
+							hl_group = group,
+							priority = 203,
+						})
+					end
+				end
+			end
+		end
+	end
+end
+
 vim.keymap.set(
 	"n",
 	"<leader>sT",
-	function() require("config.pick").builtin.grep({ pattern = todo_pattern }, { source = { name = "Todo comments" } }) end,
+	function() require("config.pick").builtin.grep({ pattern = todo_pattern }, { source = { name = "Todo comments", show = show_todos } }) end,
 	{ desc = "Todo comments" }
 )

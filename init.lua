@@ -46,7 +46,7 @@ if vim.fn.has("nvim-0.12") == 0 then
 	return
 end
 
--- Colorscheme tự viết ở lua/theme/ (palette ở lua/theme/palettes/). Đổi màu, ví dụ:
+-- Nạp preset tự viết với cùng thứ bậc nhấn cho cú pháp và giao diện.
 --   require("theme").setup({ colors = { accent = "#e5c07b" }, highlights = { Comment = { fg = "#7f848e" } } })
 vim.cmd.colorscheme("onedark")
 
@@ -61,7 +61,6 @@ local plugins = {
 	"mini-tabline",
 	"mini-clue",
 	"mini-starter",
-	"mini-indentscope",
 	-- Editor
 	"mini-pairs",
 	"mini-surround",
@@ -78,6 +77,7 @@ local plugins = {
 	"treesitter",
 	"treesitter-textobjects",
 	"ts-autotag",
+	"indent-blankline",
 	-- Debug / ngôn ngữ riêng (chỉ keymap + autocmd FileType, nạp thật khi dùng)
 	"dap",
 	"jdtls",

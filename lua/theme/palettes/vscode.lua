@@ -92,6 +92,7 @@ return {
 	added = "green",
 	changed = "yellow",
 	mode_normal = "light_green",
+	mode_insert = "light_blue",
 	mode_visual = "pink",
 	mode_replace = "yellow_orange",
 	mode_command = "light_red",

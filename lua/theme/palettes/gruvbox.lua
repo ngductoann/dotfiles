@@ -45,8 +45,8 @@ return {
 	bg_visual = "bg3",
 	bg_search = "#5c4a1e", -- tmux/alacritty: kết quả tìm (gruvbox.nvim dùng reverse vàng)
 	fg_faint = "bg3",
-	fg_muted = "bg4",
-	comment = "gray",
+	fg_muted = "fg4",
+	comment = "fg4",
 	fg_secondary = "fg2",
 	fg = "fg1",
 	fg_bright = "fg0",
@@ -65,10 +65,12 @@ return {
 
 	-- Vai trò cho terminal/tmux và group riêng của config
 	accent = "yellow",
+	error = "#ff6455",
 	warn = "yellow",
 	hint = "aqua",
 	changed = "orange",
 	mode_normal = "fg1",
 	mode_visual = "green",
+	mode_replace = "error",
 	mode_command = "yellow",
 }

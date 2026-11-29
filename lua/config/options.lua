@@ -6,6 +6,9 @@ local o = vim.opt
 o.number = true
 o.relativenumber = true
 o.cursorline = true
+-- Không thanh nền ngang: dòng hiện tại nhận ra nhờ số dòng màu mode (config/autocmds.lua).
+-- Danh sách cần thấy cả dòng (oil, quickfix) đặt lại "both" cục bộ.
+o.cursorlineopt = "number"
 o.signcolumn = "yes:1" -- diagnostic/DAP/test dùng chung một cột theo priority
 o.laststatus = 3
 o.cmdheight = 0 -- statusline nằm ở dòng cuối cùng
@@ -16,11 +19,10 @@ o.linebreak = true
 o.scrolloff = 4
 o.sidescrolloff = 8
 o.list = true
--- Indent: chỉ scope hiện tại (mini.indentscope), không vẽ guide tĩnh
 o.listchars = { tab = "│ ", nbsp = "␣" }
 o.fillchars = { eob = " ", diff = "╱" }
 if vim.fn.exists("+winborder") == 1 then
-	-- Viền phẳng (dấu cách cùng nền float) như mini.pick/oil: hover, signature, diagnostic... cùng một kiểu
+	-- Viền phẳng (dấu cách cùng nền float) cho hover, signature và diagnostic.
 	o.winborder = "solid" -- nvim 0.11+
 end
 -- Con trỏ cùng màu khối mode của statusline (group Cursor<Mode> ở lua/theme/highlights.lua; qua tmux cần ccolour)
@@ -75,10 +77,9 @@ o.splitright = true
 o.splitkeep = "screen"
 o.jumpoptions = "view"
 
--- Gutter: sign + số dòng, không cột fold (fold đóng vẫn thấy qua dòng foldtext). Gạch mỏng cuối gutter tách khỏi
--- code, cùng group với viền cửa sổ (WinSeparator, lua/theme/highlights.lua)
+-- Gutter: sign, số dòng và thanh Git sát code. Fold đóng dùng foldtext.
 o.foldcolumn = "0"
-o.statuscolumn = "%s%=%l %#WinSeparator#│%* "
+o.statuscolumn = "%s%=%l %{%v:lua.require'config.ui'.git_column()%}"
 o.numberwidth = 2 -- số dòng chỉ rộng bằng số chữ số cần thiết
 o.foldlevel = 99
 o.foldlevelstart = 99

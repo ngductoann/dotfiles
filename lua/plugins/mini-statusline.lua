@@ -1,55 +1,60 @@
--- Statusline: các section có sẵn của mini.statusline (màu ở lua/theme/highlights.lua).
--- Chỉ chữ, trừ icon branch . Hai đầu đậm, nhạt dần vào giữa: [mode][git] tên file ... diagnostic lsp [fileinfo][vị trí].
---   khối màu mode -> khối nền nhạt (bg_raised) -> chữ phẳng trên nền editor. Khối chữ nhật, không cạnh chéo.
--- Tên file / fileinfo luôn dạng ngắn (%f tương đối cwd; chỉ filetype). Thêm:
---   REC @q khi ghi macro (cmdheight=0 => không thấy "recording @q")
---   tên LSP server, ⟳ khi đang chạy progress (mini.notify đã tắt lsp_progress)
---   diff gitsigns +3 ~1 -2 (chỉ khi có thay đổi; branch luôn hiện) và diagnostic E2 W1, mỗi loại một màu (section có sẵn chỉ một màu)
+-- Mode, nhánh Git, diff và đường dẫn ở bên trái. Diagnostics, LSP và vị trí ở bên phải.
 local MS = require("mini.statusline")
 
 local diff_parts = { { "added", "+", "StlAdd" }, { "changed", "~", "StlChange" }, { "removed", "-", "StlDelete" } }
 local function diff()
 	local d = vim.b.gitsigns_status_dict
-	if not d or MS.is_truncated(75) then
+	if not d then
 		return ""
 	end
 	local out = {}
 	for _, p in ipairs(diff_parts) do
 		local n = d[p[1]] or 0
 		if n > 0 then
-			out[#out + 1] = "%#" .. p[3] .. "#" .. p[2] .. n
+			out[#out + 1] = "%#" .. p[3] .. "#" .. p[2] .. n .. "%#StlContext#"
 		end
 	end
 	return table.concat(out, " ")
 end
 
--- E2 W1, mỗi mức một màu (thay section_diagnostics). mini.statusline tự redraw khi DiagnosticChanged.
-local diag_parts = { { "ERROR", "E", "StlDiagE" }, { "WARN", "W", "StlDiagW" }, { "INFO", "I", "StlDiagI" }, { "HINT", "H", "StlDiagH" } }
+local diag_parts = { "E", "W", "I", "H" } -- Cùng thứ tự với vim.diagnostic.severity
+-- Đếm lại khi DiagnosticChanged, thay vì duyệt diagnostics mỗi lần vẽ statusline.
+local diagnostic_text = {}
 local function diagnostics()
-	if MS.is_truncated(75) then
-		return ""
+	local buf = vim.api.nvim_get_current_buf()
+	if diagnostic_text[buf] ~= nil then
+		return diagnostic_text[buf]
 	end
-	local count, sev, out = vim.diagnostic.count(0), vim.diagnostic.severity, {}
-	for _, p in ipairs(diag_parts) do
-		local n = count[sev[p[1]]]
+	local counts, out = vim.diagnostic.count(buf), {}
+	for severity, label in ipairs(diag_parts) do
+		local n = counts[severity]
 		if n and n > 0 then
-			out[#out + 1] = "%#" .. p[3] .. "#" .. p[2] .. n
+			out[#out + 1] = "%#StlDiag" .. label .. "#" .. label .. n .. "%#StlDiagnostics#"
 		end
 	end
-	return table.concat(out, " ")
+	local text = table.concat(out, " ")
+	diagnostic_text[buf] = text
+	return text
 end
 
 local function lsp()
-	if MS.is_truncated(100) then
-		return ""
-	end
 	local names = {}
 	for _, c in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
 		if c.name ~= "copilot" then
-			names[#names + 1] = c.name .. (next(c.progress.pending) and "⟳" or "")
+			names[#names + 1] = c.name .. (next(c.progress.pending) and " ⟳" or "")
 		end
 	end
-	return table.concat(names, ",")
+	table.sort(names)
+	return (table.concat(names, ", "):gsub("%%", "%%%%"))
+end
+
+-- Oil: "oil:///home/u/x/" => "~/x/" (+ dấu sửa chưa lưu); buffer khác: section có sẵn
+local function filename()
+	local path = vim.api.nvim_buf_get_name(0):match("^oil://(.*)$")
+	if not path then
+		return MS.section_filename({ trunc_width = math.huge })
+	end
+	return vim.fn.fnamemodify(path, ":~"):gsub("%%", "%%%%") .. "%m%r"
 end
 
 -- Như MS.combine_groups: mỗi group đệm 1 ô hai bên, group rỗng bỏ hẳn.
@@ -73,19 +78,19 @@ MS.setup({
 	content = {
 		active = function()
 			local mode, mode_hl = MS.section_mode({ trunc_width = 120 })
+			local branch = MS.section_git({ icon = "" }):gsub("%%", "%%%%")
 			local reg = vim.fn.reg_recording()
 			return combine({
 				{ hl = mode_hl, strings = { mode:upper() } },
-				{ hl = "StlRec", strings = { reg ~= "" and ("REC @" .. reg) or "" } },
-				{ hl = "MiniStatuslineDevinfo", strings = { MS.section_git({ trunc_width = 40, icon = "" }), diff() } },
+				{ hl = "StlContext", strings = { branch, diff() } },
 				"%<",
-				{ hl = "MiniStatuslineFilename", strings = { MS.section_filename({ trunc_width = math.huge }) } },
+				{ hl = "MiniStatuslineFilename", strings = { filename() } },
 				"%=",
-				{ hl = "MiniStatuslineFilename", strings = { diagnostics() } },
-				{ hl = "MiniStatuslineFilename", strings = { lsp() } },
+				{ hl = "StlRec", strings = { reg ~= "" and ("REC @" .. reg) or "" } },
 				-- [3/12] khi đang highlight kết quả tìm (shortmess+=S: không lặp lại ở message)
-				{ hl = "MiniStatuslineFilename", strings = { MS.section_searchcount({ trunc_width = 75 }) } },
-				{ hl = "MiniStatuslineFileinfo", strings = { MS.section_fileinfo({ trunc_width = math.huge }) } },
+				{ hl = "StlMuted", strings = { MS.section_searchcount({ trunc_width = 75 }) } },
+				{ hl = "StlDiagnostics", strings = { diagnostics() } },
+				{ hl = "StlContext", strings = { lsp() } },
 				{ hl = mode_hl, strings = { "%l:%v" } },
 			})
 		end,
@@ -93,6 +98,10 @@ MS.setup({
 })
 
 local group = vim.api.nvim_create_augroup("user_statusline", { clear = true })
+vim.api.nvim_create_autocmd({ "DiagnosticChanged", "BufWipeout" }, {
+	group = group,
+	callback = function(ev) diagnostic_text[ev.buf] = nil end,
+})
 local redraw = vim.schedule_wrap(function() vim.cmd.redrawstatus() end)
 vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, { group = group, callback = redraw })
 vim.api.nvim_create_autocmd("LspProgress", {

@@ -7,6 +7,16 @@
 local M = {}
 local api = vim.api
 
+function M.git_column()
+	local gs = package.loaded.gitsigns
+	if not gs or vim.v.virtnum ~= 0 then
+		return " "
+	end
+	-- Gitsigns chừa hai ô mặc định. Gutter chỉ cần một ô.
+	local sign = gs.statuscolumn():match("^(.-)%s*$")
+	return sign ~= "" and sign or " "
+end
+
 -- ─── Foldtext ────────────────────────────────────────────────────────────────
 -- 'foldtext' trả về list => vẽ như virtual text "overlay": chunk tự mang màu, nền Folded không trộn vào
 -- (vì vậy Folded không có nền riêng, fold nhận ra nhờ chip cuối dòng).
