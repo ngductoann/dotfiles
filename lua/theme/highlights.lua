@@ -16,6 +16,41 @@ function M.custom(c, hl)
 		g["StlDiag" .. suffix] = { fg = color, bg = filename, bold = true }
 	end
 	g.StlRec = { fg = c.bg, bg = c.error, bold = true }
+
+	-- Chip mức E/W/I/H: chữ màu mức đậm trên nền pha nhạt của chính màu đó (sign, virtual text, quickfix, float)
+	local blend = require("theme").blend
+	local hex = function(n) return n and ("#%06x"):format(n) end
+	local float_bg = hex(hl("NormalFloat").bg) or c.bg
+	local sev = { Error = c.error, Warn = c.warn, Info = c.info, Hint = c.hint }
+	local chip = function(color, bg) return { fg = color, bg = blend(color, bg, 0.2), bold = true } end
+
+	-- Quickfix (config/quickfix.lua): header file ảo (tên đậm, thư mục mờ, đếm theo mức), vị trí mờ,
+	-- mức = chip; winbar tóm tắt; mục hiện tại nền accent nhạt
+	g.QfFileName = { fg = c.fg, bold = true }
+	g.QfDir = { fg = c.fg_muted }
+	g.QfCount = { fg = c.fg_muted }
+	g.QfPosition = { fg = c.fg_muted }
+	g.QfContinue = { fg = c.fg_muted }
+	g.QfSource = { fg = c.fg_muted }
+	g.QfTitle = { fg = c.accent, bold = true }
+	g.QfWinBar = { fg = c.fg_muted, bg = c.bg }
+	g.QuickFixLine = { bg = blend(c.accent, c.bg, 0.15) }
+	for name, color in pairs(sev) do
+		g["Qf" .. name] = chip(color, c.bg)
+		g["QfCount" .. name] = { fg = color, bold = true }
+	end
+
+	-- Diagnostic (config/diagnostic.lua)
+	for name, color in pairs(sev) do
+		g["DiagnosticChip" .. name] = chip(color, c.bg) -- virtual text
+		g["DiagnosticVirtualText" .. name] = { fg = blend(color, c.bg, 0.75) }
+		g["DiagnosticNum" .. name] = { fg = color, bold = true } -- số dòng có diagnostic
+		g["DiagnosticFloating" .. name] = "NormalFloat" -- message float chữ thường, chỉ chip có màu
+		g["DiagnosticFloatChip" .. name] = chip(color, float_bg)
+	end
+	g.DiagnosticVirtualTextMore = { fg = c.fg_muted }
+	g.DiagnosticFloatSource = { fg = c.fg_muted }
+	g.DiagnosticFloatTitle = { fg = c.accent, bg = float_bg, bold = true }
 	-- Tag nguồn [LSP] [SNIP]... (plugins/blink.lua): mỗi nguồn một màu, nguồn lạ => BlinkCmpSource mờ
 	g.BlinkCmpSourceLSP = { fg = c.accent }
 	g.BlinkCmpSourceSNIP = "Macro" -- cùng màu kind snip
@@ -53,6 +88,10 @@ function M.custom(c, hl)
 			spec.bg = nil
 			g[name] = spec
 		end
+	end
+	-- ...trừ sign diagnostic: chip nền nhạt theo mức (config/diagnostic.lua), dễ thấy khi lướt
+	for name, color in pairs(sev) do
+		g["DiagnosticSign" .. name] = chip(color, c.bg)
 	end
 	return g
 end

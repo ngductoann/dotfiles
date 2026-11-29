@@ -3,27 +3,8 @@ vim.pack.add({
 	"https://github.com/b0o/SchemaStore.nvim", -- schema cho jsonls / yamlls (config/servers.lua)
 })
 
-vim.diagnostic.config({
-	severity_sort = true,
-	-- Chỉ hiện chi tiết ở dòng có cursor, các dòng khác chỉ có sign E/W
-	-- virtual_lines chèn/xoá dòng ảo mỗi lần di chuyển cursor -> màn hình nhảy, giật.
-	-- Dùng virtual_text cuối dòng (chỉ dòng hiện tại), xem đầy đủ bằng <C-w>d
-	virtual_text = { current_line = true, spacing = 2, hl_mode = "combine" },
-	virtual_lines = false,
-	underline = true,
-	update_in_insert = false,
-	float = { source = "if_many", border = "rounded", header = "" },
-	-- Nhảy diagnostic (]d [d ]D [D mặc định + ]e [e ở config/keymaps.lua) => mở float tại cursor
-	jump = { on_jump = function(_, buf) vim.diagnostic.open_float({ bufnr = buf, scope = "cursor", focus = false }) end },
-	signs = {
-		text = {
-			[vim.diagnostic.severity.ERROR] = "E",
-			[vim.diagnostic.severity.WARN] = "W",
-			[vim.diagnostic.severity.HINT] = "H",
-			[vim.diagnostic.severity.INFO] = "I",
-		},
-	},
-})
+-- Giao diện diagnostic (sign, virtual text, float): config/diagnostic.lua
+require("config.diagnostic")
 
 -- Log LSP chỉ ghi lỗi (mặc định WARN => lsp.log phình rất nhanh với vài server ồn)
 vim.lsp.log.set_level(vim.log.levels.ERROR)

@@ -66,14 +66,19 @@ end, { desc = "Delete other buffers" })
 
 -- Quickfix / diagnostics
 -- cfilter (có sẵn trong nvim): :Cfilter pat giữ mục khớp, :Cfilter! pat bỏ mục khớp (:Lfilter cho loclist)
-map("n", "<leader>xq", function()
-	if vim.fn.getqflist({ winid = 0 }).winid ~= 0 then
-		vim.cmd.cclose()
-	else
-		vim.cmd.copen()
-	end
-end, { desc = "Toggle quickfix" })
-map("n", "<leader>xx", function() vim.diagnostic.setqflist({ open = true }) end, { desc = "Diagnostics → quickfix" })
+-- Giao diện + phím trong cửa sổ qf: config/quickfix.lua. ]q [q ]l [l: mặc định của nvim
+local qf = require("config.quickfix")
+map("n", "<leader>xq", function() qf.toggle(false) end, { desc = "Toggle quickfix" })
+map("n", "<leader>xl", function() qf.toggle(true) end, { desc = "Toggle location list" })
+-- Diagnostics → list, tự cập nhật khi diagnostic đổi
+map("n", "<leader>xx", function() qf.diagnostics() end, { desc = "Diagnostics → quickfix" })
+map(
+	"n",
+	"<leader>xe",
+	function() qf.diagnostics({ title = "Errors", severity = vim.diagnostic.severity.ERROR }) end,
+	{ desc = "Errors → quickfix" }
+)
+map("n", "<leader>xX", function() qf.diagnostics({ loclist = true }) end, { desc = "Buffer diagnostics → loclist" })
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 -- nvim 0.12+: float khi nhảy do jump.on_jump trong vim.diagnostic.config (plugins/lspconfig.lua)
 local function jump(count, sev)
