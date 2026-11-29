@@ -17,7 +17,7 @@ o.scrolloff = 4
 o.sidescrolloff = 8
 o.list = true
 -- Indent: chỉ scope hiện tại (mini.indentscope), không vẽ guide tĩnh
-o.listchars = { tab = "│ ", trail = "·", nbsp = "␣" }
+o.listchars = { tab = "│ ", nbsp = "␣" }
 o.fillchars = { eob = " ", diff = "╱" }
 if vim.fn.exists("+winborder") == 1 then
 	o.winborder = "rounded" -- nvim 0.11+
