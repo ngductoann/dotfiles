@@ -34,48 +34,24 @@ require("blink.cmp").setup({
 			end,
 			"fallback",
 		},
-		["<S-Tab>"] = { "snippet_backward", "fallback" },
-		-- cuộn doc: <C-b>/<C-f> của preset (giữ <C-u>/<C-d> insert như gốc)
+		-- <C-y>: nhận luôn mục đầu khi chưa chọn gì (Enter thì chỉ nhận mục đã chọn)
+		["<C-y>"] = { "select_and_accept", "fallback" },
+		-- preset đã có: <S-Tab> snippet lùi, <C-b>/<C-f> cuộn doc (giữ <C-u>/<C-d> insert như gốc)
 	},
 	appearance = {
 		nerd_font_variant = "normal", -- font Nerd Font thường (không Mono): icon cần thêm 1 ô
-		-- Codicons (nf-cod-*) theo đúng bảng kind -> icon của VSCode
-		kind_icons = {
-			Text = "\u{ea93}",
-			Method = "\u{ea8c}",
-			Function = "\u{ea8c}",
-			Constructor = "\u{ea8c}",
-			Field = "\u{eb5f}",
-			Variable = "\u{ea88}",
-			Class = "\u{eb5b}",
-			Interface = "\u{eb61}",
-			Module = "\u{ea8b}",
-			Property = "\u{eb65}",
-			Unit = "\u{ea96}",
-			Value = "\u{ea95}",
-			Enum = "\u{ea95}",
-			Keyword = "\u{eb62}",
-			Snippet = "\u{eb66}",
-			Color = "\u{eb5c}",
-			File = "\u{eb60}",
-			Reference = "\u{ea94}",
-			Folder = "\u{ea83}",
-			EnumMember = "\u{eb5e}",
-			Constant = "\u{eb5d}",
-			Struct = "\u{ea91}",
-			Event = "\u{ea86}",
-			Operator = "\u{eb64}",
-			TypeParameter = "\u{ea92}",
-		},
+		-- Codicons (nf-cod-*) theo đúng bảng kind -> icon của VSCode (dùng chung với navic ở winbar)
+		kind_icons = require("config.util").KIND_ICONS,
 	},
 	completion = {
 		menu = {
 			border = "none",
-			max_height = 8,
+			min_width = 24,
+			max_height = 10,
 			scrollbar = false,
 			draw = {
 				padding = { 1, 2 },
-				gap = 1,
+				gap = 2,
 				snippet_indicator = "",
 				columns = {
 					{ "kind_icon" },
@@ -84,25 +60,26 @@ require("blink.cmp").setup({
 				},
 				components = {
 					kind_icon = { text = function(ctx) return ctx.kind_icon end },
-					label = { width = { max = 36 } },
-					label_description = { width = { max = 14 } },
+					label = { width = { min = 16, max = 48 } },
+					label_description = { width = { max = 24 } },
 				},
 			},
 		},
 		documentation = {
 			auto_show = true,
 			auto_show_delay_ms = 300,
-			window = { border = "none", desired_min_width = 36, max_width = 64, max_height = 14, scrollbar = false },
+			window = { border = "none", desired_min_width = 40, max_width = 72, max_height = 16, scrollbar = false },
 		},
-		-- preselect=false: Enter chỉ nhận gợi ý khi đã chọn (<C-n>/<C-p>/<Up>/<Down>), không thì xuống dòng
-		-- Giới hạn danh sách có thể duyệt sau khi lọc và xếp hạng.
+		-- preselect=false: Enter chỉ nhận gợi ý khi đã chọn (<C-n>/<C-p>/<Up>/<Down>), không thì xuống dòng.
+		-- max_items: giới hạn số mục sau khi lọc + xếp hạng.
 		list = { max_items = 50, selection = { preselect = false, auto_insert = false } },
 	},
 	sources = {
 		per_filetype = { lua = { inherit_defaults = true, "lazydev" } },
 		providers = {
-			-- Hiện nguồn nhanh trước khi LSP chậm trả kết quả; Blink sẽ cập nhật menu sau.
-			lsp = { timeout_ms = 100 },
+			-- Chờ LSP tối đa 400ms rồi hiện nguồn khác trước (mặc định 2s). 100ms quá gắt: menu hay hiện
+			-- snippet/buffer rồi nhảy lại khi LSP về => giật và sai mục đang nhắm.
+			lsp = { timeout_ms = 400 },
 			lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
 			-- Ẩn snippet khi phiên completion bắt đầu từ ký tự trigger của nguồn.
 			snippets = {

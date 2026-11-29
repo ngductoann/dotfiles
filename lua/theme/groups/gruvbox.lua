@@ -378,13 +378,5 @@ return function(c)
 		MiniStatuslineModeReplace = { fg = c.bg0, bg = c.red, bold = true, nocombine = true },
 		MiniStatuslineModeVisual = { fg = c.bg0, bg = c.green, bold = true, nocombine = true },
 		MiniSurround = "IncSearch",
-		MiniTablineCurrent = { fg = c.green, bg = c.bg1, bold = true, reverse = false },
-		MiniTablineFill = "TabLineFill",
-		MiniTablineHidden = { fg = c.bg4, bg = c.bg1, reverse = false },
-		MiniTablineModifiedCurrent = { fg = c.bg1, bg = c.green, bold = true, reverse = false },
-		MiniTablineModifiedHidden = { fg = c.bg1, bg = c.bg4, reverse = false },
-		MiniTablineModifiedVisible = { fg = c.bg1, bg = c.fg1, reverse = false },
-		MiniTablineTabpagesection = "Search",
-		MiniTablineVisible = { fg = c.fg1, bg = c.bg1, reverse = false },
 	}
 end

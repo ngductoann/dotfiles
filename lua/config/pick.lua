@@ -13,7 +13,7 @@ end
 local function fit(wanted, space) return math.max(1, math.min(wanted, space)) end
 
 local function window(anchor, width, height, row, col)
-	return { anchor = anchor, border = "rounded", width = width, height = height, row = row, col = col }
+	return { anchor = anchor, border = "solid", width = width, height = height, row = row, col = col }
 end
 
 local function centered(wide)

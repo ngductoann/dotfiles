@@ -6,7 +6,7 @@ local blend = require("theme").blend
 
 function M.custom(c, base, foreground)
 	local g, float_bg = {}, c.bg_float
-	local function chip(color, bg) return { fg = blend(color, c.fg, 0.78), bg = blend(color, bg, 0.12), bold = true } end
+	local function chip(color, bg) return { fg = blend(color, c.fg, 0.95), bg = blend(color, bg, 0.18), bold = true } end
 
 	-- Statusline: mode và vị trí đậm nhất, nền nhạt dần về đường dẫn ở giữa.
 	local context_bg, diag_bg = float_bg, c.bg_inactive
@@ -64,7 +64,7 @@ function M.custom(c, base, foreground)
 
 	-- Chip mức E/W/I/H và nhãn comment dùng nền pha từ màu chữ.
 	local sev = { Error = c.error, Warn = c.warn, Info = c.info, Hint = c.hint }
-	local function annotation(color) return { fg = blend(color, c.comment, 0.52), bold = true } end
+	local function annotation(color) return { fg = blend(color, c.comment, 0.75), bold = true } end
 	for tag, color in pairs({
 		Fixme = c.error,
 		Todo = c.accent,
@@ -92,7 +92,7 @@ function M.custom(c, base, foreground)
 	g.QfSource = { fg = c.fg_muted }
 	g.QfTitle = { fg = c.accent, bold = true }
 	g.QfWinBar = { fg = c.fg_muted, bg = c.bg }
-	g.QuickFixLine = { bg = blend(c.accent, c.bg, 0.15) }
+	g.QuickFixLine = { bg = blend(c.accent, c.bg, 0.22) }
 	for name, color in pairs(sev) do
 		g["Qf" .. name] = chip(color, c.bg)
 		g["QfCount" .. name] = { fg = color, bold = true }
@@ -104,7 +104,7 @@ function M.custom(c, base, foreground)
 		g["DiagnosticUnderline" .. name] = { sp = color, undercurl = true }
 		g["DiagnosticSign" .. name] = chip(color, c.bg)
 		g["DiagnosticChip" .. name] = chip(color, c.bg) -- virtual text
-		g["DiagnosticVirtualText" .. name] = { fg = blend(color, c.fg, 0.75) }
+		g["DiagnosticVirtualText" .. name] = { fg = blend(color, c.fg, 0.9) }
 		g["DiagnosticNum" .. name] = { fg = color, bold = true } -- số dòng có diagnostic
 		g["DiagnosticFloating" .. name] = "NormalFloat" -- message float chữ thường, chỉ chip có màu
 		g["DiagnosticFloatChip" .. name] = chip(color, float_bg)
@@ -147,11 +147,21 @@ function M.custom(c, base, foreground)
 		Folder = "Directory",
 		Reference = "Special",
 		Event = "Special",
+		-- Chỉ có ở documentSymbol (breadcrumb navic)
+		Namespace = "@module",
+		Package = "@module",
+		String = "String",
+		Number = "Number",
+		Boolean = "Boolean",
+		Array = "Type",
+		Object = "Type",
+		Key = "@property",
+		Null = "Constant",
 	}
 	for kind, fallback in pairs(kind_fallback) do
 		local group = "BlinkCmpKind" .. kind
 		local color = (base[group] and foreground(group)) or (fallback and foreground(fallback))
-		g[group] = { fg = color and blend(color, c.fg_secondary, 0.45) or c.fg_muted }
+		g[group] = { fg = color and blend(color, c.fg_secondary, 0.85) or c.fg_secondary }
 	end
 	g.BlinkCmpKind = { fg = c.fg_secondary }
 	g.BlinkCmpMenu = "NormalFloat"
@@ -173,19 +183,6 @@ function M.custom(c, base, foreground)
 	g.BlinkCmpSignatureHelp = "BlinkCmpDoc"
 	g.BlinkCmpSignatureHelpBorder = "BlinkCmpSignatureHelp"
 	g.BlinkCmpSignatureHelpActiveParameter = { fg = c.accent, bold = true, underline = true }
-
-	-- Tabline buffer (plugins/mini-tabline.lua) giống status bar tmux (scripts/themes.lua) ngay bên dưới: nền editor,
-	-- buffer hiện tại = khối bg_raised chữ đậm (= window hiện tại), buffer khác chữ mờ; đã sửa => chữ màu changed.
-	-- Ghi đè MiniTabline* của groups/ (vscode.nvim không có, theme khác mỗi cái một kiểu) => mọi theme cùng một dòng.
-	g.MiniTablineFill = { bg = c.bg }
-	g.MiniTablineCurrent = { fg = c.fg, bg = c.bg_raised, bold = true }
-	g.MiniTablineVisible = { fg = c.fg_secondary, bg = c.bg }
-	g.MiniTablineHidden = { fg = c.fg_muted, bg = c.bg }
-	g.MiniTablineModifiedCurrent = { fg = c.changed, bg = c.bg_raised, bold = true }
-	g.MiniTablineModifiedVisible = { fg = c.changed, bg = c.bg }
-	g.MiniTablineModifiedHidden = { fg = blend(c.changed, c.fg_muted, 0.75), bg = c.bg }
-	g.MiniTablineTrunc = "MiniTablineHidden"
-	g.MiniTablineTabpagesection = chip(c.mode_normal, c.bg)
 
 	-- Viền split mờ, kết hợp với nền riêng của split không focus.
 	g.WinSeparator = { fg = c.bg_raised }
@@ -261,7 +258,7 @@ function M.custom(c, base, foreground)
 	local heading = { c.accent, c.fg_emphasis, c.fg_emphasis, c.fg_bright, c.fg_bright, c.fg_secondary }
 	for i, color in ipairs(heading) do
 		g["@markup.heading." .. i] = { fg = color, bold = true }
-		g["@markup.heading." .. i .. ".marker"] = { fg = blend(c.accent, c.bg, 0.5) }
+		g["@markup.heading." .. i .. ".marker"] = { fg = blend(c.accent, c.bg, 0.75) }
 	end
 	g["@markup.strong"] = { fg = c.fg_emphasis, bold = true }
 	g["@markup.italic"] = { italic = true }
@@ -318,9 +315,42 @@ function M.custom(c, base, foreground)
 	g.OilGitStatusIndexIgnored = { fg = c.fg_faint }
 	g.OilGitStatusWorkingTreeIgnored = { fg = c.fg_faint }
 
-	-- Winbar (config/winbar.lua, chỉ khi có >= 2 split file): split đang focus chữ sáng, split khác mờ
-	g.WinBar = { fg = c.fg_secondary, bg = c.bg, bold = true }
+	-- Winbar (config/winbar.lua): cùng khối phẳng với statusline. Split đang focus: chip tên file nền bg_float
+	-- (như StlContext) mở bằng vạch accent, icon file màu MiniIcons*; breadcrumb nền thường, icon kind cùng màu
+	-- completion (BlinkCmpKind*), symbol ngoài chữ phụ, symbol trong cùng sáng đậm, chevron mờ. Split khác: chữ mờ.
+	g.WinBar = { fg = c.fg_secondary, bg = c.bg }
 	g.WinBarNC = { fg = c.fg_muted, bg = c.bg }
+	g.WinBarAccent = { fg = c.accent, bg = float_bg }
+	g.WinBarFile = { fg = c.fg_emphasis, bg = float_bg, bold = true }
+	g.WinBarFileModified = { fg = c.changed, bg = float_bg }
+	g.WinBarModified = { fg = c.changed, bg = c.bg }
+	for _, color in ipairs({ "Azure", "Blue", "Cyan", "Green", "Grey", "Orange", "Purple", "Red", "Yellow" }) do
+		-- Preset không định nghĩa MiniIcons* (vscode, visualstudio): màu cùng tên trong palette
+		-- (palette báo lỗi khi thiếu tên => pcall)
+		local ok, fallback = pcall(function() return c[color == "Azure" and "blue" or color:lower()] end)
+		fallback = ok and fallback or c.fg_secondary
+		g["WinBarIcon" .. color] = { fg = foreground("MiniIcons" .. color) or fallback, bg = float_bg }
+	end
+	g.WinBarSymbol = { fg = c.fg_emphasis, bg = c.bg, bold = true }
+	g.NavicText = { fg = c.fg_secondary, bg = c.bg }
+	g.NavicSeparator = { fg = c.fg_muted, bg = c.bg }
+	for kind in pairs(kind_fallback) do
+		g["NavicIcons" .. kind] = "BlinkCmpKind" .. kind
+	end
+	-- Navbuddy (config/navbuddy.lua): khung như mini.pick, dòng chọn = PmenuSel, nhánh đang đi qua tô nhạt,
+	-- chevron + số con mờ; ở buffer gốc: scope nền accent rất nhạt, tên symbol đậm hơn
+	g.NavbuddyNormal = "NormalFloat"
+	g.NavbuddyBorder = "MiniPickBorder"
+	g.NavbuddyTitle = "FloatTitle"
+	g.NavbuddyTitleMuted = { fg = c.fg_secondary, bg = float_bg }
+	g.NavbuddySelected = "PmenuSel"
+	g.NavbuddyTrail = { fg = c.fg_emphasis, bg = blend(c.accent, float_bg, 0.09) }
+	g.NavbuddyChevron = { fg = c.fg_muted }
+	g.NavbuddyCount = { fg = blend(c.fg_muted, float_bg, 0.75) }
+	g.NavbuddyKey = { fg = c.accent, bg = float_bg, bold = true }
+	g.NavbuddyHint = { fg = c.fg_muted, bg = float_bg }
+	g.NavbuddyScope = { bg = blend(c.accent, c.bg, 0.08) }
+	g.NavbuddyName = { bg = blend(c.accent, c.bg, 0.24), bold = true }
 	-- Starter (plugins/mini-starter.lua): tiêu đề accent, dòng phụ mờ, phím tắt = chữ đầu màu accent
 	-- Logo: gradient accent → hint từ trên xuống
 	for i = 1, 6 do
@@ -346,6 +376,7 @@ function M.inactive(c)
 	return {
 		Normal = { fg = c.fg, bg = c.bg_inactive },
 		WinBarNC = { fg = c.fg_muted, bg = c.bg_inactive },
+		WinBarModified = { fg = c.changed, bg = c.bg_inactive },
 	}
 end
 

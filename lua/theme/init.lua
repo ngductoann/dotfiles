@@ -44,7 +44,7 @@ M.roles = {
 	bg_float = function(c) return M.blend(c.fg, c.bg, 0.06) end,
 	bg_line = function(c) return M.blend(c.fg, c.bg, 0.08) end,
 	bg_selected = function(c) return M.blend(c.accent, c.bg_float, 0.18) end,
-	bg_selection = function(c) return M.blend(c.mode_visual, c.bg, 0.26) end,
+	bg_selection = function(c) return M.blend(c.mode_visual, c.bg, 0.3) end,
 	bg_search_match = function(c) return M.blend(c.cursearch, c.bg, 0.19) end,
 	bg_search_current = function(c) return M.blend(c.cursearch, c.bg, 0.31) end,
 
@@ -85,10 +85,10 @@ M.roles = {
 	ansi15 = "fg_emphasis",
 
 	-- Nền pha từ màu nhấn để giữ độ tương phản của chữ trên diff
-	bg_diff_add = function(c) return M.blend(c.added, c.bg, 0.15) end,
-	bg_diff_delete = function(c) return M.blend(c.removed, c.bg, 0.14) end,
-	bg_diff_change = function(c) return M.blend(c.changed, c.bg, 0.10) end,
-	bg_diff_text = function(c) return M.blend(c.changed, c.bg, 0.22) end,
+	bg_diff_add = function(c) return M.blend(c.added, c.bg, 0.2) end,
+	bg_diff_delete = function(c) return M.blend(c.removed, c.bg, 0.19) end,
+	bg_diff_change = function(c) return M.blend(c.changed, c.bg, 0.14) end,
+	bg_diff_text = function(c) return M.blend(c.changed, c.bg, 0.3) end,
 }
 
 -- Giải tham chiếu: mỗi khoá thành hex. Báo lỗi khi thiếu màu, tham chiếu vòng hoặc giá trị không phải hex.

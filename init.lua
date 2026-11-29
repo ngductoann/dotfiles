@@ -58,7 +58,6 @@ local plugins = {
 	"mini-icons",
 	"mini-notify",
 	"mini-statusline",
-	"mini-tabline",
 	"mini-clue",
 	"mini-starter",
 	-- Editor
@@ -87,7 +86,7 @@ local plugins = {
 -- buffer thường (:enew) sau startup. Mở nvim trống / starter nhanh gấp đôi (~18ms thay vì ~38ms).
 -- BufReadPre: kịp FileType của buffer đó. Không dùng InsertEnter: blink nạp giữa event thì
 -- lượt gõ đầu không có gợi ý.
-local file_plugins = { "mason", "lazydev", "blink", "lspconfig", "copilot", "conform", "nvim-lint" }
+local file_plugins = { "mason", "lazydev", "blink", "navic", "lspconfig", "copilot", "conform", "nvim-lint" }
 
 local function load(list)
 	for _, mod in ipairs(list) do

@@ -72,10 +72,10 @@ function M.groups(c, base, foreground)
 	}
 
 	for name, fallback in pairs(subdued) do
-		g[name] = tint(name, fallback, 0.28)
+		g[name] = tint(name, fallback, 0.55)
 	end
 	for name, fallback in pairs(calls) do
-		g[name] = tint(name, fallback, 0.36)
+		g[name] = tint(name, fallback, 0.65)
 	end
 
 	for name, fallback in pairs({
@@ -119,14 +119,14 @@ function M.groups(c, base, foreground)
 		["@keyword.import"] = "Include",
 		["@keyword.modifier"] = "Keyword",
 	}) do
-		g[name] = tint(name, fallback, 0.60)
+		g[name] = tint(name, fallback, 0.88)
 	end
 	for name, fallback in pairs({
 		["@function"] = "Function",
 		["@function.method"] = "Function",
 		["@type.definition"] = "Type",
 	}) do
-		g[name] = tint(name, fallback, 0.74)
+		g[name] = tint(name, fallback, 1.0)
 		g[name].bold = true
 	end
 	for name, fallback in pairs({
@@ -138,7 +138,7 @@ function M.groups(c, base, foreground)
 		["@keyword.repeat"] = "Repeat",
 		["@keyword.exception"] = "Exception",
 	}) do
-		g[name] = tint(name, fallback, 0.74)
+		g[name] = tint(name, fallback, 1.0)
 	end
 
 	-- Các token hàm và biến để Tree-sitter phân biệt khai báo, lời gọi và biến builtin.
@@ -167,7 +167,7 @@ function M.groups(c, base, foreground)
 	end
 	for _, token in ipairs({ "builtinType", "class", "enum", "interface", "struct", "type", "typeParameter" }) do
 		local name = "@lsp.type." .. token
-		g[name] = tint(name, token == "builtinType" and "@type.builtin" or "@type", 0.60)
+		g[name] = tint(name, token == "builtinType" and "@type.builtin" or "@type", 0.88)
 		g["@lsp.typemod." .. token .. ".defaultLibrary"] = name
 	end
 	g["@lsp.typemod.keyword.controlFlow"] = "@keyword.conditional"
@@ -193,16 +193,16 @@ function M.groups(c, base, foreground)
 				parent = parent:match("^(.*)%.[^.]+$")
 			end
 			-- Ghi riêng để việc tìm group cha không phụ thuộc thứ tự duyệt base.
-			variants[name] = parent or tint(name, nil, 0.45)
+			variants[name] = parent or tint(name, nil, 0.7)
 		end
 	end
 	for _, lang in ipairs({ "css", "json", "jsonc", "toml", "yaml" }) do
 		local property, str = "@property." .. lang, "@string." .. lang
 		if base[property] then
-			variants[property] = tint(property, "@property", 0.42)
+			variants[property] = tint(property, "@property", 0.7)
 		end
 		if base[str] then
-			variants[str] = tint(str, "@string", 0.60)
+			variants[str] = tint(str, "@string", 0.88)
 		end
 	end
 	return vim.tbl_extend("force", g, variants)

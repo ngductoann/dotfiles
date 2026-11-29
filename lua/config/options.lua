@@ -88,7 +88,7 @@ o.foldenable = true
 o.foldtext = "v:lua.require'config.ui'.foldtext()"
 o.fillchars:append({ fold = " " })
 
-o.showtabline = 0 -- tự bật khi >= 2 buffer/tab (plugins/mini-tabline.lua)
+o.showtabline = 0 -- không tabline: tên file + breadcrumb ở winbar (config/winbar.lua)
 
 -- Hiệu năng / tmux
 o.updatetime = 200

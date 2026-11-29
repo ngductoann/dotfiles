@@ -246,8 +246,6 @@ function M.zen()
 	local fc = vim.go.fillchars:gsub("vert:[^,]*", ""):gsub(",,+", ","):gsub("^,", ""):gsub(",$", "")
 	wo.fillchars = (fc ~= "" and fc .. "," or "") .. "vert: "
 	zen_layout()
-	-- Sau lượt update đã schedule của plugins/mini-tabline.lua (TabNew) => tab zen không có tabline
-	vim.schedule(function() vim.o.showtabline = 0 end)
 
 	api.nvim_create_autocmd("WinEnter", {
 		group = zen_group,
@@ -267,14 +265,6 @@ function M.zen()
 		end,
 	})
 	api.nvim_create_autocmd("VimResized", { group = zen_group, callback = zen_layout })
-	api.nvim_create_autocmd({ "TabEnter", "TabLeave" }, {
-		group = zen_group,
-		callback = function(ev)
-			if zen and api.nvim_get_current_tabpage() == zen.tab then
-				vim.o.showtabline = ev.event == "TabEnter" and 0 or 2
-			end
-		end,
-	})
 end
 
 vim.keymap.set("n", "<leader>uz", M.zen, { desc = "Toggle zen" })
