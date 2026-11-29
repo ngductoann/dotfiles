@@ -2,6 +2,7 @@ vim.g.autoformat = true
 
 local o = vim.opt
 
+o.autoread = true
 -- Giao diện
 o.number = true
 o.relativenumber = true

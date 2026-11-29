@@ -31,7 +31,9 @@ vim.api.nvim_create_autocmd("User", {
 	pattern = "BlinkCmpMenuOpen",
 	callback = function()
 		local buf = vim.api.nvim_get_current_buf()
-		if paused or not vim.api.nvim_get_mode().mode:match("^i") then return end
+		if paused or not vim.api.nvim_get_mode().mode:match("^i") then
+			return
+		end
 		if not ic.is_enabled({ bufnr = buf }) or #vim.lsp.get_clients({ bufnr = buf, name = "copilot" }) == 0 then
 			return
 		end
@@ -46,6 +48,8 @@ vim.api.nvim_create_autocmd("User", {
 		local buf = paused
 		paused = nil
 		-- chỉ trả lại khi Copilot vẫn đang bật toàn cục (có thể vừa <leader>ue tắt lúc menu mở)
-		if buf and vim.api.nvim_buf_is_valid(buf) and ic.is_enabled() then ic.enable(true, { bufnr = buf }) end
+		if buf and vim.api.nvim_buf_is_valid(buf) and ic.is_enabled() then
+			ic.enable(true, { bufnr = buf })
+		end
 	end,
 })
