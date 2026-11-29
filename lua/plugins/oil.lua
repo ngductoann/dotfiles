@@ -10,6 +10,10 @@ vim.pack.add({
 
 local map = vim.keymap.set
 
+-- Style phẳng (giống mini.pick): viền là dấu cách cùng nền float (FloatBorder có nền
+-- = NormalFloat ở mọi theme), vẫn giữ hàng trên để hiện title (đường dẫn / tên file preview).
+local FLAT = { " ", " ", " ", " ", " ", " ", " ", " " }
+
 local detail = false
 local cols_simple = { "icon" }
 local cols_detail = { "icon", { "size", highlight = "Comment" }, { "mtime", highlight = "Comment", format = "%d/%m/%y %H:%M" } }
@@ -38,7 +42,7 @@ local function oil_setup()
 			padding = 2,
 			max_width = 0.85,
 			max_height = 0.8,
-			border = "rounded",
+			border = FLAT,
 			preview_split = "right",
 		},
 		preview_win = {
@@ -48,7 +52,10 @@ local function oil_setup()
 				return stat ~= nil and stat.size > 1024 * 1024
 			end,
 		},
-		confirmation = { border = "rounded" },
+		confirmation = { border = FLAT },
+		progress = { border = FLAT },
+		keymaps_help = { border = FLAT },
+		ssh = { border = FLAT },
 		-- Trả <C-h>/<C-l> cho tmux-navigator, <C-s> cho save. Split: <C-v>/<C-x>
 		keymaps = {
 			["<C-h>"] = false,
