@@ -9,7 +9,7 @@ cursor = "#c6c6c6"
 
 [colors.selection]
 text = "CellForeground"
-background = "#3a2c3c"
+background = "#413043"
 
 [colors.normal]
 black   = "#0d0d0d"
