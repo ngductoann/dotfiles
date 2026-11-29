@@ -41,12 +41,25 @@ map("x", ">", ">gv")
 -- Buffers
 -- Chuyển buffer: [b / ]b (mặc định nvim), giữ H / L gốc (đầu / cuối màn hình)
 map("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Other buffer" })
-map("n", "<leader>bd", function() require("mini.bufremove").delete(0, false) end, { desc = "Delete buffer" })
+-- Tự hỏi xác nhận (mini.bufremove chỉ hiện số buffer) => hiện tên file
+local function buf_delete(b)
+	b = b == 0 and vim.api.nvim_get_current_buf() or b
+	if vim.bo[b].modified then
+		local name = vim.api.nvim_buf_get_name(b)
+		name = name == "" and "[No Name]" or vim.fn.fnamemodify(name, ":~:.")
+		local msg = string.format("%s có thay đổi chưa lưu. Vẫn xoá?", name)
+		if vim.fn.confirm(msg, "&No\n&Yes", 1, "Question") ~= 2 then
+			return
+		end
+	end
+	require("mini.bufremove").delete(b, true)
+end
+map("n", "<leader>bd", function() buf_delete(0) end, { desc = "Delete buffer" })
 map("n", "<leader>bo", function()
 	local cur = vim.api.nvim_get_current_buf()
 	for _, b in ipairs(vim.api.nvim_list_bufs()) do
 		if b ~= cur and vim.bo[b].buflisted then
-			require("mini.bufremove").delete(b, false)
+			buf_delete(b)
 		end
 	end
 end, { desc = "Delete other buffers" })
