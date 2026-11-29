@@ -1,4 +1,4 @@
-local is_file_buffer = require("config.buffer").is_file_buffer
+local is_file_buffer = require("config.util").is_file_buffer
 
 -- Hook phải tạo TRƯỚC vim.pack.add để bắt cả lần cài đầu tiên
 vim.api.nvim_create_autocmd("PackChanged", {

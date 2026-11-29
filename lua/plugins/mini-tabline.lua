@@ -28,17 +28,7 @@ end
 update()
 local group = vim.api.nvim_create_augroup("user_tabline", { clear = true })
 -- Lúc BufDelete buffer vẫn còn listed; gom các event liên tiếp rồi đếm một lần.
-local pending = false
-local function update_later()
-	if pending then
-		return
-	end
-	pending = true
-	vim.schedule(function()
-		pending = false
-		update()
-	end)
-end
+local update_later = require("config.util").batch(update)
 vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete", "TabNew", "TabClosed", "SessionLoadPost", "VimEnter" }, {
 	group = group,
 	callback = update_later,

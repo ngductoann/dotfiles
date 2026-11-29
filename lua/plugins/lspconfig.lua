@@ -11,7 +11,7 @@ vim.lsp.log.set_level(vim.log.levels.ERROR)
 
 -- Capabilities của blink: plugin/blink-cmp.lua tự gộp vào vim.lsp.config("*") (jdtls tự lấy riêng)
 
-local is_file_buffer = require("config.buffer").is_file_buffer
+local is_file_buffer = require("config.util").is_file_buffer
 local enabled = {}
 for name, server in pairs(require("config.servers").servers) do
 	local cfg = vim.tbl_extend("force", {}, server)

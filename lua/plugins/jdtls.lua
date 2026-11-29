@@ -2,7 +2,7 @@
 -- jdtls do mason tự cài (plugins/mason.lua)
 vim.pack.add({ "https://github.com/mfussenegger/nvim-jdtls" }, { load = function() end }) -- lazy thật: không source plugin/ lúc startup
 
-local is_file_buffer = require("config.buffer").is_file_buffer
+local is_file_buffer = require("config.util").is_file_buffer
 
 -- Ưu tiên theo nhóm (nvim 0.12+): root thật của build trước, rồi .git, cuối cùng mới tới
 -- pom.xml / build.gradle gần nhất => project nhiều module dùng chung 1 jdtls

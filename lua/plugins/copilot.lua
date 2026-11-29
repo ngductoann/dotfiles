@@ -1,6 +1,6 @@
 -- Copilot (native inline completion, nvim 0.12+, server copilot-language-server của mason).
 -- Mặc định TẮT, <leader>ue bật/tắt. Tab nhận gợi ý: plugins/blink.lua
-local is_file_buffer = require("config.buffer").is_file_buffer
+local is_file_buffer = require("config.util").is_file_buffer
 
 vim.lsp.config("copilot", {
 	root_dir = function(buf, on_dir)

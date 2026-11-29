@@ -1,7 +1,7 @@
 vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
 
 local conform = require("conform")
-local is_file_buffer = require("config.buffer").is_file_buffer
+local is_file_buffer = require("config.util").is_file_buffer
 local prettier = { "prettier" }
 local clang_format = { ".clang-format", "_clang-format" }
 local lsp_by_ft = { c = "clangd", cpp = "clangd", java = "jdtls", rust = "rust_analyzer" }

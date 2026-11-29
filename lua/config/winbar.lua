@@ -6,7 +6,8 @@
 local api = vim.api
 local WINBAR = "%=%<%{&modified ? '+ ' : ''}%{get(w:, 'user_winbar_name', '')} "
 
-local is_file_buffer = require("config.buffer").is_file_buffer
+local util = require("config.util")
+local is_file_buffer = util.is_file_buffer
 
 local function disambiguate(label, path, siblings)
 	local parent = vim.fs.dirname(path)
@@ -70,17 +71,7 @@ local function update(closing)
 end
 
 -- Một lượt schedule cho cả loạt event (session load, :tabnew... tạo nhiều cửa sổ một lúc)
-local pending = false
-local function update_later()
-	if pending then
-		return
-	end
-	pending = true
-	vim.schedule(function()
-		pending = false
-		update()
-	end)
-end
+local update_later = util.batch(update)
 
 local group = api.nvim_create_augroup("user_winbar", { clear = true })
 -- Cập nhật ngay (layout không nhảy 1 frame) + lượt schedule: lúc WinNew/BufWinEnter buftype/float có thể chưa đặt xong

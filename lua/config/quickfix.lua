@@ -16,6 +16,7 @@
 local M = {}
 local api, fn = vim.api, vim.fn
 local diag = require("config.diagnostic")
+local util = require("config.util")
 local ns = api.nvim_create_namespace("user_qf")
 local ns_head = api.nvim_create_namespace("user_qf_head")
 
@@ -24,10 +25,10 @@ local MIN_HEIGHT, MAX_HEIGHT = 3, 14
 local INDENT = "    "
 
 -- Ký hiệu mức giống diagnostic (E W I H, theo thứ tự hiển thị) => tên group màu
-local TYPES = diag.SEV
+local TYPES = util.SEV
 local TYPE_HL = {}
 for i, t in ipairs(TYPES) do
-	TYPE_HL[t] = diag.SEV_HL[i]
+	TYPE_HL[t] = util.SEV_HL[i]
 end
 -- Mức của mục, nil nếu không thuộc E/W/I/H. N (note, như vim.diagnostic.toqflist) => H như sign/statusline.
 local function level(it)

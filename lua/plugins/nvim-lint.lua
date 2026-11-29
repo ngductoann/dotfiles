@@ -1,7 +1,7 @@
 vim.pack.add({ "https://github.com/mfussenegger/nvim-lint" })
 
 local lint = require("lint")
-local is_file_buffer = require("config.buffer").is_file_buffer
+local is_file_buffer = require("config.util").is_file_buffer
 lint.linters_by_ft = {
 	dockerfile = { "hadolint" },
 	go = { "golangcilint" },

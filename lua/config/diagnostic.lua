@@ -10,8 +10,8 @@
 local M = {}
 local api = vim.api
 
-M.SEV = { "E", "W", "I", "H" } -- theo vim.diagnostic.severity (ERROR = 1 ... HINT = 4)
-M.SEV_HL = { "Error", "Warn", "Info", "Hint" }
+local util = require("config.util")
+local SEV, SEV_HL = util.SEV, util.SEV_HL
 
 -- "lua_ls(211)": nguồn (bỏ dấu chấm cuối) + code. Dùng chung với quickfix.
 function M.source_label(source, code)
@@ -65,10 +65,10 @@ local function render(buf, force)
 		return
 	end
 	local d = line[1]
-	local name = M.SEV_HL[d.severity]
+	local name = SEV_HL[d.severity]
 	local chunks = {
 		{ "  " },
-		{ " " .. M.SEV[d.severity] .. " ", "DiagnosticChip" .. name },
+		{ " " .. SEV[d.severity] .. " ", "DiagnosticChip" .. name },
 		{ " " .. d.message:match("^[^\n]*"), "DiagnosticVirtualText" .. name },
 	}
 	if #line > 1 then
@@ -117,7 +117,7 @@ api.nvim_create_autocmd("BufWipeout", {
 
 -- ─── Config ──────────────────────────────────────────────────────────────────
 local numhl = {}
-for i, name in ipairs(M.SEV_HL) do
+for i, name in ipairs(SEV_HL) do
 	numhl[i] = "DiagnosticNum" .. name
 end
 
@@ -138,7 +138,7 @@ vim.diagnostic.config({
 		header = "",
 		source = false,
 		-- Prefix chỉ có một màu => chip " E " rồi khoảng trắng nằm ở đầu message (dòng tiếp theo thụt theo)
-		prefix = function(d) return " " .. M.SEV[d.severity] .. " ", "DiagnosticFloatChip" .. M.SEV_HL[d.severity] end,
+		prefix = function(d) return " " .. SEV[d.severity] .. " ", "DiagnosticFloatChip" .. SEV_HL[d.severity] end,
 		format = function(d) return " " .. d.message:gsub("\n", "\n ") end,
 		suffix = function(d)
 			local src = M.source_label(d.source, d.code)
@@ -147,7 +147,7 @@ vim.diagnostic.config({
 	},
 	-- Nhảy diagnostic (]d [d ]D [D mặc định + ]e [e ở config/keymaps.lua) => mở float tại cursor
 	jump = { on_jump = function(_, buf) vim.diagnostic.open_float({ bufnr = buf, scope = "cursor", focus = false }) end },
-	signs = { text = M.SEV, numhl = numhl },
+	signs = { text = SEV, numhl = numhl },
 })
 
 return M

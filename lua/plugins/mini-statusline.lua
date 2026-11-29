@@ -17,7 +17,7 @@ local function diff()
 	return table.concat(out, " ")
 end
 
-local diag_parts = { "E", "W", "I", "H" } -- Cùng thứ tự với vim.diagnostic.severity
+local diag_parts = require("config.util").SEV
 -- Đếm lại khi DiagnosticChanged, thay vì duyệt diagnostics mỗi lần vẽ statusline.
 local diagnostic_text = {}
 local function diagnostics()
