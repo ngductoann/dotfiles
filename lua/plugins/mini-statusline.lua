@@ -37,6 +37,9 @@ local function diagnostics()
 	return text
 end
 
+-- Tối đa LSP_MAX ô: lấy lần lượt các tên còn vừa, phần dư gom thành "+N".
+local LSP_MAX = 30
+local width = vim.fn.strdisplaywidth
 local function lsp()
 	local names = {}
 	for _, c in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
@@ -45,7 +48,24 @@ local function lsp()
 		end
 	end
 	table.sort(names)
-	return (table.concat(names, ", "):gsub("%%", "%%%%"))
+	local text = table.concat(names, ", ")
+	if width(text) > LSP_MAX then
+		local shown, used = {}, 0
+		for i, name in ipairs(names) do
+			local rest = i < #names and width(" +" .. (#names - i)) or 0
+			local add = width(name) + (i > 1 and 2 or 0)
+			if used + add + rest > LSP_MAX then
+				break
+			end
+			shown[i], used = name, used + add
+		end
+		if #shown == 0 then
+			-- Tên đầu tiên một mình đã quá dài: cắt bớt.
+			shown[1] = vim.fn.strcharpart(names[1], 0, LSP_MAX - 1 - (#names > 1 and width(" +" .. (#names - 1)) or 0)) .. "…"
+		end
+		text = table.concat(shown, ", ") .. (#shown < #names and " +" .. (#names - #shown) or "")
+	end
+	return (text:gsub("%%", "%%%%"))
 end
 
 -- Oil: "oil:///home/u/x/" => "~/x/" (+ dấu sửa chưa lưu); buffer khác: section có sẵn
