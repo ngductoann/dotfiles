@@ -1,4 +1,4 @@
-# Sinh từ lua/theme/palettes/onedark.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ nvim/lua/theme/palettes/onedark.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
 background = #0d0d0d
 foreground = #c6c6c6
 cursor-color = #c6c6c6

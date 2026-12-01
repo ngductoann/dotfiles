@@ -1,0 +1,27 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+# yazi (>= 26.x): chỉ ghi phần khác mặc định (preset: github.com/sxyazi/yazi/tree/main/yazi-config/preset).
+# Màu ở theme.toml (sinh theo theme bởi scripts/themes.lua), phím ở keymap.toml.
+# Preview đầy đủ cần: fd, rg, fzf, zoxide, jq, 7z, ffmpeg, poppler-utils, imagemagick, resvg (xem README).
+
+[mgr]
+ratio          = [ 1, 3, 4 ]
+sort_by        = "natural"        # file2 < file10
+sort_dir_first = true
+linemode       = "size"
+show_hidden    = true
+scrolloff      = 8                # = scrolloff nvim
+
+[preview]
+wrap      = "no"
+tab_size  = 4
+max_width  = 1000
+max_height = 1000
+
+[opener]
+# Mở bằng $EDITOR (nvim), cả khi chọn nhiều file
+edit = [
+	{ run = "${EDITOR:-nvim} %s", desc = "$EDITOR", block = true, for = "unix" },
+]
+
+[input]
+cursor_blink = false

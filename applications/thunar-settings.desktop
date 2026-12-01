@@ -1,0 +1,5 @@
+# Ẩn khỏi rofi drun (ghi đè /usr/share/applications/thunar-settings.desktop)
+[Desktop Entry]
+Type=Application
+Name=Thunar Preferences
+NoDisplay=true

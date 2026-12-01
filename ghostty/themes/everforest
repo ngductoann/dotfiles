@@ -1,4 +1,4 @@
-# Sinh từ lua/theme/palettes/everforest.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ nvim/lua/theme/palettes/everforest.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
 background = #272e33
 foreground = #d3c6aa
 cursor-color = #d3c6aa

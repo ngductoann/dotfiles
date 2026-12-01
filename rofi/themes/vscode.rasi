@@ -1,0 +1,13 @@
+// Sinh từ nvim/lua/theme/palettes/vscode.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+* {
+    bg:       #1c1d1e;
+    bg-input: #313233;
+    bg-sel:   #24353c;
+    fg:       #bbbebf;
+    fg-sel:   #ededed;
+    muted:    #858889;
+    accent:   #48a0c7;
+    border:   #32687f;
+    urgent:   #f48771;
+    hl:       bold #48a0c7; // highlight không nhận biến bên trong
+}

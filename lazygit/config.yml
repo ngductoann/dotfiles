@@ -1,0 +1,24 @@
+# lazygit => ~/.config/lazygit/config.yml. Sửa tay thoải mái, trừ khối giữa "# theme:begin" và "# theme:end":
+# scripts/themes.lua ghi đè khối đó theo theme đang dùng (đổi theme: scripts/link-dotfiles.sh <tên>).
+gui:
+  nerdFontsVersion: "3"
+  border: single # góc vuông như nvim/tmux/rofi
+  showBottomLine: false
+  # theme:begin
+  theme:
+    activeBorderColor: ["#7abcff", bold]
+    inactiveBorderColor: ["#303030"]
+    searchingActiveBorderColor: ["#e5c07b", bold]
+    optionsTextColor: ["#7abcff"]
+    selectedLineBgColor: ["#2a3642"]
+    inactiveViewSelectedLineBgColor: ["#1c1c1c"]
+    cherryPickedCommitFgColor: ["#7abcff"]
+    cherryPickedCommitBgColor: ["#303030"]
+    markedBaseCommitFgColor: ["#7abcff"]
+    markedBaseCommitBgColor: ["#303030"]
+    unstagedChangesColor: ["#d07575"]
+    defaultFgColor: ["#c6c6c6"]
+  # theme:end
+git:
+  paging:
+    colorArg: always

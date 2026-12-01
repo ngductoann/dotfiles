@@ -1,4 +1,4 @@
-# Sinh từ lua/theme/palettes/gruvbox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ nvim/lua/theme/palettes/gruvbox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
 background = #282828
 foreground = #ebdbb2
 cursor-color = #ebdbb2

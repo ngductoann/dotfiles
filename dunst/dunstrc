@@ -1,0 +1,68 @@
+# dunst (thông báo + OSD âm lượng/độ sáng của i3/system.sh) · dunst >= 1.9
+# Kiểu retro/terminal: font mono, góc vuông, khung dày. Chỉ bố cục ở đây. Màu: dunstrc.d/colors.conf sinh bởi scripts/themes.lua theo theme đang dùng
+# (drop-in trong dunstrc.d/ được nạp sau và đè lên file này).
+
+[global]
+monitor = 0
+follow = keyboard
+origin = top-right
+offset = (8, 40) # dưới polybar (cao 32)
+width = (0, 400)
+height = (0, 240)
+notification_limit = 5
+gap_size = 4
+padding = 10
+horizontal_padding = 12
+text_icon_padding = 10
+frame_width = 3 # cùng viền cửa sổ i3
+corner_radius = 0
+separator_height = 0
+sort = urgency_descending
+idle_threshold = 120
+
+font = CaskaydiaMono Nerd Font, DejaVu Sans Mono 10
+markup = full
+# [app] tiêu đề / nội dung — tên app mờ như prompt
+# alpha dạng số (65535 = 100%): dunst coi "%'" là mã format nên không viết được "55%"
+format = "<span alpha='36000'>[%a]</span> <b>%s</b>\n%b"
+alignment = left
+vertical_alignment = center
+ellipsize = middle
+word_wrap = yes
+show_age_threshold = 60
+stack_duplicates = true
+hide_duplicate_count = false
+show_indicators = no
+
+icon_position = left
+min_icon_size = 24
+max_icon_size = 32
+
+# Thanh tiến trình (OSD: -h int:value:<phần trăm>)
+progress_bar = true
+progress_bar_height = 8
+progress_bar_frame_width = 0
+progress_bar_min_width = 220
+progress_bar_max_width = 360
+progress_bar_corner_radius = 0
+
+mouse_left_click = do_action, close_current
+mouse_middle_click = close_all
+mouse_right_click = close_current
+
+[urgency_low]
+timeout = 4
+
+[urgency_normal]
+timeout = 6
+
+[urgency_critical]
+timeout = 0
+
+# OSD của system.sh (appname "system"): một dòng chữ mono, thanh % vẽ bằng ký tự (█░), không icon, không lưu lịch sử
+[system_osd]
+appname = system
+format = "%s"
+alignment = center
+icon_position = off
+history_ignore = yes

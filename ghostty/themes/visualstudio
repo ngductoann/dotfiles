@@ -1,4 +1,4 @@
-# Sinh từ lua/theme/palettes/visualstudio.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ nvim/lua/theme/palettes/visualstudio.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
 background = #1e1e1e
 foreground = #dcdcdc
 cursor-color = #dcdcdc

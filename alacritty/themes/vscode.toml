@@ -1,4 +1,4 @@
-# Sinh từ lua/theme/palettes/vscode.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ nvim/lua/theme/palettes/vscode.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
 [colors.primary]
 background = "#121314"
 foreground = "#bbbebf"

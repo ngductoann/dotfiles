@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/onedark.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #0d0d0d;
+@define-color t_float #181818;
+@define-color t_raised #303030;
+@define-color t_line #1c1c1c;
+@define-color t_sel_bg #2a3642;
+@define-color t_sel_fg #e7e7e7;
+@define-color t_selection #413043;
+@define-color t_fg #c6c6c6;
+@define-color t_muted #838383;
+@define-color t_faint #565656;
+@define-color t_accent #7abcff;
+@define-color t_border #303030;
+@define-color t_focus #4e769e;
+@define-color t_error #d07575;
+@define-color t_warn #e5c07b;

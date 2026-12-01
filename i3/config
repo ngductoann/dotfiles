@@ -1,0 +1,264 @@
+# i3 config (v4) · https://i3wm.org/docs/userguide.html
+# Màu (client.*, nền desktop, màn hình khoá): i3/themes/<tên>.conf sinh bởi scripts/themes.lua
+# (đổi theme: scripts/link-dotfiles.sh <tên>). i3 không cho dùng biến của file include ở file cha nên màu không nằm ở đây.
+include ~/.config/i3/themes/onedark.conf
+
+set $mod Mod4
+set $term alacritty
+# rofi: giao diện ở ~/.config/rofi/config.rasi (dmenu cũng chuyển sang rofi: bin/dmenu)
+# Không viết comment cuối dòng: i3 chỉ nhận comment đứng riêng một dòng, "# …" cuối dòng bị coi là một phần
+# của giá trị/lệnh (bindsym báo lỗi cú pháp và không chạy)
+set $menu rofi
+set $lock loginctl lock-session
+set $sys ~/.config/i3/system.sh
+
+# Font mono chung với polybar/dunst (tiêu đề tab/stacking); DejaVu Sans Mono bù glyph thiếu
+font pango:CaskaydiaMono Nerd Font, DejaVu Sans Mono 10
+
+# ── Giao diện ────────────────────────────────────────────────────────────────
+# Kiểu "simple retro" chung với polybar/tmux/yazi: góc vuông, phẳng, focus = accent (màu: client.* trong theme).
+# Tiling: viền 2px. Floating: có thanh tiêu đề "[ tên ]" như cửa sổ cổ điển (focus = nền accent chữ tối)
+default_border pixel 2
+default_floating_border normal 2
+# Một cửa sổ => tràn kín màn hình, bỏ viền và gaps (smart); từ 2 cửa sổ mới có gaps + viền.
+# Super+g: mode chỉnh gaps; muốn sát nhau kiểu TUI: gaps 0
+hide_edge_borders smart
+gaps inner 8
+gaps outer 0
+smart_gaps on
+# Tiêu đề tab khi layout tabbed/stacking
+title_align left
+for_window [all] title_format "[ %title ]"
+for_window [all] title_window_icon no
+
+
+# ── Hành vi ──────────────────────────────────────────────────────────────────
+focus_follows_mouse no
+mouse_warping none
+# Nhấn lại số workspace hiện tại => về workspace trước
+workspace_auto_back_and_forth yes
+focus_on_window_activation smart
+floating_modifier $mod
+tiling_drag modifier titlebar
+
+for_window [window_role="pop-up|dialog|bubble|task_dialog"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [window_type="utility"] floating enable
+for_window [window_type="splash"] floating enable
+for_window [class="(?i)pavucontrol|nm-connection-editor|blueman-manager"] floating enable
+for_window [class="floating_term"] floating enable, resize set 60 ppt 60 ppt, move position center
+
+# ── Khởi động ────────────────────────────────────────────────────────────────
+# dex chạy /etc/xdg/autostart: nm-applet, picom, fcitx5 (im-launch), polkit agent, keyring
+exec --no-startup-id dex --autostart --environment i3
+# dunst tự chạy qua D-Bus khi có thông báo đầu tiên
+# Bar: polybar (polybar/config.ini). exec_always => reload/restart i3 cũng chạy lại bar
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+# autotiling (sudo apt install autotiling): cửa sổ rộng => split h, cao => split v, kiểu dwindle.
+# exec_always + pkill: restart i3 mất kết nối IPC nên chạy lại, không để 2 bản cùng chạy
+exec_always --no-startup-id pkill -x autotiling; exec autotiling
+# Ảnh nền: đè lên màu nền xsetroot của theme (sleep để chạy sau nó). Cần feh (sudo apt install feh):
+# picom vẽ nền từ atom _XROOTPMAP_ID, chỉ feh/xwallpaper/hsetroot đặt atom này; `display -window root`
+# của ImageMagick không đặt nên dưới picom ảnh không hiện (fallback khi chưa cài feh)
+exec_always --no-startup-id sh -c 'sleep 1; w=~/Pictures/wallpapers/wallpaper.png; [ -f "$w" ] || exit; if command -v feh >/dev/null; then feh --no-fehbg --bg-fill "$w"; else display -window root "$w"; fi'
+
+# ── Ứng dụng ─────────────────────────────────────────────────────────────────
+bindsym $mod+Return exec $term
+bindsym $mod+d exec --no-startup-id $menu -show drun
+bindsym $mod+Shift+d exec --no-startup-id $menu -show run
+bindsym $mod+Tab exec --no-startup-id $menu -show window
+bindsym $mod+Shift+Return exec $term --class floating_term
+bindsym $mod+Shift+w exec firefox
+bindsym $mod+Shift+v exec pavucontrol
+bindsym $mod+Shift+x exec --no-startup-id $lock
+bindsym $mod+Shift+q kill
+
+# Bộ gõ: Ctrl+Space bật/tắt Unikey. Bắt ở i3 vì phím tắt của fcitx5 chỉ chạy khi app
+# chuyển phím qua XIM/IM module (alacritty, app X thuần hay bỏ sót) => dùng fcitx5-remote cho chắc.
+bindsym Ctrl+space exec --no-startup-id fcitx5-remote -t
+
+# Thông báo (dunst): đóng cái mới nhất · đóng hết · mở lại cái vừa đóng
+bindsym $mod+n exec --no-startup-id dunstctl close
+bindsym $mod+Shift+n exec --no-startup-id dunstctl close-all
+bindsym $mod+Ctrl+n exec --no-startup-id dunstctl history-pop
+
+# ── Hệ thống: âm lượng, độ sáng, chụp màn hình (i3/system.sh, có OSD qua dunst) ──
+# Phím media/Print của bàn phím, kèm phím Super+... cho bàn phím phải nhấn Fn hoặc không có phím đó.
+# Âm lượng · Super+F1 tắt tiếng · F2 giảm · F3 tăng · F4 tắt mic
+bindsym XF86AudioMute exec --no-startup-id $sys vol mute
+bindsym XF86AudioLowerVolume exec --no-startup-id $sys vol down
+bindsym XF86AudioRaiseVolume exec --no-startup-id $sys vol up
+bindsym XF86AudioMicMute exec --no-startup-id $sys mic mute
+bindsym $mod+F1 exec --no-startup-id $sys vol mute
+bindsym $mod+F2 exec --no-startup-id $sys vol down
+bindsym $mod+F3 exec --no-startup-id $sys vol up
+bindsym $mod+F4 exec --no-startup-id $sys mic mute
+
+# Độ sáng · Super+F5 giảm · F6 tăng
+bindsym XF86MonBrightnessDown exec --no-startup-id $sys bright down
+bindsym XF86MonBrightnessUp exec --no-startup-id $sys bright up
+bindsym $mod+F5 exec --no-startup-id $sys bright down
+bindsym $mod+F6 exec --no-startup-id $sys bright up
+
+# Nhạc/video (playerctl: Spotify, trình duyệt, mpv…) · Super+F7 bài trước · F8 phát/dừng · F9 bài sau
+bindsym XF86AudioPlay exec --no-startup-id $sys media play-pause
+bindsym XF86AudioPause exec --no-startup-id $sys media play-pause
+bindsym XF86AudioNext exec --no-startup-id $sys media next
+bindsym XF86AudioPrev exec --no-startup-id $sys media previous
+bindsym XF86AudioStop exec --no-startup-id $sys media stop
+bindsym $mod+F7 exec --no-startup-id $sys media previous
+bindsym $mod+F8 exec --no-startup-id $sys media play-pause
+bindsym $mod+F9 exec --no-startup-id $sys media next
+
+# Chụp màn hình (file lưu ở ~/Pictures/Screenshots và cũng được chép vào clipboard)
+#   Print / Super+Shift+s             chọn vùng => clipboard
+#   Super+Print / Super+Ctrl+s        chọn vùng => file
+#   Shift+Print / Super+Ctrl+Shift+s  cả màn hình => file
+#   Ctrl+Print                        cửa sổ đang focus => file
+# --release: maim -s cần grab chuột/bàn phím, phải đợi nhả phím
+bindsym --release Print exec --no-startup-id $sys shot region
+bindsym --release $mod+Shift+s exec --no-startup-id $sys shot region
+bindsym --release $mod+Print exec --no-startup-id $sys shot region-save
+bindsym --release $mod+Ctrl+s exec --no-startup-id $sys shot region-save
+bindsym Shift+Print exec --no-startup-id $sys shot full
+bindsym $mod+Ctrl+Shift+s exec --no-startup-id $sys shot full
+bindsym Ctrl+Print exec --no-startup-id $sys shot window
+
+# ── Focus / di chuyển (hjkl như vim, phím mũi tên vẫn dùng được) ────────────
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# ── Layout ───────────────────────────────────────────────────────────────────
+# Super+b: cửa sổ mới mở bên phải · Super+v: bên dưới
+bindsym $mod+b split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
+# Super+u: nhảy tới cửa sổ vừa báo urgent · Super+t: cửa sổ floating đi theo qua mọi workspace
+# Super+c: đưa cửa sổ floating về giữa
+bindsym $mod+u [urgent=latest] focus
+bindsym $mod+t sticky toggle
+bindsym $mod+c move position center
+
+# Scratchpad: cất cửa sổ đi / gọi lại
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# ── Workspace ────────────────────────────────────────────────────────────────
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+bindsym $mod+grave workspace back_and_forth
+bindsym $mod+bracketleft workspace prev_on_output
+bindsym $mod+bracketright workspace next_on_output
+bindsym $mod+Ctrl+h workspace prev_on_output
+bindsym $mod+Ctrl+l workspace next_on_output
+bindsym $mod+Ctrl+Left workspace prev_on_output
+bindsym $mod+Ctrl+Right workspace next_on_output
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# Ctrl+số: chuyển cửa sổ sang workspace rồi đi theo nó luôn
+bindsym $mod+Ctrl+1 move container to workspace number 1, workspace number 1
+bindsym $mod+Ctrl+2 move container to workspace number 2, workspace number 2
+bindsym $mod+Ctrl+3 move container to workspace number 3, workspace number 3
+bindsym $mod+Ctrl+4 move container to workspace number 4, workspace number 4
+bindsym $mod+Ctrl+5 move container to workspace number 5, workspace number 5
+bindsym $mod+Ctrl+6 move container to workspace number 6, workspace number 6
+bindsym $mod+Ctrl+7 move container to workspace number 7, workspace number 7
+bindsym $mod+Ctrl+8 move container to workspace number 8, workspace number 8
+bindsym $mod+Ctrl+9 move container to workspace number 9, workspace number 9
+bindsym $mod+Ctrl+0 move container to workspace number 10, workspace number 10
+bindsym $mod+Shift+bracketleft move container to workspace prev_on_output, workspace prev_on_output
+bindsym $mod+Shift+bracketright move container to workspace next_on_output, workspace next_on_output
+
+# ── Mode ─────────────────────────────────────────────────────────────────────
+# Tên mode hiện trên bar, nên ghi luôn phím tắt vào tên
+set $mode_resize RESIZE  hjkl · shift = nhanh · esc
+mode "$mode_resize" {
+	bindsym h resize shrink width 10 px or 5 ppt
+	bindsym j resize grow height 10 px or 5 ppt
+	bindsym k resize shrink height 10 px or 5 ppt
+	bindsym l resize grow width 10 px or 5 ppt
+	bindsym Shift+h resize shrink width 40 px or 15 ppt
+	bindsym Shift+j resize grow height 40 px or 15 ppt
+	bindsym Shift+k resize shrink height 40 px or 15 ppt
+	bindsym Shift+l resize grow width 40 px or 15 ppt
+	bindsym Left resize shrink width 10 px or 5 ppt
+	bindsym Down resize grow height 10 px or 5 ppt
+	bindsym Up resize shrink height 10 px or 5 ppt
+	bindsym Right resize grow width 10 px or 5 ppt
+
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
+	bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "$mode_resize"
+
+set $mode_gaps GAPS  +/- tăng giảm · 0 tắt · r mặc định · esc
+mode "$mode_gaps" {
+	bindsym plus gaps inner current plus 4
+	bindsym equal gaps inner current plus 4
+	bindsym minus gaps inner current minus 4
+	bindsym 0 gaps inner current set 0
+	bindsym r gaps inner current set 8
+
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
+}
+bindsym $mod+g mode "$mode_gaps"
+
+set $mode_system SYSTEM  (l)ock · (e)xit · (s)uspend · (r)eboot · (p)oweroff
+mode "$mode_system" {
+	bindsym l exec --no-startup-id $lock, mode "default"
+	bindsym e exec --no-startup-id i3-msg exit, mode "default"
+	bindsym s exec --no-startup-id systemctl suspend, mode "default"
+	bindsym r exec --no-startup-id systemctl reboot, mode "default"
+	bindsym p exec --no-startup-id systemctl poweroff, mode "default"
+
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
+}
+bindsym $mod+Shift+e mode "$mode_system"
+bindsym $mod+Escape mode "$mode_system"
+
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+

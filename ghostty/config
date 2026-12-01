@@ -1,5 +1,5 @@
 # Ghostty — tương đương alacritty/alacritty.toml, thêm ligature.
-# Symlink: ~/.config/ghostty/config -> ~/.config/nvim/ghostty/config
+# Symlink: ~/.config/ghostty/config -> ~/.config/dotfiles/ghostty/config
 
 # Giữ xterm-256color như Alacritty: ssh vào máy không có terminfo "xterm-ghostty" vẫn chạy.
 # tmux bù RGB/undercurl/sync qua terminal-features.
@@ -41,5 +41,5 @@ keybind = ctrl+shift+t=toggle_fullscreen
 keybind = ctrl+shift+n=new_window
 
 # --- Màu: ghostty/themes/<tên>, sinh từ palette nvim bởi scripts/themes.lua ---
-# Đổi theme cho cả nvim + alacritty + ghostty + tmux: ~/.config/nvim/scripts/link-dotfiles.sh <tên>
+# Đổi theme cho mọi app: ~/.config/dotfiles/scripts/link-dotfiles.sh <tên>
 theme = onedark

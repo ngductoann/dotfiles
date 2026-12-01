@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/visualstudio.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #1e1e1e;
+@define-color t_float #292929;
+@define-color t_raised #3f3f46;
+@define-color t_line #2d2d2d;
+@define-color t_sel_bg #313e48;
+@define-color t_sel_fg #f1f1f1;
+@define-color t_selection #564558;
+@define-color t_fg #dcdcdc;
+@define-color t_muted #929292;
+@define-color t_faint #404040;
+@define-color t_accent #569cd6;
+@define-color t_border #3f3f46;
+@define-color t_focus #406a8c;
+@define-color t_error #f44747;
+@define-color t_warn #dcdcaa;

@@ -1,0 +1,5 @@
+# Ẩn khỏi rofi drun (ghi đè /usr/share/applications/thunar-bulk-rename.desktop)
+[Desktop Entry]
+Type=Application
+Name=Bulk Rename
+NoDisplay=true

@@ -1,0 +1,85 @@
+# LS_COLORS cho ls/tree/completion zsh (nạp trong ~/.zshrc: eval "$(dircolors -b ~/.config/dircolors/dircolors)")
+# Chỉ dùng 16 màu ANSI => tự theo theme terminal đang dùng (scripts/themes.lua).
+# Không dùng nền màu (mặc định của dircolors: thư mục 777 xanh dương trên nền xanh lá, sticky đen trên xanh lá => không đọc được).
+# 0 thường · 1 đậm · 3 nghiêng · 4 gạch chân · 31 đỏ · 32 xanh lá · 33 vàng · 34 xanh dương · 35 tím · 36 cyan · 90 xám
+TERM *
+COLORTERM ?*
+
+RESET 0
+DIR 01;34
+LINK 36
+MULTIHARDLINK 00
+FIFO 33
+SOCK 35
+DOOR 35
+BLK 01;33
+CHR 33
+ORPHAN 04;31          # symlink hỏng
+MISSING 04;31
+SETUID 04;31
+SETGID 04;33
+CAPABILITY 00
+STICKY_OTHER_WRITABLE 03;34   # /tmp: xanh dương nghiêng
+OTHER_WRITABLE 04;34          # thư mục 777 (ổ NTFS, thư mục chia sẻ): xanh dương gạch chân
+STICKY 03;34
+EXEC 32
+
+# Nén
+.tar 31
+.tgz 31
+.gz 31
+.xz 31
+.zst 31
+.bz2 31
+.lz4 31
+.7z 31
+.zip 31
+.rar 31
+.deb 31
+.rpm 31
+.jar 31
+.apk 31
+.iso 31
+.AppImage 32
+
+# Ảnh / video / nhạc
+.png 35
+.jpg 35
+.jpeg 35
+.gif 35
+.webp 35
+.svg 35
+.bmp 35
+.ico 35
+.mp4 35
+.mkv 35
+.webm 35
+.mov 35
+.avi 35
+.mp3 35
+.flac 35
+.ogg 35
+.wav 35
+.m4a 35
+.opus 35
+
+# Tài liệu
+.pdf 33
+.epub 33
+.doc 33
+.docx 33
+.xls 33
+.xlsx 33
+.ppt 33
+.pptx 33
+.odt 33
+
+# File phụ / tạm: xám
+.bak 90
+.old 90
+.orig 90
+.swp 90
+.tmp 90
+.log 90
+.lock 90
+*~ 90

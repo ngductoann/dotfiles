@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# dmenu_run => rofi run (xem bin/dmenu)
+exec rofi -show run "$@"

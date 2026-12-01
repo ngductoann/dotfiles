@@ -1,0 +1,5 @@
+# Sinh từ nvim/lua/theme/palettes/onedark.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+--color=fg:#c6c6c6,bg:-1,fg+:#e7e7e7,bg+:#2a3642,gutter:-1
+--color=hl:#7abcff:bold,hl+:#7abcff:bold,query:#c6c6c6
+--color=info:#838383,prompt:#7abcff,pointer:#7abcff,marker:#7bc17d,spinner:#e5c07b,header:#838383
+--color=border:#303030,label:#838383,separator:#303030,scrollbar:#303030,preview-border:#303030

@@ -8,7 +8,11 @@ TERM = "xterm-256color"
 
 [window]
 padding = { x = 0, y = 0 } # nền padding = nền nvim (config/ui.lua đồng bộ qua OSC 11)
-dynamic_padding = true
+dynamic_padding = false # lưới chữ bám góc trên-trái, phần dư dồn xuống đáy; chọn font.size sao cho chiều cao ô chia hết chiều cao cửa sổ thì không còn hở
+# Trong suốt (cần picom): chỉ ô nền mặc định trong suốt, ô có màu nền riêng (float nvim, chip) vẫn đục.
+# nvim/tmux để nền "default" khi transparent (nvim/init.lua, scripts/themes.lua) để lộ ra lớp này.
+# Bật/tắt: scripts/opacity.sh (ctrl+shift+o) sửa dòng dưới, nvim đọc dòng này lúc khởi động.
+opacity = 0.9
 decorations = "full"
 
 [scrolling]
@@ -16,7 +20,7 @@ history = 5000 # tmux giữ scrollback, không cần nhiều ở đây
 multiplier = 3
 
 [font]
-size = 13.5
+size = 12
 offset = { x = 0, y = 2 }       # giãn dòng nhẹ
 glyph_offset = { x = 0, y = 1 } # giữ chữ ở giữa dòng
 
@@ -63,3 +67,11 @@ action = "ToggleFullscreen"
 key = "N"
 mods = "Control|Shift"
 action = "CreateNewWindow"
+
+[[keyboard.bindings]]
+key = "O"
+mods = "Control|Shift"
+command = { program = "sh", args = [
+  "-c",
+  "$HOME/.config/dotfiles/scripts/opacity.sh",
+] }
