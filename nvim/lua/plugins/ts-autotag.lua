@@ -1,12 +1,8 @@
 -- Tự đóng / đổi tên thẻ html, jsx, xml...
 -- Lazy: setup lần đầu vào insert (plugin chỉ làm việc khi gõ), rồi attach các buffer đã mở
-vim.pack.add({ "https://github.com/windwp/nvim-ts-autotag" }, { load = function() end })
-
-vim.api.nvim_create_autocmd("InsertEnter", {
-	group = vim.api.nvim_create_augroup("user_autotag", { clear = true }),
-	once = true,
-	callback = function()
-		vim.cmd.packadd("nvim-ts-autotag")
+require("config.lazy").add({ "https://github.com/windwp/nvim-ts-autotag" }, {
+	event = "InsertEnter",
+	config = function()
 		-- html: đổi tên thẻ do LSP html lo (linkedEditingRange, config/lsp.lua) => tắt rename
 		-- ở đây để 2 bên không cùng sửa thẻ đóng. jsx/tsx/xml vẫn dùng rename của plugin.
 		require("nvim-ts-autotag").setup({ per_filetype = { html = { enable_rename = false } } })

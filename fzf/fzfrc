@@ -1,5 +1,5 @@
-# Sinh từ theme base46 "gruvbox" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
---color=fg:#d5c4a1,bg:-1,fg+:#ebdbb2,bg+:#2e2e2e,gutter:-1
---color=hl:#458588:bold,hl+:#458588:bold,query:#ebdbb2
---color=info:#4e4e4e,prompt:#fb4934,pointer:#fb4934,marker:#b8bb26,spinner:#d79921,header:#4e4e4e
---color=border:#444444,label:#656565,separator:#36393a,scrollbar:#444444,preview-border:#444444
+# Sinh từ theme base46 "kanagawa" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+--color=fg:#c8c3a6,bg:-1,fg+:#DCD7BA,bg+:#25252e,gutter:-1
+--color=hl:#7FB4CA:bold,hl+:#7FB4CA:bold,query:#DCD7BA
+--color=info:#4c4c55,prompt:#d8616b,pointer:#d8616b,marker:#98BB6C,spinner:#FF9E3B,header:#4c4c55
+--color=border:#363646,label:#5c5c65,separator:#31313a,scrollbar:#363646,preview-border:#363646

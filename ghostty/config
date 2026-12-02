@@ -16,8 +16,8 @@ font-feature = +calt
 font-feature = +liga
 
 # --- Cửa sổ ----------------------------------------------------------------
-window-padding-x = 0
-window-padding-y = 0
+window-padding-x = 4
+window-padding-y = 4
 window-padding-balance = true
 window-decoration = auto
 confirm-close-surface = false
@@ -48,4 +48,4 @@ keybind = ctrl+shift+o=unbind
 
 # --- Màu: ghostty/themes/<tên>, sinh từ palette nvim bởi scripts/themes.lua ---
 # Đổi theme cho mọi app: ~/.config/dotfiles/scripts/link-dotfiles.sh <tên>
-theme = gruvbox
+theme = kanagawa

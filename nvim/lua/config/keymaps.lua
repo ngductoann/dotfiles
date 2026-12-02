@@ -54,7 +54,8 @@ map("n", "<leader><tab>]", "<cmd>tabnext<cr>", { desc = "Next Tab" })
 map("n", "<leader><tab>d", "<cmd>tabclose<cr>", { desc = "Close Tab" })
 map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
 
--- Quickfix / diagnostics: snacks picker (<leader>sq / sl / sd / sD), [q ]q [l ]l mặc định của nvim;
+-- Quickfix / diagnostics: snacks picker (<leader>sq / sl / sd / sD), Trouble <leader>x* + [q ]q (plugins/trouble.lua),
+-- [l ]l mặc định của nvim;
 -- :grep / :make tự mở quickfix (config/autocmds.lua)
 -- cfilter (có sẵn trong nvim): :Cfilter pat giữ mục khớp, :Cfilter! pat bỏ mục khớp (:Lfilter cho loclist)
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })

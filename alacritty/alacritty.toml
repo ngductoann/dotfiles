@@ -1,5 +1,5 @@
 [general]
-import = ["~/.config/alacritty/themes/gruvbox.toml"]
+import = ["~/.config/alacritty/themes/kanagawa.toml"]
 
 [env]
 # Giữ xterm-256color: ssh thẳng vào máy không có terminfo "alacritty" vẫn chạy.
@@ -7,8 +7,8 @@ import = ["~/.config/alacritty/themes/gruvbox.toml"]
 TERM = "xterm-256color"
 
 [window]
-padding = { x = 0, y = 0 } # nền padding = nền nvim (config/ui.lua đồng bộ qua OSC 11)
-dynamic_padding = false # lưới chữ bám góc trên-trái, phần dư dồn xuống đáy; chọn font.size sao cho chiều cao ô chia hết chiều cao cửa sổ thì không còn hở
+padding = { x = 4, y = 4 } # nền padding = nền nvim (config/ui.lua đồng bộ qua OSC 11)
+dynamic_padding = false    # lưới chữ bám góc trên-trái, phần dư dồn xuống đáy; chọn font.size sao cho chiều cao ô chia hết chiều cao cửa sổ thì không còn hở
 # Trong suốt (sway tự hỗ trợ): chỉ ô nền mặc định trong suốt, ô có màu nền riêng (float nvim, chip) vẫn đục.
 # nvim/tmux để nền "default" khi transparent (nvim/init.lua, scripts/themes.lua) để lộ ra lớp này.
 # Bật/tắt: scripts/opacity.sh ($mod+o trong sway) ghi theo ghostty/config (nguồn sự thật mà nvim đọc).
@@ -23,7 +23,7 @@ multiplier = 3
 size = 12
 # Không giãn dòng: glyph powerline (đầu tròn   của viên thuốc) lấy từ font, không kéo theo offset => giãn dòng làm hở mép
 # trên/dưới chỗ nối khối (tmux/nvim/yazi). Chỉ tam giác  là Alacritty tự vẽ khít ô.
-offset = { x = 0, y = -1 } # glyph chéo của font thấp hơn ô 1px (đo với IosevkaTerm, ComicShannsMono, Maple Mono NF) => bớt 1px để khít
+offset = { x = 0, y = -1 }      # glyph chéo của font thấp hơn ô 1px (đo với IosevkaTerm, ComicShannsMono, Maple Mono NF) => bớt 1px để khít
 glyph_offset = { x = 0, y = 0 }
 
 [font.normal]

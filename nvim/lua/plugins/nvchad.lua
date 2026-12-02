@@ -166,23 +166,29 @@ end
 
 require("nvchad")
 
--- toggle_theme của base46 chỉ đổi nvim (+ ghi chadrc): bọc lại để đổi luôn cả rice. Nút trên tabufline gọi qua
--- require("base46").toggle_theme() lúc bấm => thay hàm trong bảng module là đủ.
-do
-	local base46 = require("base46")
-	local toggle = base46.toggle_theme
-	base46.toggle_theme = function()
-		set_toggle_pair()
-		local from = theme.current()
-		toggle()
-		local name = theme.current()
-		back[name] = from
-		set_toggle_pair()
-		M.sync_rice(name)
+-- toggle_theme của base46 chỉ đổi nvim (+ ghi chadrc): hàm này đổi luôn cả rice. Không bọc thẳng
+-- require("base46").toggle_theme: load_all_highlights() reload_module("base46") mỗi lần đổi theme => bản bọc mất
+-- sau lần toggle đầu. Gọi base46 qua require mỗi lần để luôn dùng module đang nạp.
+function M.toggle_theme()
+	set_toggle_pair()
+	local from = theme.current()
+	require("base46").toggle_theme()
+	local name = theme.current()
+	if name == from then
+		return
 	end
+	back[name] = from
+	set_toggle_pair()
+	M.sync_rice(name)
 end
--- modules.lua của tabufline gán icon mặc định lúc nạp => nạp trước rồi mới đặt icon theo bản sáng/tối
+-- modules.lua của tabufline gán icon mặc định + định nghĩa hàm click TbToggle_theme (gọi thẳng base46) lúc nạp =>
+-- nạp trước, rồi trỏ nút vào M.toggle_theme và đặt icon theo bản sáng/tối
 pcall(require, "nvchad.tabufline.modules")
+vim.cmd([[
+function! TbToggle_theme(a, b, c, d)
+	lua require("plugins.nvchad").toggle_theme()
+endfunction
+]])
 set_toggle_pair()
 vim.api.nvim_create_autocmd("User", {
 	pattern = "NvThemeReload",

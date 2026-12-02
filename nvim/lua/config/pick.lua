@@ -1,20 +1,25 @@
 -- Picker = snacks.picker (plugins/snacks.lua setup, phím ở plugins/snacks-picker.lua). File này: layout theo loại
 -- picker, M.opts truyền cho Snacks.setup và vài picker tự dựng. Không chạm `Snacks` ở top-level (require trước setup).
 --
--- Layout (mọi khối là float "solid" của config: dải đệm cùng nền, không vạch nét, tiêu đề trên viền):
---   palette       giữa màn hình, lệch lên trên: files, recent, help, commands... (preview ẩn, <a-p> bật)
---   wide_palette  như palette nhưng rộng: keymaps
---   results       dải dưới cùng rộng hết màn hình + preview bên phải: grep, lsp, diagnostics, list, git log/diff...
---   results_low   như results nhưng thấp (10 dòng): grep, todo
---   corner        góc trái dưới, nhỏ: buffers, lịch sử lệnh / tìm kiếm
---   outline       cột phải cao hết màn hình, preview ngay ở cửa sổ code: symbols, treesitter (màn hình hẹp => results)
---   M.cursor()    popup cạnh con trỏ (dưới nếu đủ chỗ, không thì trên): vim.ui.select, spell suggest
+-- Giao diện = telescope "borderless" của NvChad (màu: integration "snacks" của base46, ui.telescope.style ở chadrc):
+--   ┌ chip đỏ: tên picker ┐┌──── chip xanh: file ────┐
+--   │    ô nhập   (black2) ││                         │
+--   ├─────────────────────┤│                         │
+--   │ danh sách           ││ preview                 │
+--   │ (darker_black)      ││ (darker_black)          │
+--   └─────────────────────┘└─────────────────────────┘
+-- Mỗi khối là một float viền "solid" (đệm cùng nền, không vạch nét), tiêu đề giữa cạnh trên như telescope.
+--
+-- Layout:
+--   chad        giữa màn hình 87% x 80%, preview bên phải 55% (như layout_config telescope của NvChad);
+--               màn hình hẹp => chad_stack (preview xếp dưới danh sách)
+--   chad_drop   dropdown không preview, hẹp, lệch lên trên: lịch sử lệnh / tìm kiếm, icons, chọn nhanh
+--   chad_side   cột phải cao hết màn hình, preview là chính cửa sổ code: symbols, treesitter, lines
+--   M.cursor()  dropdown nhỏ cạnh con trỏ (dưới nếu đủ chỗ, không thì trên): vim.ui.select, spell suggest
 local M = {}
 local util = require("config.util")
 local frame = 2 -- số hàng/cột viền của một khối, gồm cả hai cạnh
-
--- Ô nhập cách danh sách một dòng trống (đệm, không vạch "─" như mặc định của snacks)
-local GAP = { "", "", "", "", "", " ", "", "" }
+local PROMPT = 1 + frame -- khối ô nhập: 1 dòng + đệm trên/dưới
 
 -- Chừa chỗ cho tabline, statusline và command line.
 local function screen()
@@ -24,7 +29,7 @@ end
 
 local function fit(wanted, space) return math.max(1, math.min(wanted, space)) end
 
--- Kích thước / vị trí của khối ngoài cùng (gồm viền) tính lại mỗi lần snacks dựng layout (mở picker, resize)
+-- Kích thước / vị trí của khối gốc tính lại mỗi lần snacks dựng layout (mở picker, resize)
 local function place(box, geo)
 	for _, key in ipairs({ "width", "height", "row", "col" }) do
 		box[key] = function() return geo()[key] end
@@ -32,145 +37,119 @@ local function place(box, geo)
 	return box
 end
 
--- Khung chung: [ô nhập + danh sách] (tiêu đề = tên picker + cờ) | preview (tiêu đề = file đang xem).
--- Gốc không viền (chỉ để đặt vị trí), mỗi khối con có viền "solid" riêng => hai khối đặc cạnh nhau.
-local function frame_layout(geo, opts)
+-- Cột picker: khối ô nhập (chip tiêu đề đỏ) chồng trên khối danh sách
+local function column(title)
+	return {
+		box = "vertical",
+		{ win = "input", height = 1, border = true, title = title or "{title} {live} {flags}", title_pos = "center" },
+		{ win = "list", border = true },
+	}
+end
+
+-- opts.stack: preview xếp dưới thay vì bên phải · opts.preview_size: rộng (hoặc cao khi stack) của preview
+-- Gốc không viền (chỉ để đặt vị trí); preview luôn có trong layout (ẩn bằng hidden) để <a-p> bật được.
+local function build(geo, opts)
 	opts = opts or {}
+	local size = opts.preview_size or 0.55
 	return {
 		hidden = opts.hidden,
 		preview = opts.preview,
 		layout = place({
-			box = "horizontal",
+			box = opts.stack and "vertical" or "horizontal",
 			backdrop = false,
 			border = "none",
+			column(opts.title),
 			{
-				box = "vertical",
-				border = true, -- = 'winborder' ("solid", config/options.lua)
-				title = "{title} {live} {flags}",
-				title_pos = "left",
-				{ win = "input", height = 1, border = GAP },
-				{ win = "list", border = "none" },
+				win = "preview",
+				title = "{preview}",
+				title_pos = "center",
+				border = true,
+				width = not opts.stack and size or nil,
+				height = opts.stack and size or nil,
 			},
-			{ win = "preview", title = "{preview}", border = true, width = opts.preview_width or 0.5 },
 		}, geo),
 	}
 end
 
--- rows = số dòng danh sách; khối ngoài = rows + ô nhập + dòng đệm + viền
-local function outer(width, rows) return width + frame, rows + 2 + frame end
-
-local function centered(wide)
-	return function()
-		local columns, top, bottom = screen()
-		local rows = bottom - top
-		local width = wide and math.min(math.max(80, math.floor(columns * 0.88)), 136)
-			or math.min(math.max(64, math.floor(columns * 0.68)), 96)
-		local w, h = outer(fit(width, columns - frame - 2), fit(math.min(20, math.floor(rows * 0.52)), rows - frame - 2))
-		return {
-			width = w,
-			height = h,
-			col = math.max(0, math.floor((columns - w) / 2)),
-			row = top + math.max(0, math.floor((rows - h) / 3)),
-		}
-	end
-end
-
--- Sát statusline, cách mép trái 1 cột. corner: hẹp và thấp hơn; max_rows: số dòng danh sách tối đa (mặc định 20/15)
-local function bottom_aligned(corner, max_rows)
-	max_rows = max_rows or (corner and 15 or 20)
-	return function()
-		local columns, top, bottom = screen()
-		local rows = bottom - top
-		local width = corner and math.min(80, math.max(52, math.floor(columns * 0.55))) or columns
-		local w, h = outer(fit(width, columns - frame - 2), fit(math.min(max_rows, math.floor(rows * 0.45)), rows - frame - 2))
-		return { width = w, height = h, col = 1, row = bottom - h }
-	end
-end
-
-local function right_column()
+local function centered(width, height)
 	local columns, top, bottom = screen()
-	local w, h = outer(math.min(58, math.floor(columns * 0.35)), bottom - top - frame - 2)
-	return { width = w, height = h, col = columns - 1 - w, row = top }
+	local rows = bottom - top
+	local w, h = fit(width, columns - 2), fit(height, rows)
+	return {
+		width = w,
+		height = h,
+		col = math.max(0, math.floor((columns - w) / 2)),
+		row = top + math.max(0, math.floor((rows - h) / 2)),
+	}
+end
+
+local function main_geo()
+	local columns, top, bottom = screen()
+	return centered(math.floor(columns * 0.87), math.floor((bottom - top) * 0.8))
+end
+
+-- Dropdown: tối đa 15 dòng danh sách, đặt ở 1/4 trên như dropdown của telescope
+local function drop_geo()
+	local columns, top, bottom = screen()
+	local rows = bottom - top
+	local geo = centered(math.min(math.max(60, math.floor(columns * 0.5)), 90), PROMPT + frame + math.min(15, rows))
+	geo.row = top + math.max(0, math.floor((rows - geo.height) / 4))
+	return geo
+end
+
+local function side_geo()
+	local columns, top, bottom = screen()
+	local w = math.min(58, math.floor(columns * 0.35))
+	return { width = w, height = bottom - top, col = columns - w, row = top }
 end
 
 M.layouts = {
-	palette = frame_layout(centered(false), { hidden = { "preview" } }),
-	wide_palette = frame_layout(centered(true), { hidden = { "preview" } }),
-	results = frame_layout(bottom_aligned(false)),
-	results_low = frame_layout(bottom_aligned(false, 10)), -- như results nhưng thấp: grep, todo
-	corner = frame_layout(bottom_aligned(true), { hidden = { "preview" } }),
+	chad = build(main_geo),
+	chad_stack = build(main_geo, { stack = true, preview_size = 0.5 }),
+	chad_drop = build(drop_geo, { hidden = { "preview" } }),
 	-- preview = "main": di chuyển trong danh sách là thấy vị trí ngay ở cửa sổ code
-	outline = frame_layout(right_column, { preview = "main" }),
+	chad_side = build(side_geo, { preview = "main" }),
 }
 
+-- Màn hình hẹp: preview không đủ chỗ bên phải => xếp dưới (như layout "flex" của telescope)
+local function main() return vim.o.columns < 120 and "chad_stack" or "chad" end
 -- Cột phải cần chỗ cho code bên trái
-local function outline() return vim.o.columns < 110 and "results" or "outline" end
+local function side() return vim.o.columns < 110 and main() or "chad_side" end
 
--- Popup cạnh con trỏ của cửa sổ đang đứng lúc gọi (chụp ngay: lúc snacks tính lại layout, cửa sổ hiện tại là picker).
+-- Dropdown cạnh con trỏ của cửa sổ đang đứng lúc gọi (chụp ngay: lúc snacks tính lại layout, cửa sổ hiện tại là picker).
 -- rows/width = kích thước danh sách mong muốn. Không thấy con trỏ / không đủ chỗ => giữa màn hình.
 function M.cursor(rows, width)
 	local win = vim.api.nvim_get_current_win()
 	local cursor = vim.api.nvim_win_get_cursor(win)
 	local function geo()
 		local columns, top, bottom = screen()
-		local w, h = outer(fit(width or 48, columns - frame), fit(rows, bottom - top - frame - 2))
-		local config = {
-			width = w,
-			height = h,
-			col = math.max(0, math.floor((columns - w) / 2)),
-			row = top + math.max(0, math.floor((bottom - top - h) / 2)),
-		}
+		local config = centered((width or 48) + frame, rows + PROMPT + frame)
 		local pos = vim.api.nvim_win_is_valid(win) and vim.fn.screenpos(win, cursor[1], cursor[2] + 1) or { row = 0, col = 0 }
 		local above, below = pos.row - top - 1, bottom - pos.row
-		if pos.row <= top or pos.row > bottom or math.max(above, below) <= frame + 2 then
+		if pos.row <= top or pos.row > bottom or math.max(above, below) <= PROMPT + frame then
 			return config
 		end
-		local open_below = below >= h or below >= above
-		config.height = math.min(h, open_below and below or above)
-		config.col = math.max(0, math.min(pos.col - 1, columns - w))
+		local open_below = below >= config.height or below >= above
+		config.height = math.min(config.height, open_below and below or above)
+		config.col = math.max(0, math.min(pos.col - 1, columns - config.width))
 		config.row = open_below and pos.row or pos.row - 1 - config.height
 		return config
 	end
-	local layout = frame_layout(geo, { hidden = { "preview" } })
-	layout.layout[1].title = "{title}"
-	return layout
+	return build(geo, { hidden = { "preview" }, title = "{title}" })
 end
 
--- Layout theo source (đè cả layout riêng của snacks: vscode, ivy, select...)
+-- Layout theo source; mặc định (M.opts.layout) là main(). Đè cả layout riêng của snacks (vscode, ivy, select...)
 local source_layout = {
-	buffers = "corner",
-	command_history = "corner",
-	search_history = "corner",
-	grep = "results_low",
-	grep_word = "results_low",
-	grep_buffers = "results_low",
-	diagnostics = "results",
-	diagnostics_buffer = "results",
-	todo_comments = "results_low",
-	lsp_definitions = "results",
-	lsp_declarations = "results",
-	lsp_implementations = "results",
-	lsp_references = "results",
-	lsp_type_definitions = "results",
-	lsp_workspace_symbols = "results",
-	jumps = "results",
-	qflist = "results",
-	loclist = "results",
-	marks = "results",
-	registers = "results",
-	git_log = "results",
-	git_log_file = "results",
-	git_diff = "results",
-	git_status = "results",
-	git_stash = "results",
-	gh_issue = "results",
-	gh_pr = "results",
-	undo = "results",
-	autocmds = "results",
-	notifications = "results",
-	keymaps = "wide_palette",
-	lsp_symbols = outline,
-	treesitter = outline,
+	command_history = "chad_drop",
+	search_history = "chad_drop",
+	icons = "chad_drop",
+	gh_actions = "chad_drop",
+	gh_labels = "chad_drop",
+	gh_reactions = "chad_drop",
+	colorschemes = main,
+	lsp_symbols = side,
+	treesitter = side,
+	lines = side,
 	spelling = function() return M.cursor(9) end,
 }
 
@@ -180,8 +159,6 @@ local lsp_jump = { jump = { reuse_win = false } }
 local sources = {
 	-- Grep mặc định literal; <a-r> bật regex, lọc file: gõ "từ khoá -- -g *.lua"
 	grep = { regex = false },
-	-- Dòng của buffer: preview là chính cửa sổ code (như layout gốc của snacks)
-	lines = { layout = { preset = "results", preview = "main" } },
 	-- Gõ tên file: điểm khớp ngang nhau => file mở nhiều / gần đây lên trước (frecency, ghi ở BufWinEnter)
 	files = { matcher = { frecency = true } },
 	git_files = { matcher = { frecency = true } },
@@ -206,8 +183,8 @@ for i, name in ipairs(util.SEV_HL) do
 end
 
 M.opts = {
-	prompt = "› ",
-	layout = { preset = "palette", cycle = true },
+	prompt = "   ", -- prompt_prefix telescope của NvChad
+	layout = { preset = main, cycle = true },
 	layouts = M.layouts,
 	sources = sources,
 	-- vim.ui.select tự gán ở plugins/snacks-picker.lua (M.ui_select: popup cạnh con trỏ, rộng theo nội dung)

@@ -74,6 +74,35 @@ local function custom(c)
 	end
 	g.CursorLineNr = "CursorLineNrNormal"
 
+	-- Màn hình khởi động nvdash (M.nvdash ở lua/chadrc.lua): logo khối █ gradient blue → purple trên nền bóng mờ,
+	-- nút = icon màu + nhãn + phím là chip màu (như tiêu đề picker NvChad), vạch ngăn / dấu · mờ (decorative: *Sep)
+	for i = 1, 6 do
+		g["NvDashLogo" .. i] = { fg = blend(c.purple, c.blue, (i - 1) / 5), bold = true }
+	end
+	g.NvDashLogoShadow = { fg = c.one_bg3 }
+	g.NvDashSub = { fg = c.fg_muted }
+	g.NvDashAccent = { fg = c.blue }
+	g.NvDashSep = { fg = c.one_bg3 }
+	g.NvDashLabel = { fg = c.fg }
+	g.NvDashSection = { fg = c.fg_muted, bold = true }
+	-- Phím mở file gần đây: chip dịu (nền one_bg2), không tranh màu với các nút chính
+	g.NvDashKeyRecent = { fg = c.fg_emphasis, bg = c.one_bg2, bold = true }
+	g.NvDashStat = { fg = c.fg_emphasis, bold = true }
+	for name, color in pairs({
+		Blue = c.blue,
+		Green = c.green,
+		Yellow = c.yellow,
+		Purple = c.purple,
+		Pink = c.pink,
+		Orange = c.orange,
+		Cyan = c.cyan,
+		Teal = c.teal,
+		Red = c.red,
+	}) do
+		g["NvDashIcon" .. name] = { fg = color }
+		g["NvDashKey" .. name] = chip(color)
+	end
+
 	-- Fold đóng (config/ui.lua foldtext): chip số dòng cuối dòng
 	g.UserFoldCount = { fg = c.fg_muted, bg = blend(c.fg_muted, c.bg, 0.15), italic = true }
 
@@ -85,13 +114,16 @@ local function custom(c)
 	g.WinBarNC = { fg = c.fg_muted, bg = c.bg }
 	g.WinBarFile = { fg = c.fg_emphasis, bg = c.bg, bold = true }
 	g.WinBarModified = { fg = c.changed, bg = c.bg, bold = true }
-	-- Breadcrumb navic sau viên tên file (chỉ split focus): icon cùng màu kind với menu blink (BlinkCmpKind* của
-	-- base46; atom_colored có nền chip => chỉ lấy fg), tên symbol chữ phụ, symbol trong cùng sáng đậm, › mờ.
+	-- Breadcrumb navic sau viên tên file (chỉ split focus): icon cùng màu kind với menu blink (chỉ lấy fg: atom_colored
+	-- có nền chip, NavicIcons* có nền statusline), tên symbol chữ phụ, symbol trong cùng sáng đậm, › mờ.
 	g.WinBarCrumb = { fg = c.fg_secondary, bg = c.bg }
 	g.WinBarCrumbSep = { fg = c.fg_faint, bg = c.bg }
 	g.WinBarSymbol = { fg = c.fg_emphasis, bg = c.bg, bold = true }
+	-- NavicIcons* (integration "navic" của base46) trước: đủ kind của documentSymbol (Package, Namespace, Array,
+	-- Object, String, Number, Boolean, Null, Key…) mà BlinkCmpKind* (kind completion) không có; kind chung cùng màu
 	for kind in pairs(require("config.util").kind_icons()) do
-		g["WinBarKind" .. kind] = { fg = foreground("BlinkCmpKind" .. kind) or c.fg_secondary, bg = c.bg }
+		local fg = foreground("NavicIcons" .. kind) or foreground("BlinkCmpKind" .. kind)
+		g["WinBarKind" .. kind] = { fg = fg or c.fg_secondary, bg = c.bg }
 	end
 	-- Split không focus: E/W của chính nó ở mép phải winbar (statusline chỉ nói về cửa sổ focus), màu dịu
 	for label, color in pairs({ E = c.error, W = c.warn, I = c.info, H = c.hint }) do

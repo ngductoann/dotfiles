@@ -34,6 +34,7 @@ clue.setup({
 		{ mode = "n", keys = "<Leader>t", desc = "+test" },
 		{ mode = "n", keys = "<Leader>o", desc = "+tasks (overseer)" },
 		{ mode = "n", keys = "<Leader>w", desc = "+window" },
+		{ mode = "n", keys = "<Leader>x", desc = "+diagnostics/quickfix" },
 		{ mode = "x", keys = "<Leader>c", desc = "+code" },
 		{ mode = "x", keys = "<Leader>g", desc = "+git" },
 		{ mode = "x", keys = "<Leader>gh", desc = "+hunks" },

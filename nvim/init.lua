@@ -55,6 +55,7 @@ end
 -- Mỗi file lua/plugins/<tên>.lua cấu hình một plugin hoặc module mini.nvim / snacks.nvim.
 -- Nạp mini.icons, NvChad (theme) và snacks (notifier) trước để các plugin sau dùng được.
 -- Thêm plugin mới: tạo file rồi thêm tên vào đây.
+-- Lazy-load (event / ft / cmd / keys): require("config.lazy").add(...) thay cho vim.pack.add (xem config/lazy.lua).
 local plugins = {
 	-- UI: icon, theme + statusline + tabufline + nvdash (NvChad/ui), notify / indent / picker (snacks.nvim), which-key thu gọn (mini.clue), nvim-tree,
 	-- menu chuột phải + chọn màu (nvzone/menu, minty: volt của NvChad)
@@ -70,7 +71,9 @@ local plugins = {
 	"mini-ai",
 	"mini-splitjoin",
 	"todo-comments",
+	"trouble",
 	"snacks-picker",
+	"project",
 	"mini-sessions",
 	"tmux-navigator",
 	"gitsigns",

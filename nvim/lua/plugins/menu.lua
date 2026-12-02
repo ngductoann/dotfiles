@@ -4,7 +4,10 @@
 -- Mục menu = phím thật của config (mục chạy đúng mapping đó, rtxt ghi phím) => menu là bảng tra phím biết bấm.
 -- Không dùng menu "default" của nvzone: mục "Open in terminal" của nó cần nvchad.term (config không mở terminal
 -- trong nvim, dùng popup tmux). Màu: Ex* của volt (lấy từ base46, nạp lại khi đổi theme ở plugins/nvchad.lua).
-vim.pack.add({ "https://github.com/nvzone/menu", "https://github.com/nvzone/minty" })
+-- Lazy: nạp ở lần mở menu đầu tiên hoặc :Huefy / :Shades
+local load = require("config.lazy").add({ "https://github.com/nvzone/menu", "https://github.com/nvzone/minty" }, {
+	cmd = { "Huefy", "Shades" },
+})
 
 local M = {}
 
@@ -94,6 +97,7 @@ M.default = {
 }
 
 function M.open(mouse)
+	load()
 	require("menu.utils").delete_old_menus()
 	local items = M.default
 	if mouse then

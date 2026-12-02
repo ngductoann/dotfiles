@@ -2,7 +2,9 @@
 -- Adapter: Go (neotest-golang), Python (pytest/unittest), JS/TS (vitest, jest).
 -- Java: test qua nvim-jdtls (<leader>dm / <leader>dM ở plugins/jdtls.lua).
 -- Debug test (<leader>td) dùng adapter của config/dap.lua (debugpy, delve, js-debug-adapter).
-vim.pack.add({
+local util = require("config.util")
+
+local neotest = require("config.lazy").add({
 	"https://github.com/nvim-neotest/nvim-nio",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/nvim-neotest/neotest",
@@ -10,36 +12,32 @@ vim.pack.add({
 	"https://github.com/nvim-neotest/neotest-python",
 	"https://github.com/marilari88/neotest-vitest",
 	"https://github.com/nvim-neotest/neotest-jest",
-}, { load = function() end }) -- lazy thật: không source plugin/ lúc startup
-
-local util = require("config.util")
-
-local neotest = util.once(function()
-	for _, p in ipairs({ "nvim-nio", "plenary.nvim", "neotest", "neotest-golang", "neotest-python", "neotest-vitest", "neotest-jest" }) do
-		vim.cmd.packadd(p)
-	end
-	local mod = require("neotest")
-	mod.setup({
-		adapters = {
-			-- Debug: adapter "delve" có sẵn ở config/dap.lua (không cần nvim-dap-go).
-			-- Hàm => table mới mỗi lần (neotest-golang chèn -test.run vào args, tránh cộng dồn)
-			require("neotest-golang")({
-				dap_mode = "manual",
-				dap_manual_config = function() return { type = "delve", name = "Debug test", request = "launch", mode = "test" } end,
-			}),
-			require("neotest-python")({}),
-			require("neotest-vitest"),
-			require("neotest-jest")({}),
-		},
-		-- Kết quả hiện ngay trên dòng test (virtual text) + sign ở statuscolumn
-		status = { virtual_text = true, signs = true },
-		output = { open_on_run = false }, -- xem output lỗi: <leader>to
-		quickfix = { open = false },
-		floating = { border = util.BORDER, max_width = util.FLOAT.max_width },
-		icons = { passed = "✓", failed = "✗", running = "⟳", skipped = "○", unknown = "?" },
-	})
-	return mod
-end)
+}, {
+	cmd = "Neotest",
+	config = function()
+		local mod = require("neotest")
+		mod.setup({
+			adapters = {
+				-- Debug: adapter "delve" có sẵn ở config/dap.lua (không cần nvim-dap-go).
+				-- Hàm => table mới mỗi lần (neotest-golang chèn -test.run vào args, tránh cộng dồn)
+				require("neotest-golang")({
+					dap_mode = "manual",
+					dap_manual_config = function() return { type = "delve", name = "Debug test", request = "launch", mode = "test" } end,
+				}),
+				require("neotest-python")({}),
+				require("neotest-vitest"),
+				require("neotest-jest")({}),
+			},
+			-- Kết quả hiện ngay trên dòng test (virtual text) + sign ở statuscolumn
+			status = { virtual_text = true, signs = true },
+			output = { open_on_run = false }, -- xem output lỗi: <leader>to
+			quickfix = { open = false },
+			floating = { border = util.BORDER, max_width = util.FLOAT.max_width },
+			icons = { passed = "✓", failed = "✗", running = "⟳", skipped = "○", unknown = "?" },
+		})
+		return mod
+	end,
+})
 
 local function run(arg)
 	return function() neotest().run.run(arg and arg()) end

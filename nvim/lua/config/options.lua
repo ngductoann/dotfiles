@@ -97,7 +97,21 @@ o.ttimeoutlen = 10 -- khớp escape-time của tmux
 
 -- ui2 (experimental, nvim 0.12+): message/cmdline mới, hợp với cmdheight=0
 -- (không còn "Press ENTER", message hiện ở cửa sổ nổi). g< xem lại message.
-pcall(function() require("vim._core.ui2").enable({}) end)
+-- Lần đầu ui2 tạo 4 buffer cmd/dialog/msg/pager (ngay sau startup, trước nvdash), mỗi buffer bắn FileType =>
+-- quét ftplugin/ syntax/ indent/ trên cả runtimepath (~1.8ms/lần, ~7ms tổng) dù không có file nào cho 4 filetype
+-- này, config cũng không dùng => lần đầu chạy noautocmd. Các lần dựng lại sau (hiếm) vẫn bắn FileType như thường.
+pcall(function()
+	local ui2 = require("vim._core.ui2")
+	ui2.enable({})
+	local check = ui2.check_targets
+	if type(check) == "function" then
+		ui2.check_targets = function(...)
+			ui2.check_targets = check
+			local args = { ... }
+			return vim._with({ noautocmd = true }, function() return check(unpack(args)) end)
+		end
+	end
+end)
 
 -- Clipboard: local => provider mặc định (wl-copy / xclip, kể cả trong tmux)
 -- Qua SSH: trong tmux dùng chung buffer tmux, ngoài tmux dùng OSC52

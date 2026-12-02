@@ -37,7 +37,7 @@ map("n", "<leader>fc", pick("files", { cwd = vim.fn.stdpath("config") }), { desc
 map("n", "<leader>ff", pick_root("files"), { desc = "Find files (root)" })
 map("n", "<leader>fF", pick("files"), { desc = "Find files (cwd)" })
 map("n", "<leader>fg", pick("git_files"), { desc = "Git files" })
-map("n", "<leader>fp", pick("projects"), { desc = "Projects" })
+-- <leader>fp (Projects): lịch sử project.nvim, plugins/project.lua
 map("n", "<leader>fr", pick("recent"), { desc = "Recent files" })
 map("n", "<leader>fR", pick("recent", { filter = { cwd = true } }), { desc = "Recent files (cwd)" })
 

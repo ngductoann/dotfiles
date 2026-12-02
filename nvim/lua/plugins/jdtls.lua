@@ -48,14 +48,22 @@ local function status_handler(_, result)
 	})
 end
 
--- Refactor của jdtls: Snacks.keymap theo tên client => buffer nào jdtls attach là có (plugins/snacks.lua)
-local function jmap(mode, lhs, fn, desc)
-	Snacks.keymap.set(mode, lhs, function() fn(require("jdtls")) end, { desc = desc, lsp = { name = "jdtls" } })
+-- Refactor của jdtls: Snacks.keymap theo tên client => buffer nào jdtls attach là có (plugins/snacks.lua).
+-- Đăng ký ở file Java đầu tiên (trước khi jdtls attach): keymap có `lsp` nạp vim.lsp (~1.5ms) => không làm lúc startup
+local keymaps_set = false
+local function set_keymaps()
+	if keymaps_set then
+		return
+	end
+	keymaps_set = true
+	local function jmap(mode, lhs, fn, desc)
+		Snacks.keymap.set(mode, lhs, function() fn(require("jdtls")) end, { desc = desc, lsp = { name = "jdtls" } })
+	end
+	jmap("n", "<leader>co", function(j) j.organize_imports() end, "Organize imports")
+	jmap({ "n", "x" }, "<leader>cv", function(j) j.extract_variable(vim.fn.mode() ~= "n") end, "Extract variable")
+	jmap({ "n", "x" }, "<leader>cC", function(j) j.extract_constant(vim.fn.mode() ~= "n") end, "Extract constant")
+	jmap("x", "<leader>cM", function(j) j.extract_method(true) end, "Extract method")
 end
-jmap("n", "<leader>co", function(j) j.organize_imports() end, "Organize imports")
-jmap({ "n", "x" }, "<leader>cv", function(j) j.extract_variable(vim.fn.mode() ~= "n") end, "Extract variable")
-jmap({ "n", "x" }, "<leader>cC", function(j) j.extract_constant(vim.fn.mode() ~= "n") end, "Extract constant")
-jmap("x", "<leader>cM", function(j) j.extract_method(true) end, "Extract method")
 
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("user_java", { clear = true }),
@@ -64,6 +72,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		if not is_file_buffer(ev.buf) then
 			return
 		end
+		set_keymaps()
 		if vim.fn.executable("jdtls") == 0 then
 			Snacks.notify.warn("Chưa cài xong (mason đang cài, mở lại file sau)", { title = "jdtls", once = true })
 			return
