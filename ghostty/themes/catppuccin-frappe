@@ -1,0 +1,27 @@
+# Sinh từ nvim/lua/theme/palettes/catppuccin-frappe.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+background = #303446
+foreground = #c6d0f5
+cursor-color = #c6d0f5
+cursor-text = #303446
+selection-background = #51576d
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #506373
+search-selected-foreground = #292c3c
+search-selected-background = #e78284
+palette = 0=#737994
+palette = 1=#e78284
+palette = 2=#a6d189
+palette = 3=#e5c890
+palette = 4=#8caaee
+palette = 5=#f4b8e4
+palette = 6=#99d1db
+palette = 7=#c6d0f5
+palette = 8=#838ba7
+palette = 9=#e78284
+palette = 10=#a6d189
+palette = 11=#e5c890
+palette = 12=#8caaee
+palette = 13=#f4b8e4
+palette = 14=#99d1db
+palette = 15=#c6d0f5

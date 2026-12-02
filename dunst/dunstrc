@@ -1,30 +1,31 @@
-# dunst (thông báo + OSD âm lượng/độ sáng của i3/system.sh) · dunst >= 1.9
-# Kiểu retro/terminal: font mono, góc vuông, khung dày. Chỉ bố cục ở đây. Màu: dunstrc.d/colors.conf sinh bởi scripts/themes.lua theo theme đang dùng
+# dunst (thông báo + OSD âm lượng/độ sáng của sway/system.sh) · dunst >= 1.9
+# Kiểu chung với waybar/tmux/nvim: font mono, bo góc như float nvim, tên app + chevron mờ trước tiêu đề (= breadcrumb winbar nvim). Chỉ bố cục ở đây. Màu: dunstrc.d/colors.conf sinh bởi scripts/themes.lua theo theme đang dùng
 # (drop-in trong dunstrc.d/ được nạp sau và đè lên file này).
 
 [global]
 monitor = 0
 follow = keyboard
 origin = top-right
-offset = (8, 40) # dưới polybar (cao 32)
-width = (0, 400)
+offset = (8, 8) # waybar ở dưới => góc trên sát mép
+# Cố định: thông báo xếp chồng cùng bề rộng, thanh tiến trình OSD trải đủ lề
+width = 380
 height = (0, 240)
 notification_limit = 5
-gap_size = 4
+gap_size = 8 # = gaps inner của sway
 padding = 10
 horizontal_padding = 12
-text_icon_padding = 10
-frame_width = 3 # cùng viền cửa sổ i3
-corner_radius = 0
+text_icon_padding = 12
+frame_width = 2 # khung cùng màu nền float (= không viền nét), chỉ thông báo khẩn mới có khung đỏ
+corner_radius = 12
 separator_height = 0
 sort = urgency_descending
 idle_threshold = 120
 
-font = CaskaydiaMono Nerd Font, DejaVu Sans Mono 10
+font = Maple Mono NF, DejaVu Sans Mono 10
 markup = full
-# [app] tiêu đề / nội dung — tên app mờ như prompt
+# app  tiêu đề / nội dung — tên app + chevron mờ (= vạch ngăn breadcrumb winbar nvim)
 # alpha dạng số (65535 = 100%): dunst coi "%'" là mã format nên không viết được "55%"
-format = "<span alpha='36000'>[%a]</span> <b>%s</b>\n%b"
+format = "<span alpha='36000'>%a </span> <b>%s</b>\n%b"
 alignment = left
 vertical_alignment = center
 ellipsize = middle
@@ -42,9 +43,10 @@ max_icon_size = 32
 progress_bar = true
 progress_bar_height = 8
 progress_bar_frame_width = 0
-progress_bar_min_width = 220
-progress_bar_max_width = 360
-progress_bar_corner_radius = 0
+# Thanh tiến trình = width - 2 × horizontal_padding (trải đủ lề chữ)
+progress_bar_min_width = 356
+progress_bar_max_width = 356
+progress_bar_corner_radius = 4 # = nửa progress_bar_height (dunst kẹp về mức này)
 
 mouse_left_click = do_action, close_current
 mouse_middle_click = close_all
@@ -59,7 +61,7 @@ timeout = 6
 [urgency_critical]
 timeout = 0
 
-# OSD của system.sh (appname "system"): một dòng chữ mono, thanh % vẽ bằng ký tự (█░), không icon, không lưu lịch sử
+# OSD của system.sh (appname "system"): một dòng chữ mono + thanh tiến trình, glyph Nerd Font đầu dòng (theo mức), không lưu lịch sử
 [system_osd]
 appname = system
 format = "%s"

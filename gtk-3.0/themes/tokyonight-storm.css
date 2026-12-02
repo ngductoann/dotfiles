@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/tokyonight-storm.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #24283b;
+@define-color t_float #1f2335;
+@define-color t_raised #292e42;
+@define-color t_line #292e42;
+@define-color t_sel_bg #363d59;
+@define-color t_sel_fg #c0caf5;
+@define-color t_selection #2e3c64;
+@define-color t_fg #c0caf5;
+@define-color t_muted #737aa2;
+@define-color t_faint #545c7e;
+@define-color t_accent #7aa2f7;
+@define-color t_border #292e42;
+@define-color t_focus #5871ac;
+@define-color t_error #db4b4b;
+@define-color t_warn #e0af68;

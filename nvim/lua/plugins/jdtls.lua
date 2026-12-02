@@ -1,8 +1,9 @@
 -- Java: nvim-jdtls (thay cho jdtls qua lspconfig). Chỉ load khi mở file java.
--- jdtls do mason tự cài (plugins/mason.lua)
+-- jdtls do mason tự cài (plugins/mason.lua); cài xong thì khởi động cho buffer Java đang mở (cuối file)
 vim.pack.add({ "https://github.com/mfussenegger/nvim-jdtls" }, { load = function() end }) -- lazy thật: không source plugin/ lúc startup
 
-local is_file_buffer = require("config.util").is_file_buffer
+local util = require("config.util")
+local is_file_buffer = util.is_file_buffer
 
 -- Ưu tiên theo nhóm (nvim 0.12+): root thật của build trước, rồi .git, cuối cùng mới tới
 -- pom.xml / build.gradle gần nhất => project nhiều module dùng chung 1 jdtls
@@ -13,7 +14,7 @@ local root_markers = {
 }
 
 -- Bundle debug/test (mason: java-debug-adapter, java-test). Thiếu thì jdtls vẫn chạy, chỉ không debug.
-local mason_pkg = vim.fn.stdpath("data") .. "/mason/packages"
+local mason_pkg = util.MASON
 local function bundles()
 	local out = vim.fn.glob(mason_pkg .. "/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar", true, true)
 	-- 2 jar này không phải plugin của jdtls (README nvim-jdtls)
@@ -26,26 +27,33 @@ local function bundles()
 	return out
 end
 
+-- vim.uri_from_fname: deprecated từ 0.13 (đổi tên thành vim.uri.from_fname), 0.12 chưa có tên mới.
+-- Tra lúc gọi: chạm vim.uri lúc khởi động sẽ nạp module dù chưa mở file Java.
+local function from_fname(path) return (vim.uri and vim.uri.from_fname or vim.uri_from_fname)(path) end
+
 -- Trạng thái khởi động jdtls ("Starting Java Language Server" ...): mặc định nvim-jdtls in ở
--- vùng message dưới cùng => gom vào 1 thông báo mini.notify (góc phải), cập nhật tại chỗ,
--- tự ẩn khi server sẵn sàng.
-local status_id
+-- vùng message dưới cùng => gom vào 1 thông báo snacks.notifier (góc phải), cập nhật tại chỗ (cùng id),
+-- tự ẩn khi server sẵn sàng. Không ghi vào lịch sử notify (mỗi bước một mục => rác).
 local function status_handler(_, result)
-	if not result or not _G.MiniNotify then
+	if not result or not _G.Snacks then
 		return
 	end
-	local msg = "jdtls: " .. (result.message or result.type or "")
-	if status_id and pcall(MiniNotify.update, status_id, { msg = msg }) then
-		-- đã cập nhật
-	else
-		status_id = MiniNotify.add(msg, "INFO", "MiniNotifyNormal")
-	end
-	if result.type == "ServiceReady" or result.type == "Error" then
-		local id = status_id
-		status_id = nil
-		vim.defer_fn(function() pcall(MiniNotify.remove, id) end, result.type == "Error" and 5000 or 1500)
-	end
+	local done = result.type == "ServiceReady" or result.type == "Error"
+	vim.notify("jdtls: " .. (result.message or result.type or ""), vim.log.levels.INFO, {
+		id = "jdtls_status",
+		history = result.type == "Error",
+		timeout = done and (result.type == "Error" and 5000 or 1500) or false,
+	})
 end
+
+-- Refactor của jdtls: Snacks.keymap theo tên client => buffer nào jdtls attach là có (plugins/snacks.lua)
+local function jmap(mode, lhs, fn, desc)
+	Snacks.keymap.set(mode, lhs, function() fn(require("jdtls")) end, { desc = desc, lsp = { name = "jdtls" } })
+end
+jmap("n", "<leader>co", function(j) j.organize_imports() end, "Organize imports")
+jmap({ "n", "x" }, "<leader>cv", function(j) j.extract_variable(vim.fn.mode() ~= "n") end, "Extract variable")
+jmap({ "n", "x" }, "<leader>cC", function(j) j.extract_constant(vim.fn.mode() ~= "n") end, "Extract constant")
+jmap("x", "<leader>cM", function(j) j.extract_method(true) end, "Extract method")
 
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("user_java", { clear = true }),
@@ -69,7 +77,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		-- Style format của project (Eclipse formatter XML) nếu có; .settings/org.eclipse.jdt.core.prefs
 		-- thì jdtls tự đọc. Autoformat khi lưu chỉ bật khi có 1 trong 2 (plugins/conform.lua)
 		local fmt = root .. "/eclipse-formatter.xml"
-		local settings = vim.uv.fs_stat(fmt) and { java = { format = { settings = { url = vim.uri_from_fname(fmt) } } } } or nil
+		local settings = vim.uv.fs_stat(fmt) and { java = { format = { settings = { url = from_fname(fmt) } } } } or nil
 		require("jdtls").start_or_attach({
 			cmd = { "jdtls", "-data", workspace },
 			root_dir = root,
@@ -81,10 +89,6 @@ vim.api.nvim_create_autocmd("FileType", {
 			on_attach = function(_, buf)
 				local jdtls = require("jdtls")
 				local function m(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc }) end
-				m("n", "<leader>co", jdtls.organize_imports, "Organize imports")
-				m({ "n", "x" }, "<leader>cv", jdtls.extract_variable, "Extract variable")
-				m({ "n", "x" }, "<leader>cC", jdtls.extract_constant, "Extract constant")
-				m("x", "<leader>cM", function() jdtls.extract_method(true) end, "Extract method")
 				if #b > 0 then
 					-- Đăng ký adapter "java" + tự dò main class cho <leader>dc (plugins/dap.lua)
 					vim.cmd.packadd("nvim-dap")
@@ -94,5 +98,20 @@ vim.api.nvim_create_autocmd("FileType", {
 				end
 			end,
 		})
+	end,
+})
+
+vim.api.nvim_create_autocmd("User", {
+	group = vim.api.nvim_create_augroup("user_java_mason", { clear = true }),
+	pattern = "MasonPackageInstalled",
+	callback = function(ev)
+		if ev.data.name ~= "jdtls" then
+			return
+		end
+		for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+			if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "java" then
+				vim.api.nvim_buf_call(buf, function() vim.cmd("doautocmd <nomodeline> user_java FileType java") end)
+			end
+		end
 	end,
 })

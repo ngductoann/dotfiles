@@ -3,14 +3,10 @@
 -- Lazy: setup + require module move lần đầu bấm phím
 vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" } })
 
-local move
-local function get_move()
-	if not move then
-		require("nvim-treesitter-textobjects").setup({ move = { set_jumps = true } })
-		move = require("nvim-treesitter-textobjects.move")
-	end
-	return move
-end
+local get_move = require("config.util").once(function()
+	require("nvim-treesitter-textobjects").setup({ move = { set_jumps = true } })
+	return require("nvim-treesitter-textobjects.move")
+end)
 
 for key, t in pairs({ f = { "@function.outer", "function" }, c = { "@class.outer", "class" } }) do
 	local q, name = t[1], t[2]

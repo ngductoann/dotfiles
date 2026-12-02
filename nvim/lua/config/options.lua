@@ -7,10 +7,9 @@ o.autoread = true
 o.number = true
 o.relativenumber = true
 o.cursorline = true
--- Không thanh nền ngang: dòng hiện tại nhận ra nhờ số dòng màu mode (config/autocmds.lua).
--- Danh sách cần thấy cả dòng (oil, quickfix) đặt lại "both" cục bộ.
-o.cursorlineopt = "number"
-o.signcolumn = "yes:1" -- diagnostic/DAP/test dùng chung một cột theo priority
+-- Như LazyVim: thanh nền ngang (CursorLine) + số dòng hiện tại cùng màu khối mode (config/autocmds.lua)
+o.cursorlineopt = "both"
+o.signcolumn = "yes" -- luôn hiện (không xô chữ); diagnostic/DAP/test dùng chung một cột theo priority
 o.laststatus = 3
 o.cmdheight = 0 -- statusline nằm ở dòng cuối cùng
 o.showmode = false
@@ -23,8 +22,8 @@ o.list = true
 o.listchars = { tab = "│ ", nbsp = "␣" }
 o.fillchars = { eob = " ", diff = "╱" }
 if vim.fn.exists("+winborder") == 1 then
-	-- Kiểu "simple retro" chung với tmux/i3/dunst: khung mảnh góc vuông, tiêu đề "[ tên ]" trên viền.
-	o.winborder = "single" -- nvim 0.11+
+	-- Float không viền nét (dải đệm cùng nền NormalFloat của theme); tiêu đề trên viền (util.title).
+	o.winborder = require("config.util").BORDER -- nvim 0.11+
 end
 -- Con trỏ cùng màu khối mode của statusline (group Cursor<Mode> ở lua/theme/highlights.lua; qua tmux cần ccolour)
 o.guicursor = table.concat({
@@ -78,18 +77,18 @@ o.splitright = true
 o.splitkeep = "screen"
 o.jumpoptions = "view"
 
--- Gutter: sign, số dòng và thanh Git sát code. Fold đóng dùng foldtext.
+-- Gutter: sign | số dòng | fold đóng / Git (như LazyVim): snacks.statuscolumn tự gán 'statuscolumn' lúc setup
+-- (plugins/snacks.lua); snacks chưa nạp (nvim < 0.12...) => gutter native (signcolumn + number). Fold đóng dùng
+-- foldtext + icon foldclose bên phải số dòng.
 o.foldcolumn = "0"
-o.statuscolumn = "%s%=%l %{%v:lua.require'config.ui'.git_column()%}"
-o.numberwidth = 2 -- số dòng chỉ rộng bằng số chữ số cần thiết
 o.foldlevel = 99
 o.foldlevelstart = 99
 o.foldenable = true
 -- Dòng đầu giữ màu Tree-sitter + chip số dòng (config/ui.lua)
 o.foldtext = "v:lua.require'config.ui'.foldtext()"
-o.fillchars:append({ fold = " " })
+o.fillchars:append({ fold = " ", foldopen = "", foldclose = "", foldsep = " " })
 
-o.showtabline = 0 -- không tabline: tên file + breadcrumb ở winbar (config/winbar.lua)
+o.showtabline = 0 -- không tabline: tên file ở winbar (config/winbar.lua)
 
 -- Hiệu năng / tmux
 o.updatetime = 200
@@ -103,7 +102,7 @@ pcall(function() require("vim._core.ui2").enable({}) end)
 -- Clipboard: local => provider mặc định (wl-copy / xclip, kể cả trong tmux)
 -- Qua SSH: trong tmux dùng chung buffer tmux, ngoài tmux dùng OSC52
 -- Đặt sau startup: dò provider (xclip/wl-copy) không chặn lúc mở nvim
--- Paste qua OSC52 thường bị Alacritty/tmux chặn => mỗi lần "p" treo 1-10s.
+-- Paste qua OSC52 thường bị terminal/tmux chặn => mỗi lần "p" treo 1-10s.
 -- Nên: copy gửi OSC52 ra terminal, paste lấy lại nội dung đã copy trong nvim.
 if vim.env.SSH_CONNECTION and vim.env.TMUX then
 	-- SSH + tmux: dùng chung buffer với tmux. "load-buffer -w" còn đẩy sang
@@ -143,7 +142,7 @@ end
 if vim.env.SSH_CONNECTION then
 	-- Qua SSH không dùng unnamedplus: mỗi x/dd/ciw sẽ đè clipboard máy client.
 	-- Chỉ yank (y, register mặc định) mới gửi lên "+"; d/c/x giữ trong nvim (ddp, xp vẫn đúng).
-	-- Dán từ ngoài vào: Ctrl+Shift+V (Alacritty) hoặc "+p (tmux buffer).
+	-- Dán từ ngoài vào: Ctrl+Shift+V (terminal) hoặc "+p (tmux buffer).
 	vim.api.nvim_create_autocmd("TextYankPost", {
 		group = vim.api.nvim_create_augroup("user_clipboard", { clear = true }),
 		callback = function()

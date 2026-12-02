@@ -3,13 +3,13 @@
 #   1. Sinh theme mọi app từ palette nvim (scripts/themes.lua)
 #   2. nvim/ => symlink cả thư mục ~/.config/nvim (vim.pack ghi nvim-pack-lock.json vào đây).
 #      Mỗi file trong <dir>/ còn lại => ~/.config/<dir>/<cùng đường dẫn> (bin/, applications/ => ~/.local/...).
-#      Thêm file mới không cần sửa script. home_links: file lẻ => ~/<tên> (vd x11/Xresources => ~/.Xresources)
-#   3. Có <theme>: đổi theme cho mọi app (áp luôn cho tmux, i3, dunst, Thunar + nvim đang mở)
+#      Thêm file mới không cần sửa script. home_links: file lẻ => ~/<tên> (zsh/zprofile => ~/.zprofile)
+#   3. Có <theme>: đổi theme cho mọi app (áp luôn cho tmux, sway, dunst, Thunar + nvim đang mở)
 # Dùng: scripts/link-dotfiles.sh [-n] [-s | -p] [<theme>]   (-n: chỉ in, không đổi gì)
-#   -p, --pc      (mặc định) link mọi config: desktop i3 + terminal + tmux + nvim + yazi…
+#   -p, --pc      (mặc định) link mọi config: desktop sway + terminal + tmux + nvim + yazi…
 #   -s, --server  chỉ nvim, tmux, yazi (máy không có GUI)
 #   Mode được nhớ ở ~/.local/state/dotfiles/mode => lần sau (vd đổi theme) không cần gõ lại -s/-p.
-#   vd: scripts/link-dotfiles.sh -s gruvbox · theme có sẵn = tên file trong nvim/lua/theme/palettes/
+#   vd: scripts/link-dotfiles.sh -s kanagawa-wave · theme có sẵn = tên file trong nvim/lua/theme/palettes/
 # File cũ khác nội dung => backup *.bak.<timestamp>; symlink hỏng trỏ vào repo => xoá.
 set -euo pipefail
 
@@ -50,12 +50,16 @@ dir_links=(nvim) # link nguyên thư mục
 declare -A dirs=([tmux]=$cfg/tmux [yazi]=$cfg/yazi)
 declare -A home_links=() # file lẻ trong repo => ~/<tên>
 if [[ "$mode" == pc ]]; then
-	for d in alacritty ghostty i3 polybar picom dunst rofi fontconfig btop lazygit fzf dircolors gtk-3.0; do
+	for d in fastfetch alacritty ghostty sway swaylock waybar autostart dunst fuzzel fontconfig btop lazygit fzf dircolors gtk-3.0; do
 		dirs[$d]=$cfg/$d
 	done
-	dirs[bin]=$HOME/.local/bin                                           # dmenu => rofi
-	dirs[applications]=${XDG_DATA_HOME:-$HOME/.local/share}/applications # ẩn .desktop thừa khỏi rofi drun
-	home_links=(["x11/Xresources"]=.Xresources ["x11/xsessionrc"]=.xsessionrc)
+	dirs[bin]=$HOME/.local/bin                                           # dmenu => fuzzel
+	dirs[applications]=${XDG_DATA_HOME:-$HOME/.local/share}/applications # ẩn .desktop thừa khỏi launcher
+	home_links["zsh/zprofile"]=.zprofile                                 # session "Sway" của sddm nạp sway/env.sh
+fi
+# Phiên "Sway (dotfiles)" cũ (sddm word-split Exec => không chạy được) => nhắc gỡ (cần root)
+if [[ -e /usr/share/wayland-sessions/sway-dotfiles.desktop ]]; then
+	echo "! còn phiên sway-dotfiles cũ: sudo rm /usr/share/wayland-sessions/sway-dotfiles.desktop (hoặc chạy scripts/install-packages.sh)"
 fi
 echo "mode: $mode"
 

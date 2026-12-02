@@ -1,7 +1,7 @@
 /* GTK3 (Thunar…): đè màu Adwaita-dark bằng palette dotfiles. Chỉ rule ở đây, màu (@define-color) ở themes/<tên>.css
-   sinh bởi scripts/themes.lua (đổi theme: scripts/link-dotfiles.sh <tên>). Cùng ý với nvim/rofi:
-   nền = nền nvim, sidebar/menu = float, dòng chọn = PmenuSel, viền focus = viền cửa sổ i3. Góc vuông như dunst/rofi. */
-@import url("themes/onedark.css");
+   sinh bởi scripts/themes.lua (đổi theme: scripts/link-dotfiles.sh <tên>). Cùng ý với nvim/fuzzel:
+   nền = nền nvim, sidebar/menu = float, dòng chọn = PmenuSel, viền focus = viền cửa sổ sway. */
+@import url("themes/kanagawa-wave.css");
 
 /* Nền + chữ chung */
 window, .background, dialog, messagedialog .dialog-action-box,

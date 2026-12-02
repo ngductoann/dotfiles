@@ -1,6 +1,7 @@
 -- nvim-dap: packadd + adapter/configuration cho mọi ngôn ngữ, chạy 1 lần ở lần đầu gọi.
 -- require("config.dap")() trả về module dap. Dùng ở plugins/dap.lua (keymap) và plugins/neotest.lua (debug test).
-local mason_pkg = vim.fn.stdpath("data") .. "/mason/packages"
+local util = require("config.util")
+local mason_pkg = util.MASON
 
 local function configure()
 	vim.cmd.packadd("nvim-dap")
@@ -89,8 +90,4 @@ local function configure()
 	return dap
 end
 
-local dap_mod
-return function()
-	dap_mod = dap_mod or configure()
-	return dap_mod
-end
+return util.once(configure)

@@ -12,16 +12,14 @@ vim.pack.add({
 	"https://github.com/nvim-neotest/neotest-jest",
 }, { load = function() end }) -- lazy thật: không source plugin/ lúc startup
 
-local neotest_mod
-local function neotest()
-	if neotest_mod then
-		return neotest_mod
-	end
+local util = require("config.util")
+
+local neotest = util.once(function()
 	for _, p in ipairs({ "nvim-nio", "plenary.nvim", "neotest", "neotest-golang", "neotest-python", "neotest-vitest", "neotest-jest" }) do
 		vim.cmd.packadd(p)
 	end
-	neotest_mod = require("neotest")
-	neotest_mod.setup({
+	local mod = require("neotest")
+	mod.setup({
 		adapters = {
 			-- Debug: adapter "delve" có sẵn ở config/dap.lua (không cần nvim-dap-go).
 			-- Hàm => table mới mỗi lần (neotest-golang chèn -test.run vào args, tránh cộng dồn)
@@ -37,11 +35,11 @@ local function neotest()
 		status = { virtual_text = true, signs = true },
 		output = { open_on_run = false }, -- xem output lỗi: <leader>to
 		quickfix = { open = false },
-		floating = { border = "single" },
+		floating = { border = util.BORDER, max_width = util.FLOAT.max_width },
 		icons = { passed = "✓", failed = "✗", running = "⟳", skipped = "○", unknown = "?" },
 	})
-	return neotest_mod
-end
+	return mod
+end)
 
 local function run(arg)
 	return function() neotest().run.run(arg and arg()) end
@@ -61,5 +59,5 @@ map("n", "<leader>ts", function() neotest().summary.toggle() end, { desc = "Summ
 map("n", "<leader>to", function() neotest().output.open({ enter = true, auto_close = true }) end, { desc = "Output (nearest)" })
 map("n", "<leader>tO", function() neotest().output_panel.toggle() end, { desc = "Output panel" })
 map("n", "<leader>tw", function() neotest().watch.toggle(vim.fn.expand("%:p")) end, { desc = "Watch file" })
-map("n", "]t", function() neotest().jump.next({ status = "failed" }) end, { desc = "Next failed test" })
-map("n", "[t", function() neotest().jump.prev({ status = "failed" }) end, { desc = "Prev failed test" })
+map("n", "]T", function() neotest().jump.next({ status = "failed" }) end, { desc = "Next failed test" })
+map("n", "[T", function() neotest().jump.prev({ status = "failed" }) end, { desc = "Prev failed test" })

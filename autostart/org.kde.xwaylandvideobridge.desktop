@@ -1,0 +1,9 @@
+# Đè /etc/xdg/autostart/org.kde.xwaylandvideobridge.desktop: cầu chia sẻ màn hình cho app X của KDE Plasma,
+# trên sway không dùng tới (sway chia sẻ màn hình qua xdg-desktop-portal-wlr) => chỉ chạy trên KDE.
+[Desktop Entry]
+Type=Application
+Name=Xwayland Video Bridge
+Exec=xwaylandvideobridge
+TryExec=xwaylandvideobridge
+NoDisplay=true
+OnlyShowIn=KDE;

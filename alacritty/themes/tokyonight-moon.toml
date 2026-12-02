@@ -1,0 +1,45 @@
+# Sinh từ nvim/lua/theme/palettes/tokyonight-moon.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+[colors.primary]
+background = "#222436"
+foreground = "#c8d3f5"
+
+[colors.cursor]
+text = "#222436"
+cursor = "#c8d3f5"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2d3f76"
+
+[colors.normal]
+black   = "#1b1d2b"
+red     = "#ff757f"
+green   = "#c3e88d"
+yellow  = "#ffc777"
+blue    = "#82aaff"
+magenta = "#c099ff"
+cyan    = "#86e1fc"
+white   = "#828bb8"
+
+[colors.bright]
+black   = "#444a73"
+red     = "#ff8d94"
+green   = "#c7fb6d"
+yellow  = "#ffd8ab"
+blue    = "#9ab8ff"
+magenta = "#caabff"
+cyan    = "#b2ebff"
+white   = "#c8d3f5"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#3e68d7" }
+focused_match = { foreground = "#1b1d2b", background = "#ff966c" }
+
+[colors.hints]
+start = { foreground = "#222436", background = "#ffc777" }
+end = { foreground = "#c3e88d", background = "#2f334d" }
+
+[colors.footer_bar]
+foreground = "#c8d3f5"
+background = "#2f334d"

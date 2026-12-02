@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/tokyonight-night.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color bg #1a1b26;
+@define-color float #16161e;
+@define-color raised #292e42;
+@define-color fg #c0caf5;
+@define-color dim #737aa2;
+@define-color muted #737aa2;
+@define-color faint #545c7e;
+@define-color label #a9b1d6;
+@define-color title #c0caf5;
+@define-color accent #7aa2f7;
+@define-color soft_fg #7aa2f7;
+@define-color urgent #db4b4b;
+@define-color warn #e0af68;
+@define-color ok #449dab;
+@define-color mode #e0af68;

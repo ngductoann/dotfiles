@@ -1,0 +1,45 @@
+# Sinh từ nvim/lua/theme/palettes/kanagawa-dragon.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+[colors.primary]
+background = "#181616"
+foreground = "#c5c9c5"
+
+[colors.cursor]
+text = "#181616"
+cursor = "#c5c9c5"
+
+[colors.selection]
+text = "CellForeground"
+background = "#223249"
+
+[colors.normal]
+black   = "#0d0c0c"
+red     = "#c4746e"
+green   = "#8a9a7b"
+yellow  = "#c4b28a"
+blue    = "#8ba4b0"
+magenta = "#a292a3"
+cyan    = "#8ea4a2"
+white   = "#C8C093"
+
+[colors.bright]
+black   = "#a6a69c"
+red     = "#E46876"
+green   = "#87a987"
+yellow  = "#E6C384"
+blue    = "#7FB4CA"
+magenta = "#938AA9"
+cyan    = "#7AA89F"
+white   = "#c5c9c5"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#2D4F67" }
+focused_match = { foreground = "#223249", background = "#FF9E3B" }
+
+[colors.hints]
+start = { foreground = "#181616", background = "#c4b28a" }
+end = { foreground = "#8a9a7b", background = "#282727" }
+
+[colors.footer_bar]
+foreground = "#c5c9c5"
+background = "#282727"

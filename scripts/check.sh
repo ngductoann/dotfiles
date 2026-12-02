@@ -2,6 +2,7 @@
 # Smoke test config: mở nvim headless (kèm 1 file lua để kích FileType/LSP/treesitter),
 # kiểm tra Blink với chuỗi gõ đầu tiên và báo lỗi từ :messages hoặc notify.
 # Dùng tool Mason đã cài sẵn, bỏ qua lượt tự cài để smoke test không chờ mạng.
+# Thêm: stylua, shellcheck, shfmt (nếu có), cú pháp shell script, sway -C.
 # Dùng: scripts/check.sh   (exit 1 nếu có lỗi) — nên chạy sau khi sửa config / update nvim.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -40,12 +41,10 @@ vim.defer_fn(function()
 			failed = true
 		end
 	end
-	if _G.MiniNotify then
-		for _, n in pairs(MiniNotify.get_all()) do
-			if n.level == "ERROR" then
-				io.stderr:write(n.msg, "\n")
-				failed = true
-			end
+	if package.loaded["snacks.notifier"] then
+		for _, n in ipairs(Snacks.notifier.get_history({ filter = "error" })) do
+			io.stderr:write(n.msg, "\n")
+			failed = true
 		end
 	end
 	if failed then
@@ -73,11 +72,56 @@ if ((status != 0)) || [[ "$output" != *"✓ Config load không lỗi"* ]]; then
 fi
 echo "✓ Config load không lỗi"
 
-stylua=$(command -v stylua || echo "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/mason/bin/stylua")
+# Formatter / linter: bản trong PATH, không có thì bản Mason cài (plugins/mason.lua); thiếu cả hai => bỏ qua bước đó
+tool() { command -v "$1" || echo "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/mason/bin/$1"; }
+
+stylua=$(tool stylua)
 if [[ -x "$stylua" ]]; then
 	"$stylua" --check . >/dev/null || {
 		echo "✗ Lua chưa đúng format (chạy: stylua .)" >&2
 		exit 1
 	}
 	echo "✓ stylua --check"
+fi
+
+shell_files=(bin/* sway/*.sh scripts/*.sh)
+shellcheck=$(tool shellcheck)
+if [[ -x "$shellcheck" ]]; then
+	"$shellcheck" -x -S warning "${shell_files[@]}" || {
+		echo "✗ shellcheck" >&2
+		exit 1
+	}
+	echo "✓ shellcheck"
+fi
+# shfmt đọc indent từ .editorconfig. Lưu ý: key mảng kết hợp có "/" phải quote (a["x/y"]), không shfmt tách thành x / y
+shfmt=$(tool shfmt)
+if [[ -x "$shfmt" ]]; then
+	"$shfmt" -d "${shell_files[@]}" >/dev/null || {
+		echo "✗ shell script chưa đúng format (chạy: shfmt -w ${shell_files[*]})" >&2
+		exit 1
+	}
+	echo "✓ shfmt"
+fi
+
+# Shell script: lỗi cú pháp (sh -n cho script #!/bin/sh, bash -n cho còn lại)
+for f in bin/* sway/*.sh scripts/*.sh zsh/*; do
+	case "$(head -n 1 "$f")" in
+	*/sh | *shell=sh) sh -n "$f" ;;
+	*bash*) bash -n "$f" ;;
+	*) if [[ "$f" == zsh/* ]]; then zsh -n "$f"; else continue; fi ;;
+	esac || {
+		echo "✗ $f lỗi cú pháp" >&2
+		exit 1
+	}
+done
+echo "✓ shell script"
+
+# sway: -C chỉ đọc config rồi thoát (không mở phiên)
+if command -v sway >/dev/null; then
+	sway -C -c sway/config >/dev/null 2>"$tmp/sway" || {
+		echo "✗ sway/config" >&2
+		cat "$tmp/sway" >&2
+		exit 1
+	}
+	echo "✓ sway -C"
 fi

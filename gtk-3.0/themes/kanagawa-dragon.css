@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/kanagawa-dragon.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #181616;
+@define-color t_float #0d0c0c;
+@define-color t_raised #282727;
+@define-color t_line #393836;
+@define-color t_sel_bg #2D4F67;
+@define-color t_sel_fg #c5c9c5;
+@define-color t_selection #223249;
+@define-color t_fg #c5c9c5;
+@define-color t_muted #737c73;
+@define-color t_faint #625e5a;
+@define-color t_accent #8ba4b0;
+@define-color t_border #282727;
+@define-color t_focus #5d6b72;
+@define-color t_error #E82424;
+@define-color t_warn #FF9E3B;

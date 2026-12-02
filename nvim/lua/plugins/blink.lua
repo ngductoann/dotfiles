@@ -3,7 +3,8 @@ vim.pack.add({
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 })
 
-local is_file_buffer = require("config.util").is_file_buffer
+local util = require("config.util")
+local is_file_buffer = util.is_file_buffer
 
 local function visible_buffers()
 	local seen, buffers = {}, {}
@@ -40,35 +41,50 @@ require("blink.cmp").setup({
 	},
 	appearance = {
 		nerd_font_variant = "normal", -- font Nerd Font thường (không Mono): icon cần thêm 1 ô
-		-- Codicons (nf-cod-*) theo đúng bảng kind -> icon của VSCode (dùng chung với navic ở winbar)
-		kind_icons = require("config.util").KIND_ICONS,
+		-- Codicons (nf-cod-*) theo đúng bảng kind -> icon của VSCode (dùng chung với snacks picker)
+		kind_icons = util.KIND_ICONS,
 	},
 	completion = {
 		menu = {
-			border = "single",
+			border = "none", -- không viền: popup tách khỏi nền bằng màu nền riêng (BlinkCmpMenu)
 			min_width = 24,
 			max_height = 10,
 			scrollbar = false,
 			draw = {
-				padding = { 1, 2 },
-				gap = 2,
+				-- Mỗi dòng 3 khối:  icon nhãn  mô tả ······ Kind
+				--   icon trơn màu theo nhóm kind kiểu VSCode (BlinkCmpIcon*), nhãn/khớp/mô tả theo BlinkCmp* của theme gốc,
+				--   tên kind mờ cột phải
+				padding = { 1, 1 },
+				gap = 1,
 				snippet_indicator = "",
 				columns = {
 					{ "kind_icon" },
-					{ "label" },
-					{ "label_description" },
+					{ "label", "label_description", gap = 1 },
+					{ "kind" },
 				},
 				components = {
-					kind_icon = { text = function(ctx) return ctx.kind_icon end },
+					kind_icon = {
+						highlight = function(ctx)
+							local hl = "BlinkCmpIcon" .. ctx.kind
+							return vim.fn.hlexists(hl) == 1 and hl or "BlinkCmpIconUnknown"
+						end,
+					},
 					label = { width = { min = 16, max = 48 } },
 					label_description = { width = { max = 24 } },
+					kind = { highlight = "BlinkCmpKindName" },
 				},
 			},
 		},
 		documentation = {
 			auto_show = true,
 			auto_show_delay_ms = 300,
-			window = { border = "single", desired_min_width = 40, max_width = 72, max_height = 16, scrollbar = false },
+			window = {
+				border = "none",
+				desired_min_width = 40,
+				max_width = util.FLOAT.max_width,
+				max_height = util.FLOAT.max_height,
+				scrollbar = false,
+			},
 		},
 		-- preselect=false: Enter chỉ nhận gợi ý khi đã chọn (<C-n>/<C-p>/<Up>/<Down>), không thì xuống dòng.
 		-- max_items: giới hạn số mục sau khi lọc + xếp hạng.
@@ -102,5 +118,13 @@ require("blink.cmp").setup({
 	-- Rust (binary tải sẵn theo tag 1.*) nhanh hơn; thiếu binary (offline) thì tự dùng Lua.
 	-- Đặt g:blink_fuzzy = "lua" để ép dùng Lua.
 	fuzzy = { implementation = vim.g.blink_fuzzy or "prefer_rust", sorts = { "exact", "score", "sort_text" } },
-	signature = { enabled = true, window = { border = "single", max_width = 64 } },
+	signature = {
+		enabled = true,
+		window = {
+			border = "none",
+			max_width = util.FLOAT.max_width,
+			max_height = util.FLOAT.max_height,
+			scrollbar = false,
+		},
+	},
 })

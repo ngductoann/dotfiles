@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/duskfox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color bg #232136;
+@define-color float #191726;
+@define-color raised #2d2a45;
+@define-color fg #e0def4;
+@define-color dim #6e6a86;
+@define-color muted #6e6a86;
+@define-color faint #4b4673;
+@define-color label #cdcbe0;
+@define-color title #eae8ff;
+@define-color accent #569fba;
+@define-color soft_fg #6dabc5;
+@define-color urgent #eb6f92;
+@define-color warn #f6c177;
+@define-color ok #a3be8c;
+@define-color mode #f6c177;

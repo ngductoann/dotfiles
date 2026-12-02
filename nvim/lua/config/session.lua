@@ -5,7 +5,7 @@ local M = {}
 local dir = vim.fn.stdpath("data") .. "/session"
 local function name() return (vim.fn.getcwd():gsub("[/\\:]", "_")) .. ".vim" end
 
--- Có session cho cwd chưa (không cần setup mini.sessions: starter gọi lúc khởi động)
+-- Có session cho cwd chưa (không cần setup mini.sessions: dashboard gọi lúc khởi động)
 function M.exists() return vim.uv.fs_stat(dir .. "/" .. name()) ~= nil end
 
 function M.setup()

@@ -1,0 +1,11 @@
+# Đè /etc/xdg/autostart/nm-applet.desktop: trên sway phải chạy `nm-applet --indicator` (sway/config tự chạy)
+# để tray của waybar (StatusNotifierItem) thấy icon => tắt bản autostart trên sway.
+[Desktop Entry]
+Type=Application
+Name=NetworkManager Applet
+Icon=nm-device-wireless
+Exec=nm-applet
+TryExec=nm-applet
+NoDisplay=true
+NotShowIn=KDE;GNOME;sway;
+X-GNOME-UsesNotifications=true

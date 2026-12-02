@@ -1,0 +1,45 @@
+// fastfetch: màu dùng mã ANSI (34, 90…) => tự theo theme terminal đang dùng, khỏi sinh theo palette.
+// Màu theo chip statusline (nvim/waybar/yazi): icon + tên nhóm = xanh dương (34 ≈ bar_accent: màu nhấn của viên thuốc, logo waybar), tên key mờ (90),
+// khung mờ, giá trị chữ thường; user@host = chữ sáng đậm + host xanh dương. Chỉ dải chấm cuối giữ đủ 8 màu ANSI.
+// Lề: logo cách khung 3 cột, khung cách giá trị 2 cột (separator), dải chấm thẳng cột icon trong khung.
+// Cần Nerd Font (Maple Mono NF) cho icon. Xem module: fastfetch --list-modules
+// Cột key là một khung: mỗi key = "│ <icon> <tên> │" (key.width = 0 => giữ nguyên độ rộng, tên đã pad sẵn).
+{
+	"$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+	"logo": {
+		"source": "debian",
+		"padding": { "top": 2, "left": 2, "right": 3 }
+	},
+	"display": {
+		"separator": "  ",
+		"color": { "keys": "90", "title": "37", "separator": "90" },
+		"size": { "binaryPrefix": "iec", "maxPrefix": "GB" },
+		"bar": { "charElapsed": "━", "charTotal": "─", "width": 14, "borderLeft": "", "borderRight": "" },
+		"percent": { "type": 3, "color": { "green": "green", "yellow": "yellow", "red": "red" } }
+	},
+	"modules": [
+		{ "type": "custom", "format": "{#90}╭─────────────╮" },
+		{ "type": "title", "key": "│ {#34}{#90}  user     │", "format": "{#1;37}{user-name}{#0;90}@{#1;34}{host-name}" },
+		{ "type": "custom", "format": "{#90}├──── {#34}sys{#90} ────┤" },
+		{ "type": "os", "key": "│ {#34}{#90}  os       │" },
+		{ "type": "kernel", "key": "│ {#34}{#90}  kernel   │", "format": "{release}" },
+		{ "type": "packages", "key": "│ {#34}󰏖{#90}  pkgs     │" },
+		{ "type": "uptime", "key": "│ {#34}󰅐{#90}  uptime   │" },
+		{ "type": "custom", "format": "{#90}├──── {#34}desk{#90} ───┤" },
+		{ "type": "wm", "key": "│ {#34}{#90}  wm       │" },
+		{ "type": "terminal", "key": "│ {#34}{#90}  term     │" },
+		{ "type": "terminalfont", "key": "│ {#34}{#90}  font     │" },
+		{ "type": "shell", "key": "│ {#34}{#90}  shell    │" },
+		{ "type": "editor", "key": "│ {#34}{#90}  editor   │", "format": "{exe-name} {version}" },
+		{ "type": "custom", "format": "{#90}├──── {#34}hw{#90} ─────┤" },
+		{ "type": "host", "key": "│ {#34}󰌢{#90}  host     │", "format": "{family}" },
+		{ "type": "cpu", "key": "│ {#34}{#90}  cpu      │", "format": "{name} ({cores-logical}) @ {freq-max}" },
+		{ "type": "gpu", "key": "│ {#34}󰢮{#90}  gpu      │", "format": "{name}" },
+		{ "type": "memory", "key": "│ {#34}󰍛{#90}  memory   │" },
+		{ "type": "disk", "key": "│ {#34}󰋊{#90}  disk     │", "folders": "/", "format": "{size-percentage-bar} {size-used} / {size-total}" },
+		{ "type": "battery", "key": "│ {#34}󰁹{#90}  battery  │", "format": "{capacity-bar} {capacity} {status}" },
+		{ "type": "custom", "format": "{#90}╰─────────────╯" },
+		"break",
+		{ "type": "custom", "format": "  {#31}●  {#32}●  {#34}●  {#34}●  {#35}●  {#36}●  {#37}●  {#90}●" }
+	]
+}

@@ -1,0 +1,6 @@
+# ~/.zprofile (link từ dotfiles/zsh/zprofile). Login shell zsh đọc file này, kể cả /etc/sddm/wayland-session
+# trước khi chạy session "Sway" mặc định => nạp env của phiên sway (~/.config/sway/env.sh).
+# Chỉ lúc sddm sắp mở sway (chưa có WAYLAND_DISPLAY): login shell ở tty/ssh/terminal trong sway không bị đụng.
+if [ "$XDG_SESSION_DESKTOP" = sway ] && [ -z "$WAYLAND_DISPLAY" ] && [ -f "$HOME/.config/sway/env.sh" ]; then
+	emulate sh -c '. "$HOME/.config/sway/env.sh"'
+fi

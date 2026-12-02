@@ -6,8 +6,8 @@
 term = xterm-256color
 
 # --- Font + ligature -------------------------------------------------------
-font-family = IosevkaTerm Nerd Font
-font-size = 13.5
+font-family = Maple Mono NF
+font-size = 12
 # Giãn dòng nhẹ như Alacritty.
 adjust-cell-height = 10%
 # Ghostty bật sẵn calt/liga; ghi rõ để không phụ thuộc mặc định.
@@ -21,6 +21,10 @@ window-padding-y = 0
 window-padding-balance = true
 window-decoration = auto
 confirm-close-surface = false
+# Trong suốt: chỉ nền mặc định, ô có màu nền riêng (float nvim, chip) vẫn đục.
+# nvim/tmux để nền "default" khi transparent để lộ ra lớp này.
+# Bật/tắt: scripts/opacity.sh ($mod+o / Ctrl+Shift+O trong sway) sửa dòng dưới, nvim đọc dòng này lúc khởi động.
+background-opacity = 1.0
 
 # --- Cursor ----------------------------------------------------------------
 cursor-style = block
@@ -39,7 +43,9 @@ clipboard-write = allow
 keybind = shift+enter=text:\x1b\r
 keybind = ctrl+shift+t=toggle_fullscreen
 keybind = ctrl+shift+n=new_window
+# Ctrl+Shift+O (mặc định: split phải) do sway bắt để bật/tắt trong suốt (scripts/opacity.sh key)
+keybind = ctrl+shift+o=unbind
 
 # --- Màu: ghostty/themes/<tên>, sinh từ palette nvim bởi scripts/themes.lua ---
 # Đổi theme cho mọi app: ~/.config/dotfiles/scripts/link-dotfiles.sh <tên>
-theme = onedark
+theme = kanagawa-wave

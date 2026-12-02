@@ -1,0 +1,45 @@
+# Sinh từ nvim/lua/theme/palettes/catppuccin-latte.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+[colors.primary]
+background = "#eff1f5"
+foreground = "#4c4f69"
+
+[colors.cursor]
+text = "#eff1f5"
+cursor = "#4c4f69"
+
+[colors.selection]
+text = "CellForeground"
+background = "#bcc0cc"
+
+[colors.normal]
+black   = "#9ca0b0"
+red     = "#d20f39"
+green   = "#40a02b"
+yellow  = "#df8e1d"
+blue    = "#1e66f5"
+magenta = "#ea76cb"
+cyan    = "#04a5e5"
+white   = "#4c4f69"
+
+[colors.bright]
+black   = "#8c8fa1"
+red     = "#d20f39"
+green   = "#40a02b"
+yellow  = "#df8e1d"
+blue    = "#1e66f5"
+magenta = "#ea76cb"
+cyan    = "#04a5e5"
+white   = "#4c4f69"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#A8DAF0" }
+focused_match = { foreground = "#e6e9ef", background = "#d20f39" }
+
+[colors.hints]
+start = { foreground = "#eff1f5", background = "#df8e1d" }
+end = { foreground = "#40a02b", background = "#ccd0da" }
+
+[colors.footer_bar]
+foreground = "#4c4f69"
+background = "#ccd0da"

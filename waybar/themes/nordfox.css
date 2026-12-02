@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/nordfox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color bg #2e3440;
+@define-color float #232831;
+@define-color raised #39404f;
+@define-color fg #cdcecf;
+@define-color dim #7e8188;
+@define-color muted #7e8188;
+@define-color faint #5a657d;
+@define-color label #abb1bb;
+@define-color title #c7cdd9;
+@define-color accent #81a1c1;
+@define-color soft_fg #a8bace;
+@define-color urgent #bf616a;
+@define-color warn #ebcb8b;
+@define-color ok #a3be8c;
+@define-color mode #ebcb8b;

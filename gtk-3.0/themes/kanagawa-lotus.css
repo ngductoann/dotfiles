@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/kanagawa-lotus.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #f2ecbc;
+@define-color t_float #d5cea3;
+@define-color t_raised #e7dba0;
+@define-color t_line #e4d794;
+@define-color t_sel_bg #9fb5c9;
+@define-color t_sel_fg #545464;
+@define-color t_selection #c9cbd1;
+@define-color t_fg #545464;
+@define-color t_muted #8a8980;
+@define-color t_faint #a09cac;
+@define-color t_accent #4d699b;
+@define-color t_border #e7dba0;
+@define-color t_focus #8f9da8;
+@define-color t_error #e82424;
+@define-color t_warn #e98a00;

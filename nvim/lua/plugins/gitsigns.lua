@@ -36,36 +36,50 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 local function gitsigns_setup()
 	vim.cmd.packadd({ "gitsigns.nvim", bang = true }) -- packadd!: chỉ thêm rtp, bỏ setup() mặc định
 	local gs = require("gitsigns")
-	local signs = {
-		add = { text = "▏" },
-		change = { text = "▏" },
-		delete = { text = "▏" },
-		topdelete = { text = "▏" },
-		changedelete = { text = "▏" },
-		untracked = { text = "▏" },
-	}
+	-- Ký tự như LazyVim: thanh "▎" cho thêm/sửa, tam giác "" cho dòng bị xoá
 	gs.setup({
-		signs = signs,
-		signs_staged = signs,
-		signcolumn = false,
+		signs = {
+			add = { text = "▎" },
+			change = { text = "▎" },
+			delete = { text = "" },
+			topdelete = { text = "" },
+			changedelete = { text = "▎" },
+			untracked = { text = "▎" },
+		},
+		signs_staged = {
+			add = { text = "▎" },
+			change = { text = "▎" },
+			delete = { text = "" },
+			topdelete = { text = "" },
+			changedelete = { text = "▎" },
+		},
+		signcolumn = true, -- sign extmark => snacks.statuscolumn dời sang bên phải số dòng
 		numhl = false,
 		on_attach = function(buf)
 			local function m(mode, l, r, desc) map(mode, l, r, { buffer = buf, desc = desc }) end
 			m("n", "]h", function() gs.nav_hunk("next") end, "Next hunk")
 			m("n", "[h", function() gs.nav_hunk("prev") end, "Prev hunk")
-			m({ "n", "x" }, "<leader>gs", ":Gitsigns stage_hunk<cr>", "Stage hunk")
-			m({ "n", "x" }, "<leader>gr", ":Gitsigns reset_hunk<cr>", "Reset hunk")
-			m("n", "<leader>gS", gs.stage_buffer, "Stage buffer")
-			m("n", "<leader>gR", gs.reset_buffer, "Reset buffer")
+			m({ "n", "x" }, "<leader>ghs", ":Gitsigns stage_hunk<cr>", "Stage hunk")
+			m({ "n", "x" }, "<leader>ghr", ":Gitsigns reset_hunk<cr>", "Reset hunk")
+			m("n", "<leader>ghS", gs.stage_buffer, "Stage buffer")
+			m("n", "<leader>ghR", gs.reset_buffer, "Reset buffer")
 			m({ "o", "x" }, "ih", gs.select_hunk, "Hunk")
-			m("n", "<leader>gp", gs.preview_hunk_inline, "Preview hunk")
-			m("n", "<leader>gb", function() gs.blame_line({ full = true }) end, "Blame line")
-			m("n", "<leader>gd", function() diff_toggle(gs) end, "Diff this (toggle)")
+			m("n", "<leader>ghp", gs.preview_hunk_inline, "Preview hunk")
+			m("n", "<leader>ghb", function() gs.blame_line({ full = true }) end, "Blame line")
+			m("n", "<leader>ghB", function() gs.blame() end, "Blame buffer")
+			m("n", "<leader>ghd", function() diff_toggle(gs) end, "Diff this (toggle)")
 		end,
 	})
-	-- Bật renderer statuscolumn trước khi Gitsigns cập nhật hunk lần đầu.
-	gs.statuscolumn(0, 1)
 end
+Snacks.toggle({
+	name = "Git Signs",
+	get = function() return package.loaded.gitsigns ~= nil and require("gitsigns.config").config.signcolumn end,
+	set = function(state)
+		if package.loaded.gitsigns then
+			require("gitsigns").toggle_signs(state)
+		end
+	end,
+}):map("<leader>uG")
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 	group = vim.api.nvim_create_augroup("user_gitsigns", { clear = true }),
 	once = true,

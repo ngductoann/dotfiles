@@ -35,7 +35,7 @@ local function restore(saved)
 	if saved and saved.buf == vim.api.nvim_get_current_buf() then
 		wo.cursorline, wo.relativenumber = saved.cul, saved.rnu
 	elseif vim.bo.buftype == "" and not wo.cursorline and not wo.relativenumber then
-		-- File thường nhận option đang tắt: chép từ split khác / từ starter, :tab split, <C-w>T... => lựa chọn gốc
+		-- File thường nhận option đang tắt: chép từ split khác / từ dashboard, :tab split, <C-w>T... => lựa chọn gốc
 		wo.cursorline, wo.relativenumber = vim.go.cursorline, vim.go.relativenumber
 	end
 end
@@ -54,7 +54,7 @@ au("WinEnter", {
 		end
 	end,
 })
--- Mở buffer vào cửa sổ (kể cả cửa sổ không focus, vd. picker chọn file vào cửa sổ starter)
+-- Mở buffer vào cửa sổ (kể cả cửa sổ không focus, vd. picker chọn file vào cửa sổ dashboard)
 au("BufWinEnter", {
 	callback = function()
 		if is_float() then
@@ -116,7 +116,7 @@ au("FileType", {
 	callback = function() vim.opt_local.wrap = true end,
 })
 -- Markdown: ẩn ký hiệu **, `, [](url) trên các dòng không có con trỏ (dòng đang sửa vẫn hiện đủ).
--- Màu @markup.* ở lua/theme/highlights.lua
+-- Màu @markup.* của theme gốc (lua/theme/groups/)
 au("FileType", {
 	pattern = "markdown",
 	callback = function()
@@ -154,7 +154,7 @@ au("FocusGained", {
 	end,
 })
 
--- Cân lại split khi resize pane tmux / cửa sổ Alacritty, giữ nguyên tab và cửa sổ đang focus.
+-- Cân lại split khi resize pane tmux / cửa sổ terminal, giữ nguyên tab và cửa sổ đang focus.
 au("VimResized", {
 	callback = function()
 		for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
@@ -163,56 +163,11 @@ au("VimResized", {
 	end,
 })
 
--- Chạy trước filetypedetect để cả tên cố định như Makefile cũng vào chế độ bigfile.
-local BIG = 1.5 * 1024 * 1024
-au("BufReadPost", {
-	callback = function(ev)
-		local buf = ev.buf
-		if vim.bo[buf].buftype ~= "" or vim.bo[buf].filetype ~= "" then
-			return
-		end
-		local size = vim.fn.getfsize(vim.api.nvim_buf_get_name(buf))
-		local lines = vim.api.nvim_buf_line_count(buf)
-		if size > BIG or (size - lines) / lines > 1000 then
-			vim.b[buf].bigfile_syntax = vim.filetype.match({ filename = ev.file, buf = buf })
-			vim.bo[buf].filetype = "bigfile"
-		end
-	end,
-})
-local function bigfile_window(win)
-	-- Đặt option cục bộ để buffer mở tiếp theo giữ cấu hình bình thường.
-	local wo = vim.wo[win][0]
-	wo.foldmethod = "manual"
-	wo.foldcolumn = "0"
-	wo.signcolumn = "no"
-	wo.list = false
-	wo.statuscolumn = ""
-	wo.conceallevel = 0
-end
-au("FileType", {
-	pattern = "bigfile",
-	callback = function(ev)
-		local ft = vim.b[ev.buf].bigfile_syntax
-		vim.bo[ev.buf].undofile = false
-		for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
-			bigfile_window(win)
-		end
-		vim.notify(("Big file: tắt treesitter/LSP/fold (%s)"):format(ft or "?"))
-		vim.schedule(function()
-			if vim.api.nvim_buf_is_valid(ev.buf) and vim.bo[ev.buf].filetype == "bigfile" then
-				vim.bo[ev.buf].syntax = ft or ""
-			end
-		end)
-	end,
-})
-au("BufWinEnter", {
-	callback = function(ev)
-		-- Buffer có thể đã được nạp ở nền hoặc hiện trong cửa sổ khác.
-		if vim.bo[ev.buf].filetype == "bigfile" then
-			bigfile_window(0)
-		end
-	end,
-})
+-- Big file (> 1.5MB / dòng quá dài): snacks.bigfile, cấu hình ở plugins/snacks.lua
+
+-- :grep / :make / :vimgrep... => mở quickfix khi có kết quả (:lgrep, :lmake... => loclist)
+au("QuickFixCmdPost", { pattern = "[^l]*", nested = true, command = "cwindow" })
+au("QuickFixCmdPost", { pattern = "l*", nested = true, command = "lwindow" })
 
 -- Đóng nhanh các buffer phụ bằng q
 au("FileType", {

@@ -1,0 +1,45 @@
+# Sinh từ nvim/lua/theme/palettes/gruvbox-light.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+[colors.primary]
+background = "#fbf1c7"
+foreground = "#3c3836"
+
+[colors.cursor]
+text = "#fbf1c7"
+cursor = "#3c3836"
+
+[colors.selection]
+text = "CellForeground"
+background = "#bdae93"
+
+[colors.normal]
+black   = "#fbf1c7"
+red     = "#cc241d"
+green   = "#98971a"
+yellow  = "#d79921"
+blue    = "#458588"
+magenta = "#b16286"
+cyan    = "#689d6a"
+white   = "#7c6f64"
+
+[colors.bright]
+black   = "#928374"
+red     = "#9d0006"
+green   = "#79740e"
+yellow  = "#b57614"
+blue    = "#076678"
+magenta = "#8f3f71"
+cyan    = "#427b58"
+white   = "#3c3836"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#f5d7b5" }
+focused_match = { foreground = "#fbf1c7", background = "#af3a03" }
+
+[colors.hints]
+start = { foreground = "#fbf1c7", background = "#b57614" }
+end = { foreground = "#79740e", background = "#ebdbb2" }
+
+[colors.footer_bar]
+foreground = "#3c3836"
+background = "#ebdbb2"

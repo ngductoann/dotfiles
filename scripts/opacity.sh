@@ -1,21 +1,39 @@
 #!/bin/sh
-# Bật/tắt nền trong suốt cho Alacritty + nvim + polybar (+ tmux, vốn để nền "default" nên tự theo Alacritty).
-#   scripts/opacity.sh [toggle|on|off]     (mặc định toggle)
-# Nguồn sự thật: dòng `opacity = ...` trong alacritty/alacritty.toml.
-#   Alacritty tự nạp lại khi file đổi · nvim mới mở đọc dòng này (nvim/init.lua) · nvim đang mở được báo qua socket.
-#   polybar: đổi `background` trong polybar/config.ini giữa ${colors.bg-bar} (mờ, alpha ở scripts/themes.lua) và
-#   ${colors.bg} (đục); polybar chạy --reload nên tự nạp lại.
-# Gọi từ: Alacritty ctrl+shift+o (Alacritty bắt phím trước tmux/nvim => một phím cho tất cả)
+# Bật/tắt nền trong suốt cho Ghostty + nvim + waybar (+ tmux, vốn để nền "default" nên tự theo terminal).
+#   scripts/opacity.sh [toggle|on|off|key]     (mặc định toggle)
+#   key: cho phím Ctrl+Shift+O của sway. Đang ở Ghostty/Alacritty => toggle; app khác => gõ lại Ctrl+Shift+O
+#        bằng wtype (sway bắt phím cho mọi app, Ghostty không cho keybind chạy lệnh nên phải bắt ở sway)
+# Nguồn sự thật: dòng `background-opacity = ...` trong ghostty/config.
+#   Ghostty nạp lại khi nhận SIGUSR2 · nvim mới mở đọc dòng này (nvim/init.lua) · nvim đang mở được báo qua socket.
+#   alacritty/alacritty.toml (opacity) được ghi theo để Alacritty vẫn khớp nếu còn dùng.
+#   waybar: đổi nền các "đảo" (dòng `background-color: … /* opacity.sh */` trong waybar/style.css) giữa
+#   alpha(@float, 0.9) và @float (reload_style_on_change => tự nạp lại).
+# Gọi từ: sway $mod+o / Ctrl+Shift+O (Ghostty không cho keybind chạy lệnh => bắt phím ở sway)
 set -eu
+
+if [ "${1:-}" = key ]; then
+	app=$(swaymsg -t get_tree | jq -r '.. | objects | select(.focused? == true) | .app_id // .window_properties.class // empty')
+	case "$app" in
+	*ghostty* | Alacritty) set -- toggle ;;
+	*)
+		# wtype đi qua seat của sway => sway bắt lại phím này: gỡ binding trong lúc gõ để không lặp vô hạn
+		command -v wtype >/dev/null || exit 0
+		swaymsg -q 'unbindsym ctrl+shift+o'
+		wtype -M ctrl -M shift -k o -m shift -m ctrl || true
+		swaymsg -q 'bindsym ctrl+shift+o exec ~/.config/dotfiles/scripts/opacity.sh key'
+		exit 0
+		;;
+	esac
+fi
 
 ON=0.9 # độ đục khi trong suốt
 
 root=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
-conf="$root/alacritty/alacritty.toml"
+conf="$root/ghostty/config"
 
-cur=$(sed -n 's/^opacity *= *\([0-9.]*\).*/\1/p' "$conf")
+cur=$(sed -n 's/^background-opacity *= *\([0-9.]*\).*/\1/p' "$conf")
 [ -n "$cur" ] || {
-	echo "$conf: không có dòng opacity" >&2
+	echo "$conf: không có dòng background-opacity" >&2
 	exit 1
 }
 transparent=$(awk -v o="$cur" 'BEGIN { print (o < 1) ? "true" : "false" }')
@@ -25,22 +43,29 @@ on) want=true ;;
 off) want=false ;;
 toggle) [ "$transparent" = true ] && want=false || want=true ;;
 *)
-	echo "dùng: $0 [toggle|on|off]" >&2
+	echo "dùng: $0 [toggle|on|off|key]" >&2
 	exit 2
 	;;
 esac
 [ "$want" = true ] && new=$ON || new=1.0
 
-# Ghi đè tại chỗ (giữ inode) để Alacritty chắc chắn thấy thay đổi
-content=$(sed "s/^opacity *= *[0-9.]*/opacity = $new/" "$conf")
+# Ghi đè tại chỗ (giữ inode/symlink) rồi báo Ghostty nạp lại config
+content=$(sed "s/^background-opacity *= *[0-9.]*/background-opacity = $new/" "$conf")
 printf '%s\n' "$content" >"$conf"
+pkill -USR2 -x ghostty 2>/dev/null || true
 
-# polybar: nền bar
-bar="$root/polybar/config.ini"
-if [ -f "$bar" ]; then
-	[ "$want" = true ] && bg=bg-bar || bg=bg
-	content=$(sed -E "s/^background = \\\$\{colors\.bg(-bar)?\}/background = \\\${colors.$bg}/" "$bar")
-	printf '%s\n' "$content" >"$bar"
+ala="$root/alacritty/alacritty.toml"
+if [ -f "$ala" ]; then
+	content=$(sed "s/^opacity *= *[0-9.]*/opacity = $new/" "$ala")
+	printf '%s\n' "$content" >"$ala"
+fi
+
+# waybar: nền các đảo (dòng có đánh dấu /* opacity.sh */)
+wb="$root/waybar/style.css"
+if [ -f "$wb" ]; then
+	[ "$want" = true ] && bg="alpha(@float, $ON)" || bg="@float"
+	content=$(sed -E "s|^(\tbackground-color: )[^;]*(; /\* opacity\.sh \*/)\$|\1$bg\2|" "$wb")
+	printf '%s\n' "$content" >"$wb"
 fi
 
 # nvim đang mở: nạp lại colorscheme với transparent mới

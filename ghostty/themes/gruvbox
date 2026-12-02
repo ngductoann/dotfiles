@@ -1,15 +1,15 @@
 # Sinh từ nvim/lua/theme/palettes/gruvbox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
-background = #282828
+background = #1d2021
 foreground = #ebdbb2
 cursor-color = #ebdbb2
-cursor-text = #282828
-selection-background = #535427
+cursor-text = #1d2021
+selection-background = #665c54
 selection-foreground = cell-foreground
 search-foreground = cell-foreground
-search-background = #513925
-search-selected-foreground = #fbf1c7
-search-selected-background = #6a4323
-palette = 0=#282828
+search-background = #4c3a16
+search-selected-foreground = #1d2021
+search-selected-background = #fe8019
+palette = 0=#1d2021
 palette = 1=#cc241d
 palette = 2=#98971a
 palette = 3=#d79921

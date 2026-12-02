@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/dawnfox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #faf4ed;
+@define-color t_float #ebe5df;
+@define-color t_raised #ebe0df;
+@define-color t_line #ebdfe4;
+@define-color t_sel_bg #b8cece;
+@define-color t_sel_fg #4c4769;
+@define-color t_selection #d0d8d8;
+@define-color t_fg #575279;
+@define-color t_muted #a8a3b3;
+@define-color t_faint #bdbfc9;
+@define-color t_accent #286983;
+@define-color t_border #ebe0df;
+@define-color t_focus #7ca1ad;
+@define-color t_error #b4637a;
+@define-color t_warn #ea9d34;

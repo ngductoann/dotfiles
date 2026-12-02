@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/catppuccin-latte.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color bg #eff1f5;
+@define-color float #e6e9ef;
+@define-color raised #ccd0da;
+@define-color fg #4c4f69;
+@define-color dim #8c8fa1;
+@define-color muted #8c8fa1;
+@define-color faint #9ca0b0;
+@define-color label #5c5f77;
+@define-color title #4c4f69;
+@define-color accent #1e66f5;
+@define-color soft_fg #3759a8;
+@define-color urgent #d20f39;
+@define-color warn #df8e1d;
+@define-color ok #40a02b;
+@define-color mode #df8e1d;

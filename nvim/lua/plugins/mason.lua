@@ -1,48 +1,26 @@
+-- Mason: CHỈ cài binary (LSP server, DAP adapter, linter, formatter) và thêm bin vào PATH.
+-- Không bật/cấu hình LSP: cấu hình do nvim-lspconfig (plugins/lspconfig.lua + after/lsp/),
+-- vận hành do native vim.lsp (config/lsp.lua).
 vim.pack.add({ "https://github.com/mason-org/mason.nvim" })
 
--- Mason thêm bin vào PATH trước khi bật LSP. Chỉ vim.lsp.enable quản lý server.
 require("mason").setup()
 local registry = require("mason-registry")
 
-local server_by_package = {}
-local packages = {
-	"jdtls", -- nvim-jdtls quản lý client
-	"delve",
-	"debugpy",
-	"js-debug-adapter",
-	"codelldb",
-	"java-debug-adapter",
-	"java-test",
-	"hadolint",
-	"golangci-lint",
-	"shellcheck",
-	"stylua",
-	"shfmt",
-	"prettier",
-	"goimports",
-}
-for name, server in pairs(require("config.servers").servers) do
-	if server.package then
-		server_by_package[server.package] = name
-		packages[#packages + 1] = server.package
+-- Danh sách package: config/tools.lua (dùng chung với config/lsp.lua)
+local tools = require("config.tools")
+local packages = vim.list_extend({}, tools.packages)
+for _, pkg in pairs(tools.servers) do
+	if pkg then
+		packages[#packages + 1] = pkg
 	end
 end
 
+-- Cài xong => chỉ phát sự kiện, ai cần (config/lsp.lua, plugins/jdtls.lua) tự xử lý
 registry:on(
 	"package:install:success",
-	vim.schedule_wrap(function(pkg)
-		local server = server_by_package[pkg.name]
-		if server then
-			vim.lsp.enable(server)
-		elseif pkg.name == "jdtls" then
-			-- Khởi động cho các buffer Java đang mở khi cài xong.
-			for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-				if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "java" then
-					vim.api.nvim_buf_call(buf, function() vim.cmd("doautocmd <nomodeline> user_java FileType java") end)
-				end
-			end
-		end
-	end)
+	vim.schedule_wrap(
+		function(pkg) vim.api.nvim_exec_autocmds("User", { pattern = "MasonPackageInstalled", data = { name = pkg.name } }) end
+	)
 )
 
 local function ensure_installed()

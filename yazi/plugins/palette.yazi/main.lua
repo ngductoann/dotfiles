@@ -1,14 +1,23 @@
--- Sinh từ nvim/lua/theme/palettes/onedark.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+-- Sinh từ nvim/lua/theme/palettes/kanagawa-wave.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
 return {
-	bg = "#0d0d0d",
-	bg_raised = "#303030",
-	fg = "#c6c6c6",
-	fg_muted = "#838383",
-	fg_faint = "#565656",
-	accent = "#7abcff",
-	red = "#d07575",
-	green = "#7bc17d",
-	yellow = "#e5c07b",
-	mode_visual = "#bb83c0",
-	mode_replace = "#d07575",
+	bg = "#1F1F28",
+	bg_raised = "#2A2A37",
+	fg = "#DCD7BA",
+	fg_muted = "#727169",
+	fg_faint = "#54546D",
+	gray = "#938AA9",
+	accent = "#7E9CD8", -- màu nhấn UI chung (bar_accent: accent trừ khi trùng tông đỏ của error)
+	soft = "#32384b", -- viên nhạt của mục đang chọn (tab hiện tại)
+	soft_fg = "#87a2d5",
+	bg_float = "#16161D",
+	bar_label = "#C8C093",
+	bar_icon = "#88836a",
+	bar_title = "#DCD7BA",
+	red = "#E82424",
+	green = "#98BB6C",
+	yellow = "#E6C384",
+	blue = "#7E9CD8",
+	mode_normal = "#7E9CD8",
+	mode_visual = "#957FB8",
+	mode_replace = "#FFA066",
 }

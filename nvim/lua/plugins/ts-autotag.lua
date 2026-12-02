@@ -7,7 +7,7 @@ vim.api.nvim_create_autocmd("InsertEnter", {
 	once = true,
 	callback = function()
 		vim.cmd.packadd("nvim-ts-autotag")
-		-- html: đổi tên thẻ do LSP html lo (linkedEditingRange, plugins/lspconfig.lua) => tắt rename
+		-- html: đổi tên thẻ do LSP html lo (linkedEditingRange, config/lsp.lua) => tắt rename
 		-- ở đây để 2 bên không cùng sửa thẻ đóng. jsx/tsx/xml vẫn dùng rename của plugin.
 		require("nvim-ts-autotag").setup({ per_filetype = { html = { enable_rename = false } } })
 		-- Autocmd FileType của plugin chỉ bắt buffer mở sau => attach buffer đã có

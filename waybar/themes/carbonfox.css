@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/carbonfox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color bg #161616;
+@define-color float #0c0c0c;
+@define-color raised #252525;
+@define-color fg #f2f4f8;
+@define-color dim #7b7c7e;
+@define-color muted #7b7c7e;
+@define-color faint #535353;
+@define-color label #b6b8bb;
+@define-color title #f9fbff;
+@define-color accent #78a9ff;
+@define-color soft_fg #78a9ff;
+@define-color urgent #ee5396;
+@define-color warn #be95ff;
+@define-color ok #25be6a;
+@define-color mode #08bdba;

@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/everforest-light.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #fffbef;
+@define-color t_float #f2efdf;
+@define-color t_raised #f2efdf;
+@define-color t_line #f8f5e4;
+@define-color t_sel_bg #e8e5d5;
+@define-color t_sel_fg #5c6a72;
+@define-color t_selection #f0f2d4;
+@define-color t_fg #5c6a72;
+@define-color t_muted #a6b0a0;
+@define-color t_faint #bec5b2;
+@define-color t_accent #8da101;
+@define-color t_border #f2efdf;
+@define-color t_focus #bbc560;
+@define-color t_error #f85552;
+@define-color t_warn #dfa000;

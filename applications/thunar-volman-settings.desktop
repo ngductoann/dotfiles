@@ -1,4 +1,4 @@
-# Ẩn khỏi rofi drun (ghi đè /usr/share/applications/thunar-volman-settings.desktop)
+# Ẩn khỏi launcher (fuzzel) (ghi đè /usr/share/applications/thunar-volman-settings.desktop)
 [Desktop Entry]
 Type=Application
 Name=Removable Drives and Media

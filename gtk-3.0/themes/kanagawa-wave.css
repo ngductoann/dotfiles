@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/kanagawa-wave.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #1F1F28;
+@define-color t_float #16161D;
+@define-color t_raised #2A2A37;
+@define-color t_line #363646;
+@define-color t_sel_bg #2D4F67;
+@define-color t_sel_fg #DCD7BA;
+@define-color t_selection #223249;
+@define-color t_fg #DCD7BA;
+@define-color t_muted #727169;
+@define-color t_faint #54546D;
+@define-color t_accent #7E9CD8;
+@define-color t_border #2A2A37;
+@define-color t_focus #586a92;
+@define-color t_error #E82424;
+@define-color t_warn #FF9E3B;

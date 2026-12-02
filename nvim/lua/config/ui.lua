@@ -1,21 +1,10 @@
--- Chi tiết giao diện nhỏ, không plugin. Màu ở lua/theme/highlights.lua.
+-- Chi tiết giao diện nhỏ, không plugin. Màu: theme gốc (lua/theme/groups/), UserFoldCount ở lua/theme/highlights.lua.
 --   foldtext     dòng fold: dòng đầu giữ màu Tree-sitter + chip "⋯ 24 lines"
 --   hlsearch     tự tắt khi con trỏ rời kết quả tìm, bật lại khi / ? n N * #
---   nền terminal Alacritty (padding quanh nvim) đổi theo nền colorscheme khi hai màu lệch
+--   nền terminal (padding quanh nvim) đổi theo nền colorscheme khi hai màu lệch
 --   float title  hover có tiêu đề như diagnostic float
---   zen          <leader>uz: căn giữa buffer ~90 cột, ẩn gutter (markdown, đọc code dài)
 local M = {}
 local api = vim.api
-
-function M.git_column()
-	local gs = package.loaded.gitsigns
-	if not gs or vim.v.virtnum ~= 0 then
-		return " "
-	end
-	-- Gitsigns chừa hai ô mặc định. Gutter chỉ cần một ô.
-	local sign = gs.statuscolumn():match("^(.-)%s*$")
-	return sign ~= "" and sign or " "
-end
 
 -- ─── Foldtext ────────────────────────────────────────────────────────────────
 -- 'foldtext' trả về list => vẽ như virtual text "overlay": chunk tự mang màu, nền Folded không trộn vào
@@ -113,10 +102,10 @@ vim.on_key(function(_, typed)
 end, api.nvim_create_namespace("user_auto_hlsearch"))
 
 -- ─── Nền terminal theo colorscheme ───────────────────────────────────────────
--- Alacritty vẽ padding bằng nền của chính nó: nvim nền khác (đổi :colorscheme mà chưa chạy
+-- Terminal (Ghostty, Alacritty) vẽ padding bằng nền của chính nó: nvim nền khác (đổi :colorscheme mà chưa chạy
 -- scripts/link-dotfiles.sh) => viền lệch màu quanh màn hình. Hỏi nền terminal (OSC 11 ?) lúc khởi động;
 -- lệch thì đặt nền terminal = nền Normal, trả lại (OSC 111) khi thoát / suspend / rời pane tmux.
--- Trong tmux: gửi qua passthrough tới Alacritty (allow-passthrough on, focus-events on ở tmux.conf).
+-- Trong tmux: gửi qua passthrough tới terminal ngoài (allow-passthrough on, focus-events on ở tmux.conf).
 local term_bg, applied
 
 local function send(seq)
@@ -173,100 +162,24 @@ do
 end
 
 -- ─── Tiêu đề float LSP ───────────────────────────────────────────────────────
--- Cùng kiểu "[ Diagnostics ]" (config/diagnostic.lua): chữ accent trên viền mảnh, như pane title tmux. K mặc định gọi
+-- Cùng kiểu tiêu đề khối chéo "Diagnostics" (config/diagnostic.lua, util.title), như pane title tmux. K mặc định gọi
 -- vim.lsp.buf.hover() lúc bấm => bọc hàm là đủ, không cần map lại. Gọi kèm title riêng vẫn được.
 -- Signature: blink.cmp tự vẽ (plugins/blink.lua) => không bọc signature_help.
-local hover = vim.lsp.buf.hover
-vim.lsp.buf.hover = function(opts)
-	return hover(vim.tbl_extend("keep", opts or {}, { title = { { "[ Hover ]", "FloatTitle" } }, title_pos = "left" }))
-end
-
--- ─── Zen ─────────────────────────────────────────────────────────────────────
--- Tab mới chứa buffer hiện tại, hai cửa sổ đệm trống hai bên => đóng tab là về layout cũ.
--- Rộng: textwidth + 4 nếu có, không thì 90 cột. Đệm không nhận focus (vào là bị đẩy về giữa).
-local zen -- { tab, main, pads = { left, right } }
-local zen_group = api.nvim_create_augroup("user_zen", { clear = true })
-
-local function zen_width()
-	local tw = vim.bo[api.nvim_win_get_buf(zen.main)].textwidth
-	return tw > 0 and tw + 4 or 90
-end
-
-local function zen_layout()
-	if not zen or not api.nvim_win_is_valid(zen.main) then
-		return
-	end
-	local side = math.floor((vim.o.columns - zen_width()) / 2)
-	for _, pad in ipairs(zen.pads) do
-		if api.nvim_win_is_valid(pad) then
-			api.nvim_win_set_width(pad, math.max(side, 1))
+-- Bọc ở LspAttach đầu tiên: chạm vim.lsp.buf lúc khởi động sẽ nạp cả vim.lsp (~1.5ms) dù chưa mở file.
+api.nvim_create_autocmd("LspAttach", {
+	once = true,
+	callback = function()
+		local util = require("config.util")
+		local hover = vim.lsp.buf.hover
+		vim.lsp.buf.hover = function(opts)
+			return hover(vim.tbl_extend("keep", opts or {}, {
+				title = util.title("Hover"),
+				title_pos = "left",
+				max_width = util.FLOAT.max_width,
+				max_height = util.FLOAT.max_height,
+			}))
 		end
-	end
-end
-
-local function zen_close()
-	if not zen then
-		return
-	end
-	local tab = zen.tab
-	zen = nil
-	api.nvim_clear_autocmds({ group = zen_group })
-	if api.nvim_tabpage_is_valid(tab) and #api.nvim_list_tabpages() > 1 then
-		vim.cmd.tabclose(api.nvim_tabpage_get_number(tab))
-	end
-end
-
-local function zen_pad(main, dir)
-	local buf = api.nvim_create_buf(false, true)
-	vim.bo[buf].bufhidden = "wipe"
-	vim.bo[buf].filetype = "zenpad"
-	local win = api.nvim_open_win(buf, false, { split = dir, win = main, width = 1 })
-	local wo = vim.wo[win][0]
-	wo.number, wo.relativenumber, wo.cursorline, wo.list = false, false, false, false
-	wo.signcolumn, wo.statuscolumn, wo.foldcolumn, wo.winbar = "no", "", "0", ""
-	wo.fillchars = "eob: ,vert: ,horiz: ,horizup: ,horizdown: ,vertleft: ,vertright: ,verthoriz: "
-	wo.winfixwidth = true
-	wo.winhighlight = "WinSeparator:Normal"
-	return win
-end
-
-function M.zen()
-	if zen then
-		return zen_close()
-	end
-	vim.cmd("tab split")
-	local main = api.nvim_get_current_win()
-	zen = { tab = api.nvim_get_current_tabpage(), main = main }
-	zen.pads = { zen_pad(main, "left"), zen_pad(main, "right") }
-	local wo = vim.wo[main]
-	wo.number, wo.relativenumber = false, false
-	wo.signcolumn, wo.statuscolumn = "no", ""
-	wo.winhighlight = "WinSeparator:Normal"
-	-- Vạch dọc giữa main và đệm phải do main vẽ => ẩn luôn ở main
-	local fc = vim.go.fillchars:gsub("vert:[^,]*", ""):gsub(",,+", ","):gsub("^,", ""):gsub(",$", "")
-	wo.fillchars = (fc ~= "" and fc .. "," or "") .. "vert: "
-	zen_layout()
-
-	api.nvim_create_autocmd("WinEnter", {
-		group = zen_group,
-		callback = function()
-			local win = api.nvim_get_current_win()
-			if zen and vim.tbl_contains(zen.pads, win) and api.nvim_win_is_valid(zen.main) then
-				vim.schedule(function() pcall(api.nvim_set_current_win, zen.main) end)
-			end
-		end,
-	})
-	api.nvim_create_autocmd("WinClosed", {
-		group = zen_group,
-		callback = function(ev)
-			if zen and tonumber(ev.match) == zen.main then
-				vim.schedule(zen_close)
-			end
-		end,
-	})
-	api.nvim_create_autocmd("VimResized", { group = zen_group, callback = zen_layout })
-end
-
-vim.keymap.set("n", "<leader>uz", M.zen, { desc = "Toggle zen" })
+	end,
+})
 
 return M

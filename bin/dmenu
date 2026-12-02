@@ -1,31 +1,32 @@
 #!/usr/bin/env bash
-# dmenu => rofi -dmenu (link vào ~/.local/bin, đứng trước /usr/bin trong PATH): script/app nào gọi dmenu cũng ra rofi
-# cùng giao diện ~/.config/rofi/config.rasi. Dịch các cờ dmenu hay dùng, bỏ cờ màu/font vì rofi đã có theme.
+# dmenu => fuzzel --dmenu (link vào ~/.local/bin, đứng trước /usr/bin trong PATH): script/app nào gọi dmenu cũng ra fuzzel
+# cùng giao diện ~/.config/fuzzel/fuzzel.ini. Dịch các cờ dmenu hay dùng, bỏ cờ màu/font vì fuzzel đã có theme.
 args=()
 while (($#)); do
 	case "$1" in
-	-l | -p | -mesg)
-		args+=("$1" "$2")
+	-p)
+		args+=(--prompt="$2 ")
 		shift
 		;;
-	-i) args+=(-i) ;;
-	-b) args+=(-theme-str 'window { location: south; anchor: south; }') ;;
+	-l)
+		args+=(--lines="$2")
+		shift
+		;;
 	-it)
-		args+=(-filter "$2")
+		args+=(--search="$2")
 		shift
 		;;
-	-m)
-		args+=(-monitor "$2")
-		shift
-		;;
-	-fn | -nb | -nf | -sb | -sf | -nhb | -nhf | -shb | -shf | -w) shift ;; # màu/font/embed: bỏ
-	-f | -F) ;;
+	-b) args+=(--anchor=bottom) ;;
+	# fuzzel vốn không phân biệt hoa thường
+	-i | -f | -F) ;;
+	# màn hình/màu/font/embed: bỏ (fuzzel đã có theme)
+	-m | -fn | -nb | -nf | -sb | -sf | -nhb | -nhf | -shb | -shf | -w) shift ;;
 	-v)
-		echo "dmenu (rofi $(rofi -version | awk '{print $2}'))"
+		echo "dmenu ($(fuzzel --version | head -n 1))"
 		exit 0
 		;;
 	*) args+=("$1") ;;
 	esac
 	shift
 done
-exec rofi -dmenu "${args[@]}"
+exec fuzzel --dmenu "${args[@]}"

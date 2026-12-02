@@ -1,0 +1,195 @@
+/* Waybar (GTK CSS) · bố cục ở config.jsonc · màu: themes/<tên>.css sinh bởi scripts/themes.lua
+   (đổi theme: scripts/link-dotfiles.sh <tên>). Kiểu "viên thuốc" chung với statusline/winbar nvim, tmux, yazi:
+   bar trong suốt, 3 "đảo" (.modules-left/center/right) nền @float bo góc 12 = float nvim / fuzzel / dunst, không viền nét.
+   Trong đảo: workspace hiện tại = viên nhạt (@accent pha vào nền đảo, chữ @soft_fg) như tab tmux / file winbar;
+   mode = viên đặc @mode; còn lại chữ @label thẳng trên nền đảo, icon mờ bằng <span alpha> (config.jsonc).
+   Rê chuột lên module = viên nhạt @fg 8% (biết bấm được).
+   Thang khoảng cách (px): đảo cách mép màn hình 8 (= gaps sway) · viên trong đảo cách mép đảo 5 trên/dưới ·
+   lề chữ trong viên 10 · bo góc: đảo 12, viên 8. */
+@import url("themes/kanagawa-wave.css");
+
+* {
+	font-family: "Maple Mono NF", "DejaVu Sans Mono", monospace;
+	font-size: 11pt;
+	min-height: 0;
+	min-width: 0;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
+	background-image: none;
+}
+
+window#waybar {
+	background-color: transparent;
+	color: @fg;
+}
+
+/* Đảo. scripts/opacity.sh đổi dòng có đánh dấu dưới đây giữa alpha(@float, 0.9) và @float (nền trong suốt nhẹ). */
+.modules-left,
+.modules-center,
+.modules-right {
+	background-color: @float; /* opacity.sh */
+	border-radius: 12px;
+	padding: 0 5px;
+}
+
+/* Tooltip = float nvim: nền @float, không viền nét */
+tooltip {
+	background-color: @float;
+	border-radius: 10px;
+}
+tooltip label {
+	color: @fg;
+	padding: 6px 10px;
+}
+
+/* Mọi module có chữ: viên trong suốt, rê chuột => nền nhạt */
+#custom-launcher,
+#mode,
+#window,
+#clock,
+#mpris,
+#tray,
+#pulseaudio,
+#network,
+#cpu,
+#temperature,
+#memory,
+#battery,
+#custom-notification,
+#custom-power {
+	margin: 5px 0;
+	padding: 0 10px;
+	border-radius: 8px;
+	color: @label;
+	transition: background-color 150ms ease, color 150ms ease;
+}
+#custom-launcher:hover,
+#clock:hover,
+#mpris:hover,
+#pulseaudio:hover,
+#network:hover,
+#memory:hover,
+#battery:hover,
+#custom-notification:hover,
+#custom-power:hover {
+	background-color: alpha(@fg, 0.08);
+}
+
+/* ── Trái: logo  workspace  mode  cửa sổ ───────────────────────────────────────────────────────── */
+#custom-launcher {
+	padding: 0 12px 0 9px;
+	color: @accent;
+	font-size: 13pt;
+}
+
+/* Workspace: số trong viên bo góc. Hiện tại = viên nhạt dài hơn (= tab tmux) · màn hình khác = chữ sáng ·
+   có cửa sổ = mờ · trống (1–5 luôn hiện) = rất mờ · urgent = viên đặc đỏ */
+#workspaces button {
+	margin: 5px 1px;
+	padding: 0 8px;
+	min-width: 10px;
+	border-radius: 8px;
+	color: @muted;
+	background-color: transparent;
+	transition: all 200ms ease;
+}
+#workspaces button label {
+	font-weight: bold;
+}
+#workspaces button.empty {
+	color: @faint;
+}
+#workspaces button.visible {
+	color: @label;
+}
+#workspaces button:hover {
+	color: @fg;
+	background-color: alpha(@fg, 0.08);
+}
+#workspaces button.focused {
+	padding: 0 16px;
+	color: @soft_fg;
+	background-color: alpha(@accent, 0.22);
+}
+#workspaces button.urgent {
+	color: @bg;
+	background-color: @urgent;
+}
+
+/* Mode resize/gaps = viên đặc @mode (= khối mode statusline nvim) */
+#mode {
+	margin-left: 4px;
+	color: @bg;
+	font-weight: bold;
+	background-color: @mode;
+}
+
+/* Tiêu đề cửa sổ = đường dẫn statusline nvim: chữ dịu. Không có cửa sổ => module ẩn, đảo co lại */
+#window {
+	color: @dim;
+}
+
+/* ── Giữa: ngày (mờ, alpha ở config.jsonc)  giờ đậm @title · bài đang phát ────────────────────── */
+#clock {
+	color: @title;
+}
+#mpris {
+	color: @dim;
+}
+#mpris.paused {
+	color: @muted;
+}
+
+/* ── Phải: tray  âm thanh  mạng  cpu  nhiệt  ram  pin  thông báo  nguồn ─────────────────────────── */
+#tray {
+	padding: 0 10px 0 8px;
+}
+#tray > .needs-attention {
+	background-color: @urgent;
+	border-radius: 6px;
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#network.disabled {
+	color: @muted;
+}
+#battery.charging,
+#battery.plugged,
+#battery.full {
+	color: @ok;
+}
+
+/* Quá ngưỡng: số đổi màu trạng thái, đậm (= cpu/mem của tmux), không thành khối */
+#cpu.warning,
+#memory.warning {
+	color: @warn;
+	font-weight: bold;
+}
+#temperature.critical,
+#battery.critical:not(.charging) {
+	color: @urgent;
+	font-weight: bold;
+}
+
+/* Thông báo: chuông thường = chữ @label · không làm phiền = mờ · có thông báo chờ = @accent */
+#custom-notification {
+	padding: 0 9px;
+}
+#custom-notification.paused {
+	color: @muted;
+}
+#custom-notification.waiting {
+	color: @accent;
+	font-weight: bold;
+}
+/* Nút nguồn: đỏ, viên đỏ nhạt khi rê chuột */
+#custom-power {
+	padding: 0 11px 0 9px;
+	color: @urgent;
+}
+#custom-power:hover {
+	background-color: alpha(@urgent, 0.15);
+}

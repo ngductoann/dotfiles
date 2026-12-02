@@ -1,14 +1,9 @@
 -- Markdown: render-markdown.nvim vẽ heading/code/bảng/checkbox/callout ngay trong buffer (extmark, không mở trình duyệt).
 -- Chỉ nạp khi mở file markdown đầu tiên. Dòng có con trỏ hiện lại markdown gốc (anti_conceal) để sửa;
--- insert mode = markdown thô. <leader>um bật/tắt. Icon: mini.icons. Màu: RenderMarkdown* ở lua/theme/highlights.lua
+-- insert mode = markdown thô. <leader>um bật/tắt. Icon: mini.icons. Màu: RenderMarkdown* của theme gốc / mặc định plugin, RenderMarkdownTodo ở lua/theme/highlights.lua
 vim.pack.add({ "https://github.com/MeanderingProgrammer/render-markdown.nvim" }, { load = function() end })
 
-local loaded = false
-local function setup()
-	if loaded then
-		return
-	end
-	loaded = true
+local setup = require("config.util").once(function()
 	vim.cmd.packadd("render-markdown.nvim")
 	require("render-markdown").setup({
 		file_types = { "markdown" },
@@ -44,7 +39,7 @@ local function setup()
 		sign = { enabled = false },
 		latex = { enabled = false }, -- cần latex2text/utftex, không dùng
 	})
-end
+end)
 
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("user_render_markdown", { clear = true }),
@@ -52,7 +47,12 @@ vim.api.nvim_create_autocmd("FileType", {
 	callback = setup,
 })
 
-vim.keymap.set("n", "<leader>um", function()
-	setup()
-	vim.cmd("RenderMarkdown buf_toggle")
-end, { desc = "Toggle markdown render" })
+-- Theo buffer (LazyVim bật/tắt global)
+Snacks.toggle({
+	name = "Render Markdown",
+	get = function() return package.loaded["render-markdown"] ~= nil and require("render-markdown").get(vim.api.nvim_get_current_buf()) end,
+	set = function(state)
+		setup()
+		require("render-markdown").set_buf(state)
+	end,
+}):map("<leader>um")

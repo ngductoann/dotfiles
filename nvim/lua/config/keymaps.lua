@@ -41,46 +41,24 @@ map("x", ">", ">gv")
 -- Buffers
 -- Chuyển buffer: [b / ]b (mặc định nvim), giữ H / L gốc (đầu / cuối màn hình)
 map("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Other buffer" })
--- Tự hỏi xác nhận (mini.bufremove chỉ hiện số buffer) => hiện tên file
-local function buf_delete(b)
-	b = b == 0 and vim.api.nvim_get_current_buf() or b
-	if vim.bo[b].modified then
-		local name = vim.api.nvim_buf_get_name(b)
-		name = name == "" and "[No Name]" or vim.fn.fnamemodify(name, ":~:.")
-		local msg = string.format("%s có thay đổi chưa lưu. Vẫn xoá?", name)
-		if vim.fn.confirm(msg, "&No\n&Yes", 1, "Question") ~= 2 then
-			return
-		end
-	end
-	require("mini.bufremove").delete(b, true)
-end
-map("n", "<leader>bd", function() buf_delete(0) end, { desc = "Delete buffer" })
-map("n", "<leader>bo", function()
-	local cur = vim.api.nvim_get_current_buf()
-	for _, b in ipairs(vim.api.nvim_list_bufs()) do
-		if b ~= cur and vim.bo[b].buflisted then
-			buf_delete(b)
-		end
-	end
-end, { desc = "Delete other buffers" })
+-- Xoá buffer giữ layout cửa sổ (snacks.bufdelete). Buffer chưa lưu: hỏi "Save changes to <tên>?" Yes/No/Cancel
+map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete buffer" })
+map("n", "<leader>bo", function() Snacks.bufdelete.other() end, { desc = "Delete other buffers" })
 
--- Quickfix / diagnostics
+-- Tabs
+map("n", "<leader><tab>l", "<cmd>tablast<cr>", { desc = "Last Tab" })
+map("n", "<leader><tab>o", "<cmd>tabonly<cr>", { desc = "Close Other Tabs" })
+map("n", "<leader><tab>f", "<cmd>tabfirst<cr>", { desc = "First Tab" })
+map("n", "<leader><tab><tab>", "<cmd>tabnew<cr>", { desc = "New Tab" })
+map("n", "<leader><tab>]", "<cmd>tabnext<cr>", { desc = "Next Tab" })
+map("n", "<leader><tab>d", "<cmd>tabclose<cr>", { desc = "Close Tab" })
+map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
+
+-- Quickfix / diagnostics: snacks picker (<leader>sq / sl / sd / sD), [q ]q [l ]l mặc định của nvim;
+-- :grep / :make tự mở quickfix (config/autocmds.lua)
 -- cfilter (có sẵn trong nvim): :Cfilter pat giữ mục khớp, :Cfilter! pat bỏ mục khớp (:Lfilter cho loclist)
--- Giao diện + phím trong cửa sổ qf: config/quickfix.lua. ]q [q ]l [l: mặc định của nvim
-local qf = require("config.quickfix")
-map("n", "<leader>xq", function() qf.toggle(false) end, { desc = "Toggle quickfix" })
-map("n", "<leader>xl", function() qf.toggle(true) end, { desc = "Toggle location list" })
--- Diagnostics → list, tự cập nhật khi diagnostic đổi
-map("n", "<leader>xx", function() qf.diagnostics() end, { desc = "Diagnostics → quickfix" })
-map(
-	"n",
-	"<leader>xe",
-	function() qf.diagnostics({ title = "Errors", severity = vim.diagnostic.severity.ERROR }) end,
-	{ desc = "Errors → quickfix" }
-)
-map("n", "<leader>xX", function() qf.diagnostics({ loclist = true }) end, { desc = "Buffer diagnostics → loclist" })
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
--- nvim 0.12+: float khi nhảy do jump.on_jump trong vim.diagnostic.config (plugins/lspconfig.lua)
+-- nvim 0.12+: float khi nhảy do jump.on_jump trong vim.diagnostic.config (config/diagnostic.lua)
 local function jump(count, sev)
 	return function()
 		local severity = sev and vim.diagnostic.severity[sev]
@@ -97,23 +75,7 @@ end
 map("n", "]e", jump(1, "ERROR"), { desc = "Next error" })
 map("n", "[e", jump(-1, "ERROR"), { desc = "Prev error" })
 
--- Toggles
-map("n", "<leader>uw", "<cmd>setlocal wrap!<cr>", { desc = "Toggle wrap" })
-map("n", "<leader>us", "<cmd>setlocal spell!<cr>", { desc = "Toggle spell" })
-map("n", "<leader>uf", function()
-	vim.g.autoformat = not vim.g.autoformat
-	vim.notify("Autoformat (global): " .. (vim.g.autoformat and "on" or "off"))
-end, { desc = "Toggle autoformat (global)" })
-map("n", "<leader>uF", function()
-	vim.b.autoformat = vim.b.autoformat == false
-	vim.notify("Autoformat (buffer): " .. (vim.b.autoformat and "on" or "off"))
-end, { desc = "Toggle autoformat (buffer)" })
-map("n", "<leader>ud", function() vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end, { desc = "Toggle diagnostics" })
-map("n", "<leader>uh", function()
-	local on = not vim.lsp.inlay_hint.is_enabled()
-	vim.lsp.inlay_hint.enable(on)
-	vim.notify("Inlay hints " .. (on and "on" or "off"))
-end, { desc = "Toggle inlay hints" })
+-- Toggles <leader>u*: Snacks.toggle ở plugins/snacks.lua (cần snacks, không có trên nvim < 0.12)
 
 -- Undotree có sẵn (nvim 0.12+): :Undotree
 -- packadd (cfilter, undotree) sau khi UI lên: không nằm trên đường khởi động

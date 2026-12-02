@@ -1,5 +1,5 @@
-# Sinh từ nvim/lua/theme/palettes/onedark.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
---color=fg:#c6c6c6,bg:-1,fg+:#e7e7e7,bg+:#2a3642,gutter:-1
---color=hl:#7abcff:bold,hl+:#7abcff:bold,query:#c6c6c6
---color=info:#838383,prompt:#7abcff,pointer:#7abcff,marker:#7bc17d,spinner:#e5c07b,header:#838383
---color=border:#303030,label:#838383,separator:#303030,scrollbar:#303030,preview-border:#303030
+# Sinh từ nvim/lua/theme/palettes/kanagawa-wave.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+--color=fg:#DCD7BA,bg:-1,fg+:#DCD7BA,bg+:#2D4F67,gutter:-1
+--color=hl:#7E9CD8:bold,hl+:#7E9CD8:bold,query:#DCD7BA
+--color=info:#727169,prompt:#7E9CD8,pointer:#7E9CD8,marker:#76946A,spinner:#E6C384,header:#727169
+--color=border:#2A2A37,label:#727169,separator:#2A2A37,scrollbar:#2A2A37,preview-border:#2A2A37

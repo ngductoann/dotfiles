@@ -1,25 +1,19 @@
 -- Copilot (native inline completion, nvim 0.12+, server copilot-language-server của mason).
 -- Mặc định TẮT, <leader>ue bật/tắt. Tab nhận gợi ý: plugins/blink.lua; ghost text ẩn khi menu blink mở (cuối file)
-local is_file_buffer = require("config.util").is_file_buffer
+-- Cấu hình server: nvim-lspconfig (lsp/copilot.lua) + after/lsp/copilot.lua
 
-vim.lsp.config("copilot", {
-	root_dir = function(buf, on_dir)
-		if is_file_buffer(buf) and vim.api.nvim_buf_get_name(buf) ~= "" then
-			on_dir(vim.fs.root(buf, ".git"))
+-- Chưa cài server: set() báo lỗi (Snacks.toggle bắt, hiện thông báo) thay vì bật
+Snacks.toggle({
+	name = "Copilot",
+	get = function() return vim.lsp.is_enabled("copilot") end,
+	set = function(state)
+		if state and vim.fn.executable("copilot-language-server") == 0 then
+			error("Chưa cài copilot-language-server (:MasonInstall copilot-language-server)", 0)
 		end
+		vim.lsp.enable("copilot", state)
+		vim.lsp.inline_completion.enable(state)
 	end,
-})
-
-vim.keymap.set("n", "<leader>ue", function()
-	local on = not vim.lsp.is_enabled("copilot")
-	if on and vim.fn.executable("copilot-language-server") == 0 then
-		vim.notify("Chưa cài copilot-language-server (:MasonInstall copilot-language-server)", vim.log.levels.WARN)
-		return
-	end
-	vim.lsp.enable("copilot", on)
-	vim.lsp.inline_completion.enable(on)
-	vim.notify("Copilot " .. (on and "on" or "off"))
-end, { desc = "Toggle Copilot" })
+}):map("<leader>ue")
 
 -- Menu blink mở => tạm tắt inline completion ở buffer (xoá ghost text, ngừng request), đóng menu thì trả lại.
 -- Bật/tắt theo buffer: enable(true) khớp global => xoá cờ buffer, không đè lên <leader>ue.

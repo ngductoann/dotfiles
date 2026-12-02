@@ -1,5 +1,5 @@
 [general]
-import = ["~/.config/alacritty/themes/onedark.toml"]
+import = ["~/.config/alacritty/themes/kanagawa-wave.toml"]
 
 [env]
 # Giữ xterm-256color: ssh thẳng vào máy không có terminfo "alacritty" vẫn chạy.
@@ -9,10 +9,10 @@ TERM = "xterm-256color"
 [window]
 padding = { x = 0, y = 0 } # nền padding = nền nvim (config/ui.lua đồng bộ qua OSC 11)
 dynamic_padding = false # lưới chữ bám góc trên-trái, phần dư dồn xuống đáy; chọn font.size sao cho chiều cao ô chia hết chiều cao cửa sổ thì không còn hở
-# Trong suốt (cần picom): chỉ ô nền mặc định trong suốt, ô có màu nền riêng (float nvim, chip) vẫn đục.
+# Trong suốt (sway tự hỗ trợ): chỉ ô nền mặc định trong suốt, ô có màu nền riêng (float nvim, chip) vẫn đục.
 # nvim/tmux để nền "default" khi transparent (nvim/init.lua, scripts/themes.lua) để lộ ra lớp này.
-# Bật/tắt: scripts/opacity.sh (ctrl+shift+o) sửa dòng dưới, nvim đọc dòng này lúc khởi động.
-opacity = 0.9
+# Bật/tắt: scripts/opacity.sh ($mod+o trong sway) ghi theo ghostty/config (nguồn sự thật mà nvim đọc).
+opacity = 1.0
 decorations = "full"
 
 [scrolling]
@@ -21,23 +21,25 @@ multiplier = 3
 
 [font]
 size = 12
-offset = { x = 0, y = 2 }       # giãn dòng nhẹ
-glyph_offset = { x = 0, y = 1 } # giữ chữ ở giữa dòng
+# Không giãn dòng: glyph powerline (đầu tròn   của viên thuốc) lấy từ font, không kéo theo offset => giãn dòng làm hở mép
+# trên/dưới chỗ nối khối (tmux/nvim/yazi). Chỉ tam giác  là Alacritty tự vẽ khít ô.
+offset = { x = 0, y = -1 } # glyph chéo của font thấp hơn ô 1px (đo với IosevkaTerm, ComicShannsMono, Maple Mono NF) => bớt 1px để khít
+glyph_offset = { x = 0, y = 0 }
 
 [font.normal]
-family = "IosevkaTerm Nerd Font"
+family = "Maple Mono NF"
 style = "Regular"
 
 [font.bold]
-family = "IosevkaTerm Nerd Font"
+family = "Maple Mono NF"
 style = "Bold"
 
 [font.italic]
-family = "IosevkaTerm Nerd Font"
+family = "Maple Mono NF"
 style = "Italic"
 
 [font.bold_italic]
-family = "IosevkaTerm Nerd Font"
+family = "Maple Mono NF"
 style = "Bold Italic"
 
 [cursor]

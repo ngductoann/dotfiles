@@ -1,0 +1,45 @@
+# Sinh từ nvim/lua/theme/palettes/dawnfox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+[colors.primary]
+background = "#faf4ed"
+foreground = "#575279"
+
+[colors.cursor]
+text = "#faf4ed"
+cursor = "#575279"
+
+[colors.selection]
+text = "CellForeground"
+background = "#d0d8d8"
+
+[colors.normal]
+black   = "#575279"
+red     = "#b4637a"
+green   = "#618774"
+yellow  = "#ea9d34"
+blue    = "#286983"
+magenta = "#907aa9"
+cyan    = "#56949f"
+white   = "#e5e9f0"
+
+[colors.bright]
+black   = "#5f5695"
+red     = "#c26d85"
+green   = "#629f81"
+yellow  = "#eea846"
+blue    = "#2d81a3"
+magenta = "#9a80b9"
+cyan    = "#5ca7b4"
+white   = "#e6ebf3"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#b8cece" }
+focused_match = { foreground = "#faf4ed", background = "#618774" }
+
+[colors.hints]
+start = { foreground = "#faf4ed", background = "#ea9d34" }
+end = { foreground = "#618774", background = "#ebe0df" }
+
+[colors.footer_bar]
+foreground = "#575279"
+background = "#ebe0df"

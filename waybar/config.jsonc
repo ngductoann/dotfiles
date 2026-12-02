@@ -1,0 +1,199 @@
+// Waybar cho sway (sway/config: bar { swaybar_command waybar }) · man 5 waybar
+// Kiểu "viên thuốc" chung với statusline/winbar nvim, tmux, yazi: bar trong suốt, nổi cách mép màn hình đúng bằng gaps
+// của sway (8px), module gom thành 3 "đảo" nền float bo góc (waybar/style.css):
+//   (   [1] 2 3 4 5  <icon app> title )      ( Wed 02.12  09:55  󰐊 bài hát )      ( tray  󰕾 40%  󰤨 wifi   4%   52°  󰍛 3.1G  󰂁 80%  󰂚  󰐥 )
+//    logo Debian = mở launcher · workspace hiện tại = viên nhạt màu nhấn (= tab tmux), 1–5 luôn hiện (trống = rất mờ)
+//   mode resize/gaps = viên đặc vàng (= khối mode statusline) · urgent = viên đặc đỏ
+//   phải: icon mờ (<span alpha>) + chữ; quá ngưỡng => chữ warn/đỏ đậm · pin đang sạc/cắm/đầy = xanh lá
+//   󰂚 = thông báo (bấm: bật/tắt không làm phiền, chuột phải: xem lại) · 󰐥 = menu nguồn (sway/power.sh)
+{
+	"layer": "top",
+	"position": "bottom",
+	"height": 32,
+	// Nổi: trái/phải/dưới = gaps inner của sway (sway/config) => mép đảo thẳng hàng mép cửa sổ
+	"margin-left": 8,
+	"margin-right": 8,
+	"margin-bottom": 8,
+	"spacing": 0,
+	"reload_style_on_change": true, // scripts/opacity.sh, đổi theme => tự nạp lại CSS
+
+	"modules-left": ["custom/launcher", "sway/workspaces", "sway/mode", "sway/window"],
+	"modules-center": ["clock", "mpris"],
+	"modules-right": [
+		"tray",
+		"pulseaudio",
+		"network#wlan",
+		"network#eth",
+		"cpu",
+		"temperature",
+		"memory",
+		"battery",
+		"custom/notification",
+		"custom/power"
+	],
+
+	// Logo Debian: bấm => launcher (= $mod+d), chuột phải => chọn cửa sổ (= $mod+Tab)
+	"custom/launcher": {
+		"format": "\uf306", // nf-linux-debian
+		"tooltip": false,
+		"on-click": "fuzzel",
+		"on-click-right": "~/.config/sway/windows.sh"
+	},
+	// 1–5 luôn có mặt (trống = class .empty, rất mờ) => bar không nhảy khi mở/đóng workspace; 6–0 hiện khi có cửa sổ
+	"sway/workspaces": {
+		"all-outputs": false,
+		"disable-scroll": true,
+		"format": "{index}",
+		"persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [] }
+	},
+	// Mode resize/gaps: tên mode (kèm glyph) đã ghi sẵn phím tắt ở sway/config
+	"sway/mode": {
+		"format": "{}"
+	},
+	// Icon thật của app (theo app_id / desktop entry) trước tiêu đề
+	"sway/window": {
+		"format": "{title}",
+		"max-length": 40,
+		"icon": true,
+		"icon-size": 16
+	},
+
+	// Wed 02.12 (mờ)  09:55 (đậm) = đồng hồ tmux · rê chuột => lịch tháng, cuộn => tháng trước/sau
+	"clock": {
+		"interval": 60, // chỉ hiện tới phút; waybar canh đúng đầu phút => đỡ thức dậy mỗi 5s
+		"format": "<span alpha='55%'>{0:%a %d.%m}</span>  <b>{0:%H:%M}</b>",
+		"tooltip-format": "<tt>{calendar}</tt>",
+		"calendar": {
+			"mode": "month",
+			"weeks-pos": "",
+			"on-scroll": 1,
+			"format": {
+				"months": "<b>{}</b>",
+				"weekdays": "<span alpha='55%'>{}</span>",
+				"today": "<b><u>{}</u></b>"
+			}
+		},
+		"actions": {
+			"on-scroll-up": "shift_up",
+			"on-scroll-down": "shift_down",
+			"on-click-right": "mode"
+		}
+	},
+	// Đang phát nhạc/video (playerctl): chỉ hiện khi có trình phát · bấm = phát/dừng, chuột phải = bài tiếp
+	"mpris": {
+		"format": "<span alpha='55%'>{status_icon}</span> {dynamic}",
+		"dynamic-order": ["title", "artist"],
+		"dynamic-len": 28,
+		"status-icons": { "playing": "󰐊", "paused": "󰏤", "stopped": "󰓛" },
+		"on-click-right": "playerctl next",
+		"tooltip-format": "{player} · {title} — {artist}"
+	},
+
+	// 󰕾 40% (icon theo mức) · tai nghe/bluetooth = icon riêng · cuộn = đổi âm lượng, bấm trái = tắt tiếng (có OSD),
+	// bấm phải = pavucontrol
+	"pulseaudio": {
+		"format": "<span alpha='55%'>{icon}</span> {volume}%",
+		"format-bluetooth": "<span alpha='55%'>󰂰</span> {volume}%",
+		"format-muted": "󰝟 mute",
+		"format-icons": {
+			"headphone": "󰋋",
+			"headset": "󰋎",
+			"default": ["󰕿", "󰖀", "󰕾"]
+		},
+		"scroll-step": 5,
+		"max-volume": 100,
+		"on-click": "~/.config/sway/system.sh vol mute",
+		"on-click-right": "pavucontrol",
+		"tooltip": false
+	},
+
+	// 󰤨 tên-mạng (icon theo sóng) · bấm => nm-connection-editor
+	"network#wlan": {
+		"interface": "wl*",
+		"interval": 5,
+		"format-wifi": "<span alpha='55%'>{icon}</span> {essid}",
+		"format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+		"format-disconnected": "󰤮 off",
+		"format-disabled": "󰖪 off",
+		"format-ethernet": "",
+		"format-linked": "<span alpha='55%'>󰤯</span> …",
+		"max-length": 21,
+		"tooltip-format-wifi": "{essid} · {signalStrength}% · {ipaddr}",
+		"on-click": "nm-connection-editor"
+	},
+	// Dây mạng: 󰈀 ip (rút dây => ẩn)
+	"network#eth": {
+		"interface": "e*",
+		"interval": 5,
+		"format-ethernet": "<span alpha='55%'>󰈀</span> {ipaddr}",
+		"format-disconnected": "",
+		"format-disabled": "",
+		"format-linked": "",
+		"format-wifi": "",
+		"tooltip": false,
+		"on-click": "nm-connection-editor"
+	},
+
+	// Quá ngưỡng => class .warning (màu warn ở style.css)
+	"cpu": {
+		"interval": 3,
+		"format": "<span alpha='55%'>\uf4bc</span> {usage:2}%", // nf-oct-cpu
+		"states": { "warning": 85 },
+		"tooltip": false
+	},
+	// 52° = Tctl của CPU (k10temp). hwmonN đổi số mỗi lần boot => trỏ theo đường dẫn PCI cố định
+	"temperature": {
+		"interval": 5,
+		"hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+		"input-filename": "temp1_input",
+		"critical-threshold": 85,
+		"format": "<span alpha='55%'>{icon}</span> {temperatureC}°",
+		"format-icons": ["\uf2cb", "\uf2ca", "\uf2c9", "\uf2c8", "\uf2c7"], // nf-fa-thermometer_0..4
+		"tooltip": false
+	},
+	"memory": {
+		"interval": 5,
+		"format": "<span alpha='55%'>󰍛</span> {used:0.1f}G",
+		"states": { "warning": 90 },
+		"tooltip-format": "{used:0.1f}G / {total:0.1f}G · swap {swapUsed:0.1f}G"
+	},
+
+	// 󰂁 80% (icon theo mức) · đang sạc = 󰂄 80% (màu ok) · cắm sạc không sạc = 󰚥 · đầy = 󰁹 full · yếu => đỏ
+	"battery": {
+		"bat": "BAT0",
+		"adapter": "AC",
+		"interval": 5,
+		"full-at": 99,
+		"states": { "critical": 15 },
+		"format": "<span alpha='55%'>{icon}</span> {capacity}%",
+		"format-charging": "󰂄 {capacity}%",
+		"format-plugged": "󰚥 {capacity}%",
+		"format-full": "󰁹 full",
+		"format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+		"tooltip-format": "{timeTo}"
+	},
+
+	// Thông báo (dunst): 󰂚 bình thường · 󰂛 không làm phiền (class .paused) · có thông báo đang chờ => số đếm.
+	// sway/system.sh notify in JSON; bấm/đổi trạng thái => gửi SIGRTMIN+8 cho waybar để cập nhật ngay
+	"custom/notification": {
+		"exec": "~/.config/sway/system.sh notify status",
+		"return-type": "json",
+		"interval": 10,
+		"signal": 8,
+		"format": "{icon}{text}",
+		"format-icons": { "on": "󰂚", "paused": "󰂛" },
+		"on-click": "~/.config/sway/system.sh notify toggle",
+		"on-click-right": "dunstctl history-pop",
+		"on-click-middle": "dunstctl close-all"
+	},
+	"custom/power": {
+		"format": "󰐥",
+		"tooltip": false,
+		"on-click": "~/.config/sway/power.sh"
+	},
+
+	"tray": {
+		"icon-size": 16,
+		"spacing": 8
+	}
+}

@@ -1,2 +1,2 @@
--- Palette: lua/theme/palettes/gruvbox.lua · highlight: lua/theme/highlights.lua · đổi màu: lua/theme/init.lua
+-- Palette: lua/theme/palettes/gruvbox.lua · highlight: lua/theme/groups/ + lua/theme/highlights.lua
 require("theme").load("gruvbox")

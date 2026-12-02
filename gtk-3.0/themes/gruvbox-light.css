@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/gruvbox-light.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #fbf1c7;
+@define-color t_float #ebdbb2;
+@define-color t_raised #ebdbb2;
+@define-color t_line #ebdbb2;
+@define-color t_sel_bg #d5c4a1;
+@define-color t_sel_fg #282828;
+@define-color t_selection #bdae93;
+@define-color t_fg #3c3836;
+@define-color t_muted #a89984;
+@define-color t_faint #bdae93;
+@define-color t_accent #b57614;
+@define-color t_border #ebdbb2;
+@define-color t_focus #d1a75c;
+@define-color t_error #9d0006;
+@define-color t_warn #b57614;

@@ -1,0 +1,16 @@
+/* Sinh từ nvim/lua/theme/palettes/catppuccin-frappe.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+@define-color t_bg #303446;
+@define-color t_float #292c3c;
+@define-color t_raised #414559;
+@define-color t_line #3B3F52;
+@define-color t_sel_bg #414559;
+@define-color t_sel_fg #c6d0f5;
+@define-color t_selection #51576d;
+@define-color t_fg #c6d0f5;
+@define-color t_muted #838ba7;
+@define-color t_faint #737994;
+@define-color t_accent #8caaee;
+@define-color t_border #414559;
+@define-color t_focus #677bab;
+@define-color t_error #e78284;
+@define-color t_warn #e5c890;
