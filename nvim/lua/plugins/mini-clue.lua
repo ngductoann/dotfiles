@@ -32,6 +32,7 @@ clue.setup({
 		{ mode = "n", keys = "<Leader>dp", desc = "+profiler" },
 		{ mode = "n", keys = "<Leader><Tab>", desc = "+tabs" },
 		{ mode = "n", keys = "<Leader>t", desc = "+test" },
+		{ mode = "n", keys = "<Leader>o", desc = "+tasks (overseer)" },
 		{ mode = "n", keys = "<Leader>w", desc = "+window" },
 		{ mode = "x", keys = "<Leader>c", desc = "+code" },
 		{ mode = "x", keys = "<Leader>g", desc = "+git" },

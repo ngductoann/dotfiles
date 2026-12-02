@@ -83,6 +83,8 @@ local plugins = {
 	"dap",
 	"jdtls",
 	"neotest",
+	-- Task runner (build / run / test theo ngôn ngữ, nạp khi bấm <leader>o…)
+	"overseer",
 }
 -- LSP / completion / format / lint: chỉ cần khi có file => nạp ở file đầu tiên, hoặc khi vào
 -- buffer thường (:enew) sau startup. Mở nvim trống / nvdash nhanh gấp đôi (~18ms thay vì ~38ms).

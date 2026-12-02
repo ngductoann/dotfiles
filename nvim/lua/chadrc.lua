@@ -40,6 +40,17 @@ M.base46 = {
 		-- Lịch sử thông báo / nháp (snacks) = float NvChad: nền darker_black, tiêu đề chip như picker
 		SnacksScratchTitle = { fg = "black", bg = "green", bold = true },
 		SnacksScratchFooter = { fg = "light_grey", bg = "darker_black" },
+		-- overseer (plugins/overseer.lua): trạng thái task như dấu neotest (integration "neotest" của base46)
+		OverseerPENDING = { fg = "grey_fg" },
+		OverseerRUNNING = { fg = "yellow" },
+		OverseerSUCCESS = { fg = "green" },
+		OverseerCANCELED = { fg = "light_grey" },
+		OverseerFAILURE = { fg = "red" },
+		OverseerTask = { fg = "blue", bold = true },
+		OverseerTaskBorder = { fg = "line" },
+		OverseerOutput = { fg = "light_grey" },
+		OverseerComponent = { fg = "purple" },
+		OverseerField = { fg = "cyan" },
 	},
 	-- theme_toggle (nút toggle trên tabufline, đổi bản tối/sáng): plugins/nvchad.lua tự đặt theo theme đang dùng
 }
