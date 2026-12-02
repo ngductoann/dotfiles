@@ -186,6 +186,18 @@ local function custom(c, base)
 	g.SnacksDashboardLabel = { fg = foreground(base, "SnacksDashboardFooter") or c.fg_muted }
 	g.SnacksDashboardValue = { fg = c.fg }
 	g.SnacksDashboardSep = { fg = c.fg_faint }
+
+	-- Explorer (sidebar snacks, winhighlight gắn ở config/pick.lua): mặc định snacks dùng NormalFloat như mọi picker,
+	-- transparent vẫn giữ nền float => explorer thành khối đặc. Transparent: nền NONE như editor (lộ nền terminal).
+	if theme.config.transparent then
+		g.SnacksExplorer = { fg = foreground(base, "NormalFloat") or c.fg, bg = "NONE" }
+		g.SnacksExplorerBorder = { fg = foreground(base, "FloatBorder") or c.fg_faint, bg = "NONE" }
+		g.SnacksExplorerTitle = { fg = foreground(base, "FloatTitle") or c.accent, bg = "NONE", bold = true }
+	else
+		g.SnacksExplorer = "NormalFloat"
+		g.SnacksExplorerBorder = "FloatBorder"
+		g.SnacksExplorerTitle = "FloatTitle"
+	end
 	return lift(g, c)
 end
 

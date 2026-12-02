@@ -12,7 +12,7 @@ dynamic_padding = false # lưới chữ bám góc trên-trái, phần dư dồn 
 # Trong suốt (sway tự hỗ trợ): chỉ ô nền mặc định trong suốt, ô có màu nền riêng (float nvim, chip) vẫn đục.
 # nvim/tmux để nền "default" khi transparent (nvim/init.lua, scripts/themes.lua) để lộ ra lớp này.
 # Bật/tắt: scripts/opacity.sh ($mod+o trong sway) ghi theo ghostty/config (nguồn sự thật mà nvim đọc).
-opacity = 1.0
+opacity = 0.9
 decorations = "full"
 
 [scrolling]

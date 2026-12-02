@@ -29,7 +29,7 @@ window#waybar {
 .modules-left,
 .modules-center,
 .modules-right {
-	background-color: @float; /* opacity.sh */
+	background-color: alpha(@float, 0.9); /* opacity.sh */
 	border-radius: 12px;
 	padding: 0 5px;
 }

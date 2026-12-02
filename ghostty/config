@@ -24,7 +24,7 @@ confirm-close-surface = false
 # Trong suốt: chỉ nền mặc định, ô có màu nền riêng (float nvim, chip) vẫn đục.
 # nvim/tmux để nền "default" khi transparent để lộ ra lớp này.
 # Bật/tắt: scripts/opacity.sh ($mod+o / Ctrl+Shift+O trong sway) sửa dòng dưới, nvim đọc dòng này lúc khởi động.
-background-opacity = 1.0
+background-opacity = 0.9
 
 # --- Cursor ----------------------------------------------------------------
 cursor-style = block

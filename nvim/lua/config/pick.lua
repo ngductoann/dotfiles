@@ -185,6 +185,37 @@ local sources = {
 	-- Gõ tên file: điểm khớp ngang nhau => file mở nhiều / gần đây lên trước (frecency, ghi ở BufWinEnter)
 	files = { matcher = { frecency = true } },
 	git_files = { matcher = { frecency = true } },
+	-- Explorer: nền / viền / tiêu đề qua SnacksExplorer* (lua/theme/highlights.lua) thay vì nền float chung của picker
+	--   => transparent thì trong suốt như editor. Snacks áp lại 'winhighlight' từ opts mỗi lần layout cập nhật (resize,
+	--   vẽ lại; cửa sổ con dựng lại opts từ layout.win_opts) => sửa cả hai nguồn đó, gán thẳng vim.wo sẽ bị đè.
+	explorer = {
+		on_show = function(picker)
+			local groups = {
+				Normal = "SnacksExplorer",
+				NormalNC = "SnacksExplorer",
+				NormalFloat = "SnacksExplorer",
+				FloatBorder = "SnacksExplorerBorder",
+				FloatTitle = "SnacksExplorerTitle",
+			}
+			local function patch(opts)
+				opts.wo = opts.wo or {}
+				opts.wo.winhighlight = Snacks.util.winhl(opts.wo.winhighlight or {}, groups)
+			end
+			local layout = picker.layout
+			for _, opts in pairs(layout.win_opts or {}) do
+				patch(opts)
+			end
+			local wins = { layout.root }
+			vim.list_extend(wins, vim.tbl_values(layout.wins or {}))
+			vim.list_extend(wins, vim.tbl_values(layout.box_wins or {}))
+			for _, win in ipairs(wins) do
+				patch(win.opts)
+				if win:valid() then
+					Snacks.util.wo(win.win, { winhighlight = win.opts.wo.winhighlight })
+				end
+			end
+		end,
+	},
 }
 for name, layout in pairs(source_layout) do
 	sources[name] = sources[name] or {}
