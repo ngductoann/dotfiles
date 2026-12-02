@@ -18,7 +18,7 @@ end
 function M.save()
 	M.setup()
 	MiniSessions.write(name())
-	vim.notify("Đã lưu session: " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~"))
+	Snacks.notify.info("Đã lưu: " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~"), { title = "Session" })
 end
 
 function M.load()
@@ -26,7 +26,7 @@ function M.load()
 	if MiniSessions.detected[name()] then
 		MiniSessions.read(name())
 	else
-		vim.notify("Chưa có session cho " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~"), vim.log.levels.WARN)
+		Snacks.notify.warn("Chưa có session cho " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~"), { title = "Session" })
 	end
 end
 
@@ -39,7 +39,7 @@ function M.delete()
 	M.setup()
 	if MiniSessions.detected[name()] then
 		MiniSessions.delete(name(), { force = true })
-		vim.notify("Đã xoá session")
+		Snacks.notify.info("Đã xoá", { title = "Session" })
 	end
 end
 

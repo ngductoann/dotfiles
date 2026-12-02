@@ -69,7 +69,7 @@ map({ "n", "x" }, "<leader>gY", function()
 	Snacks.gitbrowse({
 		open = function(url)
 			vim.fn.setreg("+", url)
-			vim.notify("Đã copy: " .. url)
+			Snacks.notify.info("Đã copy: " .. url, { title = "Git Browse" })
 		end,
 		notify = false,
 	})

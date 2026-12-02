@@ -98,6 +98,14 @@ local function custom(c, base)
 	-- (FloatTitle không có nền riêng => đầu tròn hoà vào nền float)
 	g.FloatTitleCap = { fg = background(base, "FloatTitle") or float_bg, bg = float_bg }
 
+	-- Thông báo snacks.notifier (style "toast" ở plugins/snacks.lua): khối nền float, vạch trái màu mức (viền
+	-- NotifyBorder*: chỉ cạnh trái có glyph, còn lại là đệm cùng nền), tiêu đề = chip màu mức như chip diagnostic
+	for name, color in pairs({ Error = c.error, Warn = c.warn, Info = c.info, Debug = c.hint, Trace = c.gray }) do
+		g["NotifyBorder" .. name] = { fg = color, bg = float_bg }
+		g["NotifyChip" .. name] = chip(color, float_bg)
+		g["NotifyChip" .. name .. "Cap"] = { fg = theme.tint(color, float_bg, 0.2), bg = float_bg }
+	end
+
 	-- Icon kind đầu dòng menu blink (plugins/blink.lua) kiểu VSCode: icon trơn trên nền menu, 3 nhóm màu như
 	-- symbolIcon.* mặc định của VSCode (dùng màu cùng tên của palette): hàm/method/constructor = tím, biến/field/
 	-- interface/enum member = xanh, class/enum/struct/event = cam, còn lại = màu chữ.

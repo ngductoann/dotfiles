@@ -23,29 +23,62 @@ registry:on(
 	)
 )
 
+-- Tiến trình cài: 1 thông báo Snacks.notify (id cố định) cập nhật tại chỗ, mỗi package 1 dòng; giữ tới khi cài xong
+-- hết rồi tự ẩn theo timeout mặc định (lỗi => mức warn)
+local ICON = { pending = "󰦖", ok = "", fail = "" }
 local function ensure_installed()
 	local missing = vim.tbl_filter(function(name) return not registry.is_installed(name) end, packages)
 	if #missing == 0 then
 		return
 	end
 	table.sort(missing)
-	vim.notify("Mason: đang cài " .. table.concat(missing, ", "))
+	local state = {} ---@type table<string, "pending"|"ok"|"fail">
+	for _, name in ipairs(missing) do
+		state[name] = "pending"
+	end
+	local function render()
+		local lines, pending, failed = {}, 0, 0
+		for _, name in ipairs(missing) do
+			local st = state[name]
+			pending = pending + (st == "pending" and 1 or 0)
+			failed = failed + (st == "fail" and 1 or 0)
+			lines[#lines + 1] = ICON[st] .. " " .. name
+		end
+		if pending == 0 and failed > 0 then
+			lines[#lines + 1] = "Xem :MasonLog"
+		end
+		Snacks.notify(lines, {
+			id = "mason_install",
+			title = pending > 0 and ("Mason: đang cài %d/%d"):format(#missing - pending, #missing) or "Mason",
+			level = failed > 0 and vim.log.levels.WARN or vim.log.levels.INFO,
+			timeout = pending == 0, -- true = timeout mặc định của notifier
+		})
+	end
+	local function done(name, ok)
+		state[name] = ok and "ok" or "fail"
+		render()
+	end
+	render()
 	registry.refresh(vim.schedule_wrap(function(success)
 		if not success then
-			vim.notify("Mason: không cập nhật được registry", vim.log.levels.WARN)
+			Snacks.notifier.hide("mason_install")
+			Snacks.notify.warn("Không cập nhật được registry", { title = "Mason" })
 			return
 		end
 		for _, name in ipairs(missing) do
-			if not registry.is_installed(name) then
-				local ok, pkg = pcall(registry.get_package, name)
-				if not ok then
-					vim.notify("Mason: không có package " .. name, vim.log.levels.WARN)
-				elseif not pkg:is_installing() then
-					pkg:install({}, function(installed)
-						if not installed then
-							vim.schedule(function() vim.notify("Mason: lỗi cài " .. name .. " (xem :MasonLog)", vim.log.levels.WARN) end)
-						end
-					end)
+			local ok, pkg = pcall(registry.get_package, name)
+			if registry.is_installed(name) then
+				done(name, true)
+			elseif not ok then
+				done(name, false)
+			else
+				-- Đang cài từ trước (:Mason): vẫn theo dõi qua handle hiện có
+				local function cb(installed) vim.schedule(function() done(name, installed) end) end
+				if pkg:is_installing() then
+					pkg:once("install:success", function() cb(true) end)
+					pkg:once("install:failed", function() cb(false) end)
+				else
+					pkg:install({}, cb)
 				end
 			end
 		end

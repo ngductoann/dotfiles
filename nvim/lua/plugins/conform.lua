@@ -86,7 +86,7 @@ vim.keymap.set({ "n", "x" }, "<leader>cf", function()
 		local ft = vim.bo[buf].filetype
 		local started = conform.format({ bufnr = buf, name = lsp_by_ft[ft] })
 		if not started and (formatters_by_ft[ft] or lsp_by_ft[ft]) then
-			vim.notify("Không có formatter cho " .. ft .. " (xem :ConformInfo)", vim.log.levels.WARN)
+			Snacks.notify.warn("Không có formatter cho " .. ft .. " (xem :ConformInfo)", { title = "Conform" })
 		end
 	end
 end, { desc = "Format" })

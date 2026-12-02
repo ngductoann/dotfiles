@@ -1,6 +1,7 @@
 -- snacks.nvim: gom các plugin lẻ / code tự viết trước đây vào một plugin, mỗi module chỉ nạp khi cần (snacks tự lazy
 -- theo event):
---   notifier   thay mini.notify       vim.notify ở góc phải trên (dưới winbar), <leader>n lịch sử, <leader>un xoá
+--   notifier   thay mini.notify       vim.notify ở góc phải trên (dưới winbar), kiểu toast tự vẽ, <leader>n lịch sử,
+--              <leader>un xoá
 --   dashboard  thay mini.starter      start screen khi mở nvim trống (config/dashboard.lua)
 --   indent     thay indent-blankline  vạch indent "│" + scope "╎" của khối đang đứng (nạp ở file đầu tiên)
 --   picker     thay mini.pick/extra   layout + vim.ui.select ở config/pick.lua, phím ở plugins/snacks-picker.lua
@@ -48,12 +49,36 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 	end,
 })
 
+-- Thông báo kiểu "toast" (thay style "compact" của snacks): khối nền float như mọi float (NormalFloat), vạch "▎" màu
+-- mức chạy dọc cạnh trái, tiêu đề = chip màu mức (icon + title) bên trái. Chữ thông báo giữ màu chữ thường (style
+-- gốc tô cả nội dung theo màu mức). Group Notify* ở lua/theme/highlights.lua.
+local BAR = "▎"
+local function toast(buf, notif, ctx)
+	local lvl = notif.level:sub(1, 1):upper() .. notif.level:sub(2)
+	local label = vim.trim(notif.icon .. " " .. (notif.title or ""))
+	ctx.opts.title = util.title({ { label, "NotifyChip" .. lvl } }, "NotifyChip" .. lvl .. "Cap")
+	ctx.opts.title_pos = "left"
+	-- topleft, top, topright, right, botright, bottom, botleft, left
+	ctx.opts.border = { BAR, " ", " ", " ", " ", " ", BAR, BAR }
+	ctx.opts.wo.winhighlight = table.concat({
+		"Normal:NormalFloat",
+		"NormalNC:NormalFloat",
+		"FloatBorder:NotifyBorder" .. lvl,
+		"FloatFooter:NotifyBorder" .. lvl,
+	}, ",")
+	vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(notif.msg, "\n"))
+end
+
 require("snacks").setup({
 	-- LSP progress không qua notify (basedpyright/jdtls/lua_ls gửi sau mỗi lần sửa => spam): ⟳ cạnh tên server ở
 	-- statusline (plugins/mini-statusline.lua). Tiêu đề = icon mức trên viền "solid" như mọi float.
 	notifier = {
+		style = toast,
 		width = { min = 40, max = 0.45 },
 		margin = { top = 1, right = 1, bottom = 0 }, -- dưới winbar: không che tên file của split phải
+		gap = 1, -- các khối cùng nền float: không cách thì dính thành một
+		icons = { error = util.SEV_ICON[1], warn = util.SEV_ICON[2], info = util.SEV_ICON[3] }, -- như diagnostic
+		more_format = " ↓ %d dòng ",
 	},
 	dashboard = require("config.dashboard"),
 	indent = {
@@ -79,7 +104,7 @@ require("snacks").setup({
 			for _, win in ipairs(vim.fn.win_findbuf(buf)) do
 				bigfile_window(win)
 			end
-			vim.notify(("Big file: tắt treesitter/LSP/fold (%s)"):format(ctx.ft ~= "" and ctx.ft or "?"))
+			Snacks.notify.info(("Tắt treesitter/LSP/fold (%s)"):format(ctx.ft ~= "" and ctx.ft or "?"), { title = "Big File" })
 			vim.schedule(function()
 				if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == "bigfile" then
 					vim.bo[buf].syntax = ctx.ft
@@ -126,7 +151,12 @@ require("snacks").setup({
 		-- Khối đặc như mọi float (mặc định winblend 5: chữ bên dưới lộ qua)
 		notification = { wo = { winblend = 0 } },
 		-- Tiêu đề viên thuốc bên trái như hover / diagnostic float (util.title)
-		notification_history = { title = util.title("Notifications"), title_pos = "left" },
+		-- Nền float như mọi float (gốc: SnacksNotifierHistory, theme không đặt => nền editor)
+		notification_history = {
+			title = util.title("Notifications"),
+			title_pos = "left",
+			wo = { winhighlight = "Normal:NormalFloat,NormalNC:NormalFloat" },
+		},
 		scratch = { title_pos = "left" },
 	},
 	scroll = { enabled = true },

@@ -129,15 +129,19 @@ local function install_missing()
 		return
 	end
 	if vim.fn.executable("tree-sitter") == 0 or vim.fn.executable("cc") == 0 then
-		vim.notify("Thiếu tree-sitter CLI hoặc cc, chưa cài parser: " .. table.concat(missing, ", "), vim.log.levels.WARN)
+		Snacks.notify.warn("Thiếu tree-sitter CLI hoặc cc, chưa cài parser: " .. table.concat(missing, ", "), { title = "Tree-sitter" })
 		return
 	end
 
+	-- Cùng id: thông báo "đang cài" (giữ tới khi xong) được thay bằng kết quả
+	local notif = { id = "treesitter_install", title = "Tree-sitter" }
+	Snacks.notify.info("Đang cài parser: " .. table.concat(missing, ", "), vim.tbl_extend("force", notif, { timeout = false }))
 	ts.install(missing):await(vim.schedule_wrap(function(err)
 		if err then
-			vim.notify("Lỗi cài parser Tree-sitter: " .. tostring(err), vim.log.levels.ERROR)
+			Snacks.notify.error("Lỗi cài parser: " .. tostring(err), notif)
 			return
 		end
+		Snacks.notify.info("Đã cài parser: " .. table.concat(missing, ", "), notif)
 		for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 			if vim.api.nvim_buf_is_loaded(buf) and is_file_buffer(buf) then
 				local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)

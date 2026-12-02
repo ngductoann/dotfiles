@@ -94,7 +94,7 @@ map("n", "<leader>pu", function() vim.pack.update() end, { desc = "Update plugin
 map("n", "<leader>pc", function()
 	local unused = vim.iter(vim.pack.get()):filter(function(p) return not p.active end):map(function(p) return p.spec.name end):totable()
 	if #unused == 0 then
-		vim.notify("Không có plugin thừa")
+		Snacks.notify.info("Không có plugin thừa", { title = "vim.pack" })
 		return
 	end
 	if vim.fn.confirm("Xoá plugin không dùng?\n" .. table.concat(unused, "\n"), "&Yes\n&No", 2) == 1 then

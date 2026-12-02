@@ -32,14 +32,16 @@ end
 local function from_fname(path) return (vim.uri and vim.uri.from_fname or vim.uri_from_fname)(path) end
 
 -- Trạng thái khởi động jdtls ("Starting Java Language Server" ...): mặc định nvim-jdtls in ở
--- vùng message dưới cùng => gom vào 1 thông báo snacks.notifier (góc phải), cập nhật tại chỗ (cùng id),
+-- vùng message dưới cùng => gom vào 1 thông báo Snacks.notify (góc phải), cập nhật tại chỗ (cùng id),
 -- tự ẩn khi server sẵn sàng. Không ghi vào lịch sử notify (mỗi bước một mục => rác).
 local function status_handler(_, result)
 	if not result or not _G.Snacks then
 		return
 	end
 	local done = result.type == "ServiceReady" or result.type == "Error"
-	vim.notify("jdtls: " .. (result.message or result.type or ""), vim.log.levels.INFO, {
+	Snacks.notify(result.message or result.type or "", {
+		title = "jdtls",
+		level = result.type == "Error" and vim.log.levels.ERROR or vim.log.levels.INFO,
 		id = "jdtls_status",
 		history = result.type == "Error",
 		timeout = done and (result.type == "Error" and 5000 or 1500) or false,
@@ -63,10 +65,7 @@ vim.api.nvim_create_autocmd("FileType", {
 			return
 		end
 		if vim.fn.executable("jdtls") == 0 then
-			if not vim.g.user_jdtls_warned then
-				vim.g.user_jdtls_warned = true
-				vim.notify("jdtls chưa cài xong (mason đang cài, mở lại file sau)", vim.log.levels.WARN)
-			end
+			Snacks.notify.warn("Chưa cài xong (mason đang cài, mở lại file sau)", { title = "jdtls", once = true })
 			return
 		end
 		vim.cmd.packadd("nvim-jdtls")
