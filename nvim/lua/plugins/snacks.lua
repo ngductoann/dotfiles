@@ -8,8 +8,8 @@
 --   bigfile    thay autocmd tự viết   file > 1.5MB hoặc dòng trung bình > 1000 ký tự => filetype "bigfile"
 --   words      thay autocmd tự viết   tô các chỗ dùng symbol dưới con trỏ (LSP documentHighlight, LspReference*)
 --   zen        thay zen tự viết       <leader>uz: buffer hiện tại căn giữa, rộng textwidth + 4 (không có: 90 cột)
---   input      thay vim.ui.input      prompt float cạnh con trỏ (LSP rename, dap, code action...), tự gán ở UIEnter
---   rename     thay lsp_file_methods  đổi tên file báo LSP sửa import: <leader>cR (config/lsp.lua), nvim-tree
+--   input      thay vim.ui.input      prompt float cạnh con trỏ (LSP rename, code action...), tự gán ở UIEnter
+--   rename     thay lsp_file_methods  đổi tên file báo LSP sửa import: <leader>cR (config/lsp.lua)
 --   keymap     thay LspAttach map tay keymap theo LSP method / tên client / filetype (config/lsp.lua, jdtls.lua)
 --   statuscolumn  thay gutter tự viết  [mark/sign] số dòng [fold đóng/git] (giống LazyVim, snacks tự gán 'statuscolumn')
 --   toggle     thay map bật/tắt tay   <leader>u*: thông báo Enabled/Disabled (cuối file; plugin khác map ở file riêng)
@@ -125,7 +125,7 @@ require("snacks").setup({
 	},
 	picker = require("config.pick").opts,
 	input = { icon = "\u{f002} " }, -- icon prompt  như telescope của NvChad (màu ở hl_add của lua/chadrc.lua)
-	-- Như LazyVim (mặc định snacks): trái mark (a-z) rồi sign (diagnostic/DAP/test), phải fold đóng rồi Git (icon
+	-- Như LazyVim (mặc định snacks): trái mark (a-z) rồi sign (diagnostic/test), phải fold đóng rồi Git (icon
 	-- foldclose ở options.lua). Setup gán thẳng 'statuscolumn' = snacks (không qua wrapper: hàm này chạy mỗi dòng mỗi
 	-- lần vẽ); snacks không nạp được (nvim < 0.12, lỗi cài) => gutter native của options.lua
 	statuscolumn = {},

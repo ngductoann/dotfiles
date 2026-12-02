@@ -16,8 +16,7 @@ local overseer = require("config.lazy").add({ "https://github.com/stevearc/overs
 	config = function()
 		local o = require("overseer")
 		o.setup({
-			-- nvim-dap nạp lười (plugins/dap.lua): preLaunchTask / postDebugTask của launch.json không cần
-			dap = false,
+			dap = false, -- không dùng nvim-dap
 			task_list = {
 				direction = "bottom",
 				min_height = 10,

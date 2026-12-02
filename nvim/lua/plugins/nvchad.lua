@@ -165,6 +165,9 @@ function M.picker_mappings(buf)
 end
 
 require("nvchad")
+-- :MasonInstallAll của NvChad/ui (cài tool dò từ lspconfig/conform, require mason ngay): bỏ, plugins/mason.lua tạo
+-- lại bản riêng (danh sách config/tools.lua, chỉ nạp mason khi gọi)
+pcall(vim.api.nvim_del_user_command, "MasonInstallAll")
 
 -- toggle_theme của base46 chỉ đổi nvim (+ ghi chadrc): hàm này đổi luôn cả rice. Không bọc thẳng
 -- require("base46").toggle_theme: load_all_highlights() reload_module("base46") mỗi lần đổi theme => bản bọc mất

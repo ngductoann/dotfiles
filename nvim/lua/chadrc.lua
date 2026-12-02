@@ -18,11 +18,11 @@ end
 M.base46 = {
 	theme = "kanagawa",
 	transparency = ghostty_transparent(),
-	-- Integration ngoài danh sách mặc định của base46 (blink, defaults, devicons, git, lsp, mason, nvimtree,
+	-- Integration ngoài danh sách mặc định của base46 (blink, defaults, devicons, git, lsp, mason,
 	-- statusline, syntax, treesitter, tbline…): plugin đang dùng
-	integrations = { "dap", "navic", "neotest", "render-markdown", "semantic_tokens", "snacks", "todo", "trouble" },
-	-- Không dùng: telescope, nvim-cmp, indent-blankline, which-key
-	excluded = { "telescope", "cmp", "blankline", "whichkey" },
+	integrations = { "navic", "neotest", "render-markdown", "semantic_tokens", "snacks", "todo", "trouble" },
+	-- Không dùng: telescope, nvim-cmp, indent-blankline, which-key, nvim-tree (thay bằng oil)
+	excluded = { "telescope", "cmp", "blankline", "whichkey", "nvimtree" },
 	-- Ghi đè / thêm group: tên màu base_30 ("blue"), { "blue", 10 } = sáng hơn 10, { "red", "black", 30 } = pha
 	hl_override = {},
 	-- Group plugin base46 không có integration (đi cùng "defaults", nạp lại theo theme / transparency):
@@ -51,6 +51,30 @@ M.base46 = {
 		OverseerOutput = { fg = "light_grey" },
 		OverseerComponent = { fg = "purple" },
 		OverseerField = { fg = "cyan" },
+		-- oil (plugins/oil.lua): float = telescope borderless (khối darker_black, tiêu đề chip đỏ, preview chip xanh,
+		-- dòng chọn black2); thư mục folder_bg (như nvim-tree của NvChad), thao tác chờ :w theo màu diff
+		OilNormal = { fg = "white", bg = "darker_black" },
+		OilBorder = { fg = "darker_black", bg = "darker_black" },
+		OilTitle = { fg = "black", bg = "red", bold = true },
+		OilPreviewTitle = { fg = "black", bg = "green", bold = true },
+		OilCursorLine = { bg = "black2" },
+		OilDir = { fg = "folder_bg", bold = true },
+		OilDirIcon = { fg = "folder_bg" },
+		OilLink = { fg = "cyan" },
+		OilLinkTarget = { fg = "light_grey", italic = true },
+		OilOrphanLink = { fg = "red" },
+		OilSocket = { fg = "purple" },
+		OilHidden = { fg = "light_grey" },
+		OilEmpty = { fg = "light_grey", italic = true },
+		OilCreate = { fg = "green", bold = true },
+		OilDelete = { fg = "red", bold = true },
+		OilMove = { fg = "yellow", bold = true },
+		OilCopy = { fg = "blue", bold = true },
+		OilChange = { fg = "orange", bold = true },
+		OilRestore = { fg = "teal", bold = true },
+		OilPurge = { fg = "red", bold = true },
+		OilTrash = { fg = "red", bold = true },
+		OilTrashSourcePath = { fg = "light_grey" },
 	},
 	-- theme_toggle (nút toggle trên tabufline, đổi bản tối/sáng): plugins/nvchad.lua tự đặt theo theme đang dùng
 }
@@ -74,6 +98,19 @@ local modules = {
 		local total = s.incomplete == 2 and ">" .. s.maxcount or s.total
 		return ("%%#St_Lsp# %d/%s "):format(s.current, total)
 	end,
+	-- Như module cwd gốc (separator "block") nhưng tên thư mục dài quá 20 ký tự thì cắt, thêm "…"
+	cwd = function()
+		if vim.o.columns <= 85 then
+			return ""
+		end
+		local path = vim.uv.cwd() or ""
+		local name = path:match("([^/\\]+)[/\\]*$") or path
+		local max = 20
+		if vim.fn.strchars(name) > max then
+			name = vim.fn.strcharpart(name, 0, max - 1) .. "…"
+		end
+		return "%#St_cwd_sep#█%#St_cwd_icon#󰉋 %#St_cwd_text# " .. name .. " "
+	end,
 }
 
 M.ui = {
@@ -91,7 +128,7 @@ M.ui = {
 	},
 	tabufline = {
 		lazyload = true, -- chỉ hiện khi có từ 2 buffer
-		order = { "treeOffset", "buffers", "tabs", "btns" },
+		order = { "buffers", "tabs", "btns" },
 	},
 }
 
@@ -191,7 +228,8 @@ local function recent_files()
 end
 
 M.nvdash = {
-	load_on_startup = true,
+	-- Chỉ khi mở nvim không tham số: NvChad cũng mở nvdash cho `nvim <thư mục>`, trùng với oil (hijack thư mục)
+	load_on_startup = vim.fn.argc() == 0,
 	header = {},
 	buttons = function()
 		local rows = { blank() }

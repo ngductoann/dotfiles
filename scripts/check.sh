@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Smoke test config: mở nvim headless (kèm 1 file lua để kích FileType/LSP/treesitter),
 # kiểm tra Blink với chuỗi gõ đầu tiên và báo lỗi từ :messages hoặc notify.
-# Dùng tool Mason đã cài sẵn, bỏ qua lượt tự cài để smoke test không chờ mạng.
+# Dùng tool Mason đã cài sẵn (mason không tự cài, :MasonInstallAll), bỏ qua tự cài parser để smoke test không chờ mạng.
 # Thêm: stylua, shellcheck, shfmt (nếu có), cú pháp shell script, sway -C.
 # Dùng: scripts/check.sh   (exit 1 nếu có lỗi) — nên chạy sau khi sửa config / update nvim.
 set -euo pipefail
@@ -60,7 +60,7 @@ status=0
 NVIM_CHECK_ROOT="$nvim_dir" NVIM_CHECK_SCRIPT="$tmp/check.lua" \
 	XDG_CACHE_HOME="$tmp/cache" XDG_STATE_HOME="$tmp/state" NVIM_LOG_FILE="$tmp/nvim.log" \
 	timeout 15s nvim --headless -n -i NONE -u "$nvim_dir/init.lua" \
-	--cmd 'lua local root = vim.env.NVIM_CHECK_ROOT; if not vim.tbl_contains(vim.opt.runtimepath:get(), root) then vim.opt.runtimepath:prepend(root) end; vim.g.mason_auto_install = false; vim.g.treesitter_auto_install = false' \
+	--cmd 'lua local root = vim.env.NVIM_CHECK_ROOT; if not vim.tbl_contains(vim.opt.runtimepath:get(), root) then vim.opt.runtimepath:prepend(root) end; vim.g.treesitter_auto_install = false' \
 	"$nvim_dir/init.lua" \
 	-c 'doautocmd <nomodeline> UIEnter' -c 'lua dofile(vim.env.NVIM_CHECK_SCRIPT)' >"$tmp/output" 2>&1 || status=$?
 

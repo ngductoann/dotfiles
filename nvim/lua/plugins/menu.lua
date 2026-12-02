@@ -1,5 +1,5 @@
 -- Menu của NvChad (nvzone/menu, vẽ bằng volt như theme picker / cheatsheet) + minty (chọn màu Huefy, dải màu Shades).
---   chuột phải       menu tại chỗ con trỏ chuột (trong nvim-tree: menu của cây: tạo, đổi tên, cắt/chép…)
+--   chuột phải       menu tại chỗ con trỏ chuột
 --   <leader>m        menu tại con trỏ, dùng phím: j/k + <CR>, hoặc gõ thẳng phím ghi bên phải mục; h/l qua lại menu con
 -- Mục menu = phím thật của config (mục chạy đúng mapping đó, rtxt ghi phím) => menu là bảng tra phím biết bấm.
 -- Không dùng menu "default" của nvzone: mục "Open in terminal" của nó cần nvchad.term (config không mở terminal
@@ -102,8 +102,6 @@ function M.open(mouse)
 	local items = M.default
 	if mouse then
 		vim.cmd.exec('"normal! \\<RightMouse>"') -- đặt con trỏ chỗ bấm như chuột phải gốc
-		local buf = vim.api.nvim_win_get_buf(vim.fn.getmousepos().winid)
-		items = vim.bo[buf].filetype == "NvimTree" and "nvimtree" or items
 	end
 	require("menu").open(items, { mouse = mouse, border = false })
 end

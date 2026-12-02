@@ -35,9 +35,6 @@ end
 -- Chữ tự do (tên file, branch, tiêu đề list...) chèn vào 'statusline' / 'winbar': "%" phải nhân đôi.
 function M.stl_escape(s) return (s:gsub("%%", "%%%%")) end
 
--- Gói Mason đã cài (adapter DAP, bundle jdtls...): <MASON>/<tên gói>/...
-M.MASON = vim.fn.stdpath("data") .. "/mason/packages"
-
 -- Ký hiệu + hậu tố group màu theo vim.diagnostic.severity (ERROR = 1 ... HINT = 4).
 -- Dùng chung: diagnostic (sign, virtual text, float), picker, statusline.
 M.SEV = { "E", "W", "I", "H" }
@@ -93,8 +90,28 @@ M.ICONS = {
 	loclist = "\u{eb84}", -- nf-cod-list_flat
 	pick = "\u{ea6d}", -- nf-cod-search
 	terminal = "\u{ea85}", -- nf-cod-terminal
-	explorer = "\u{f0645}", -- nf-md-file_tree (nvim-tree)
 }
+
+-- Màu tên file theo loại, cùng ý với yazi / dircolors (scripts/themes.lua): ảnh yellow, audio/video purple, nén red,
+-- tài liệu (pdf…) cyan. Group UserFile* ở lua/theme/highlights.lua. Dùng ở oil. Không khớp => nil.
+local file_kinds
+function M.file_kind_hl(name)
+	if not file_kinds then
+		file_kinds = {}
+		for kind, exts in pairs({
+			Image = "png jpg jpeg gif webp svg bmp ico avif tiff heic",
+			Media = "mp4 mkv webm mov avi mp3 flac ogg opus wav m4a aac",
+			Archive = "tar tgz gz xz zst bz2 lz4 7z zip rar deb rpm jar apk iso",
+			Doc = "pdf doc docx odt rtf epub",
+		}) do
+			for ext in exts:gmatch("%S+") do
+				file_kinds[ext] = "UserFile" .. kind
+			end
+		end
+	end
+	local ext = name:match("%.([^.]+)$")
+	return ext and file_kinds[ext:lower()]
+end
 
 -- Hai đầu "viên" (khối đặc █ => mép vuông) cho kiểu góc vuông chung với tmux/waybar/yazi:
 --   left = đầu trái (khối nằm bên phải glyph) · right = đầu phải (khối nằm bên trái glyph). Glyph tô màu = nền khối,

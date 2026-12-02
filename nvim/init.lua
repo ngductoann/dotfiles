@@ -15,7 +15,7 @@ vim.loader.enable() -- cache bytecode Lua, giảm thời gian require
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
--- Tắt plugin runtime không dùng (thư mục do nvim-tree lo)
+-- Tắt plugin runtime không dùng (thư mục do oil lo)
 for _, p in ipairs({
 	"gzip",
 	"tarPlugin",
@@ -57,13 +57,13 @@ end
 -- Thêm plugin mới: tạo file rồi thêm tên vào đây.
 -- Lazy-load (event / ft / cmd / keys): require("config.lazy").add(...) thay cho vim.pack.add (xem config/lazy.lua).
 local plugins = {
-	-- UI: icon, theme + statusline + tabufline + nvdash (NvChad/ui), notify / indent / picker (snacks.nvim), which-key thu gọn (mini.clue), nvim-tree,
+	-- UI: icon, theme + statusline + tabufline + nvdash (NvChad/ui), notify / indent / picker (snacks.nvim), which-key thu gọn (mini.clue), oil (file explorer, sửa thư mục như buffer),
 	-- menu chuột phải + chọn màu (nvzone/menu, minty: volt của NvChad)
 	"mini-icons",
 	"nvchad",
 	"snacks",
 	"mini-clue",
-	"nvim-tree",
+	"oil",
 	"menu",
 	-- Editor
 	"mini-pairs",
@@ -82,18 +82,19 @@ local plugins = {
 	"treesitter-textobjects",
 	"ts-autotag",
 	"render-markdown",
-	-- Debug / ngôn ngữ riêng (chỉ keymap + autocmd FileType, nạp thật khi dùng)
-	"dap",
+	-- Ngôn ngữ riêng / test (chỉ keymap + autocmd FileType, nạp thật khi dùng)
 	"jdtls",
 	"neotest",
 	-- Task runner (build / run / test theo ngôn ngữ, nạp khi bấm <leader>o…)
 	"overseer",
+	-- Mason: chỉ thêm bin vào PATH, nạp thật khi gõ :Mason / :MasonInstallAll / :MasonUpdateAll
+	"mason",
 }
 -- LSP / completion / format / lint: chỉ cần khi có file => nạp ở file đầu tiên, hoặc khi vào
 -- buffer thường (:enew) sau startup. Mở nvim trống / nvdash nhanh gấp đôi (~18ms thay vì ~38ms).
 -- BufReadPre: kịp FileType của buffer đó. Không dùng InsertEnter: blink nạp giữa event thì
 -- lượt gõ đầu không có gợi ý. (Indent guide: snacks tự nạp ở BufReadPost đầu tiên.)
-local file_plugins = { "mason", "lazydev", "blink", "navic", "lspconfig", "copilot", "conform" }
+local file_plugins = { "lazydev", "blink", "navic", "lspconfig", "copilot", "conform" }
 
 local function load(list, prefix)
 	prefix = prefix or "plugins."

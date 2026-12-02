@@ -9,7 +9,7 @@ o.relativenumber = true
 o.cursorline = true
 -- Như LazyVim: thanh nền ngang (CursorLine) + số dòng hiện tại cùng màu khối mode (config/autocmds.lua)
 o.cursorlineopt = "both"
-o.signcolumn = "yes" -- luôn hiện (không xô chữ); diagnostic/DAP/test dùng chung một cột theo priority
+o.signcolumn = "yes" -- luôn hiện (không xô chữ); diagnostic/test dùng chung một cột theo priority
 o.laststatus = 3
 o.cmdheight = 0 -- statusline nằm ở dòng cuối cùng
 o.showmode = false

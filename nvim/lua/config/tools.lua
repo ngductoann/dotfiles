@@ -34,13 +34,7 @@ M.servers = {
 -- Package mason khác (không bật qua vim.lsp.enable)
 M.packages = {
 	"jdtls", -- client do nvim-jdtls quản lý (plugins/jdtls.lua)
-	-- DAP
-	"delve",
-	"debugpy",
-	"js-debug-adapter",
-	"codelldb",
-	"java-debug-adapter",
-	"java-test",
+	"copilot-language-server", -- bật/tắt bằng <leader>ue (plugins/copilot.lua)
 	-- Lint / format
 	"golangci-lint", -- binary cho golangci_lint_ls
 	"shellcheck",

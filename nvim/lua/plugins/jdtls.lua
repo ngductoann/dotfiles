@@ -13,20 +13,6 @@ local root_markers = {
 	{ "pom.xml", "build.gradle", "build.gradle.kts" },
 }
 
--- Bundle debug/test (mason: java-debug-adapter, java-test). Thiếu thì jdtls vẫn chạy, chỉ không debug.
-local mason_pkg = util.MASON
-local function bundles()
-	local out = vim.fn.glob(mason_pkg .. "/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar", true, true)
-	-- 2 jar này không phải plugin của jdtls (README nvim-jdtls)
-	local skip = { ["com.microsoft.java.test.runner-jar-with-dependencies.jar"] = true, ["jacocoagent.jar"] = true }
-	for _, jar in ipairs(vim.fn.glob(mason_pkg .. "/java-test/extension/server/*.jar", true, true)) do
-		if not skip[vim.fn.fnamemodify(jar, ":t")] then
-			out[#out + 1] = jar
-		end
-	end
-	return out
-end
-
 -- vim.uri_from_fname: deprecated từ 0.13 (đổi tên thành vim.uri.from_fname), 0.12 chưa có tên mới.
 -- Tra lúc gọi: chạm vim.uri lúc khởi động sẽ nạp module dù chưa mở file Java.
 local function from_fname(path) return (vim.uri and vim.uri.from_fname or vim.uri_from_fname)(path) end
@@ -74,14 +60,13 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 		set_keymaps()
 		if vim.fn.executable("jdtls") == 0 then
-			Snacks.notify.warn("Chưa cài xong (mason đang cài, mở lại file sau)", { title = "jdtls", once = true })
+			Snacks.notify.warn("Chưa cài jdtls (:MasonInstallAll rồi mở lại file)", { title = "jdtls", once = true })
 			return
 		end
 		vim.cmd.packadd("nvim-jdtls")
 		local root = vim.fs.root(ev.buf, root_markers) or vim.fn.getcwd()
 		-- Mỗi project 1 workspace riêng (jdtls lưu index ở đây)
 		local workspace = vim.fn.stdpath("cache") .. "/jdtls/" .. vim.fn.fnamemodify(root, ":p:h"):gsub("[/\\:]", "_")
-		local b = bundles()
 		-- Style format của project (Eclipse formatter XML) nếu có; .settings/org.eclipse.jdt.core.prefs
 		-- thì jdtls tự đọc. Autoformat khi lưu chỉ bật khi có 1 trong 2 (plugins/conform.lua)
 		local fmt = root .. "/eclipse-formatter.xml"
@@ -92,19 +77,7 @@ vim.api.nvim_create_autocmd("FileType", {
 			settings = settings,
 			-- start_or_attach không đọc vim.lsp.config("*") => tự lấy capabilities của blink
 			capabilities = require("blink.cmp").get_lsp_capabilities(),
-			init_options = { bundles = b },
 			handlers = { ["language/status"] = status_handler },
-			on_attach = function(_, buf)
-				local jdtls = require("jdtls")
-				local function m(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc }) end
-				if #b > 0 then
-					-- Đăng ký adapter "java" + tự dò main class cho <leader>dc (plugins/dap.lua)
-					vim.cmd.packadd("nvim-dap")
-					jdtls.setup_dap({ hotcodereplace = "auto" })
-					m("n", "<leader>dm", jdtls.test_nearest_method, "Debug test method")
-					m("n", "<leader>dM", jdtls.test_class, "Debug test class")
-				end
-			end,
 		})
 	end,
 })

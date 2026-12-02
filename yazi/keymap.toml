@@ -11,7 +11,7 @@ prepend_keymap = [
 	# Shell ngay tại thư mục đang xem, thoát shell là quay lại yazi
 	{ on = "!", run = 'shell "$SHELL" --block', desc = "Open $SHELL here" },
 
-	# Mở thư mục đang xem trong nvim (oil.nvim hiện danh sách file)
+	# Mở thư mục đang xem trong nvim (oil hiện danh sách file)
 	{ on = "E", run = 'shell "${EDITOR:-nvim} ." --block', desc = "Open cwd in $EDITOR" },
 
 	# l trên file = mở luôn (mặc định l chỉ vào thư mục) · plugin ở plugins/smart-enter.yazi

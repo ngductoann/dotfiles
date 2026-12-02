@@ -28,7 +28,7 @@ map("n", "<leader>/", pick_root("grep"), { desc = "Grep (root)" })
 map("n", "<leader>:", pick("command_history"), { desc = "Command history" })
 map("n", "<leader>n", pick("notifications"), { desc = "Notification history" })
 
--- Explorer: nvim-tree (<leader>e / <C-n>, plugins/nvim-tree.lua)
+-- Explorer: oil (<leader>e / -, plugins/oil.lua)
 
 -- Find
 map("n", "<leader>fb", pick("buffers"), { desc = "Buffers" })

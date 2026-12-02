@@ -51,7 +51,7 @@ Một nguồn màu cho cả nvim và rice: theme [base46](https://github.com/NvC
 [NvChad/ui](https://github.com/NvChad/ui) (~98 theme: catppuccin, gruvbox, tokyonight, everforest, kanagawa, nightfox,
 rosepine, onedark…), chọn ở `nvim/lua/chadrc.lua` (`base46.theme`).
 
-- nvim: NvChad/ui cấp highlight (base46 + integration cho blink, gitsigns, nvim-tree, snacks, dap, neotest…),
+- nvim: NvChad/ui cấp highlight (base46 + integration cho blink, gitsigns, snacks, dap, neotest…),
   statusline, tabufline (nút toggle đổi bản tối ↔ sáng của theme, đổi luôn cả rice), nvdash (màn hình khởi động),
   theme picker (`<leader>th`), colorify (ô màu hex / LSP), cheatsheet (`<leader>?`), menu chuột phải / `<leader>m`
   (nvzone/menu: mục = phím thật của config) + chọn màu minty (`:Huefy`, `:Shades`). Snacks lo picker (kiểu telescope

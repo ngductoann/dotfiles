@@ -1,6 +1,6 @@
 -- Group RIÊNG của config (không có trong Neovim, plugin hay base46): chip diagnostic/notify, số dòng +
 -- con trỏ theo mode, winbar, fold. theme.apply() đặt chúng lên trên highlight base46 mỗi lần nạp theme.
--- Group chuẩn của Neovim/plugin (Normal, Pmenu, DiagnosticSign*, BlinkCmp*, NvimTree*…) KHÔNG đặt ở đây: của base46.
+-- Group chuẩn của Neovim/plugin (Normal, Pmenu, DiagnosticSign*, BlinkCmp*, Snacks*…) KHÔNG đặt ở đây: của base46.
 -- Chỉ dùng tên màu đã giải (`c`: lua/theme/init.lua), không ghi hex. Giá trị: bảng của nvim_set_hl, hoặc chuỗi = link.
 local M = {}
 local theme = require("theme")
@@ -102,6 +102,12 @@ local function custom(c)
 		g["NvDashIcon" .. name] = { fg = color }
 		g["NvDashKey" .. name] = chip(color)
 	end
+
+	-- Tên file theo loại trong oil (util.file_kind_hl, plugins/oil.lua), như yazi / dircolors
+	g.UserFileImage = { fg = c.yellow }
+	g.UserFileMedia = { fg = c.purple }
+	g.UserFileArchive = { fg = c.red }
+	g.UserFileDoc = { fg = c.cyan }
 
 	-- Fold đóng (config/ui.lua foldtext): chip số dòng cuối dòng
 	g.UserFoldCount = { fg = c.fg_muted, bg = blend(c.fg_muted, c.bg, 0.15), italic = true }

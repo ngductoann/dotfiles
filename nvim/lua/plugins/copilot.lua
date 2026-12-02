@@ -8,7 +8,7 @@ Snacks.toggle({
 	get = function() return vim.lsp.is_enabled("copilot") end,
 	set = function(state)
 		if state and vim.fn.executable("copilot-language-server") == 0 then
-			error("Chưa cài copilot-language-server (:MasonInstall copilot-language-server)", 0)
+			error("Chưa cài copilot-language-server (:MasonInstallAll)", 0)
 		end
 		vim.lsp.enable("copilot", state)
 		vim.lsp.inline_completion.enable(state)

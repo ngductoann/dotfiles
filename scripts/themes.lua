@@ -501,7 +501,7 @@ chord   = { fg = "${blue}" }
 action  = { fg = "${light_grey}" }
 hovered = { fg = "${black}", bg = "${pmenu_bg}", bold = true }
 
-# Màu tên file: cùng ý với dircolors (thư mục = folder_bg như nvim-tree, chạy được green, ảnh yellow, media purple, nén red)
+# Màu tên file: cùng ý với dircolors (thư mục = folder_bg như oil, chạy được green, ảnh yellow, media purple, nén red)
 [filetype]
 rules = [
 	{ mime = "**/image/*", fg = "${yellow}" },

@@ -82,7 +82,7 @@ chord   = { fg = "#7FB4CA" }
 action  = { fg = "#5c5c65" }
 hovered = { fg = "#1F1F28", bg = "#a48ec7", bold = true }
 
-# Màu tên file: cùng ý với dircolors (thư mục = folder_bg như nvim-tree, chạy được green, ảnh yellow, media purple, nén red)
+# Màu tên file: cùng ý với dircolors (thư mục = folder_bg như oil, chạy được green, ảnh yellow, media purple, nén red)
 [filetype]
 rules = [
 	{ mime = "**/image/*", fg = "#FF9E3B" },
