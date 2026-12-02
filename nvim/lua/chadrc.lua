@@ -16,7 +16,7 @@ local function ghostty_transparent()
 end
 
 M.base46 = {
-	theme = "kanagawa",
+	theme = "gruvbox",
 	transparency = ghostty_transparent(),
 	-- Integration ngoài danh sách mặc định của base46 (blink, defaults, devicons, git, lsp, mason, nvimtree,
 	-- statusline, syntax, treesitter, tbline…): plugin đang dùng
@@ -31,7 +31,17 @@ M.base46 = {
 		SnacksIndent = { fg = "line" },
 		SnacksIndentScope = { fg = "grey" },
 		SnacksIndentChunk = { fg = "grey" },
+		-- snacks.input (rename, vim.ui.input…) = ô prompt telescope borderless (TelescopePrompt* của base46): khối
+		-- black2, tiêu đề chip đỏ, icon prompt đỏ
+		SnacksInputNormal = { fg = "white", bg = "black2" },
+		SnacksInputBorder = { fg = "black2", bg = "black2" },
+		SnacksInputTitle = { fg = "black", bg = "red", bold = true },
+		SnacksInputIcon = { fg = "red", bg = "black2" },
+		-- Lịch sử thông báo / nháp (snacks) = float NvChad: nền darker_black, tiêu đề chip như picker
+		SnacksScratchTitle = { fg = "black", bg = "green", bold = true },
+		SnacksScratchFooter = { fg = "light_grey", bg = "darker_black" },
 	},
+	-- theme_toggle (nút toggle trên tabufline, đổi bản tối/sáng): plugins/nvchad.lua tự đặt theo theme đang dùng
 }
 
 -- ─── Statusline / tabufline ────────────────────────────────────────────────────

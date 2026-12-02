@@ -1,8 +1,8 @@
 -- Màu dùng chung cho nvim và rice, nguồn duy nhất = theme base46 (NvChad/base46) đang chọn ở lua/chadrc.lua.
 --
 --   base46 (plugins/nvchad.lua)   highlight của nvim: theme + integration (compile ra stdpath("data")/base46/)
---   lua/theme/init.lua            base_30/base_16 của theme base46 => "Tên chung" (bg, fg, red, ansi0–15…) + vai trò
---                                 (M.roles: accent, bar_accent, mode_*…) cho group riêng của config và app khác
+--   lua/theme/init.lua            base_30/base_16 của theme base46 => "Tên chung" (bg, fg, ansi0–15, mode_*…) + mọi
+--                                 tên base_30 (black2, lightbg, statusline_bg…) cho group riêng của config và rice
 --   lua/theme/highlights.lua      group RIÊNG của config (chip diagnostic/notify, icon blink, số dòng theo mode…),
 --                                 đặt sau base46 mỗi lần nạp theme (User NvThemeReload)
 --
@@ -62,83 +62,17 @@ function M.readable(fg, bgs, ratio, toward)
 	return M.blend(toward, fg, hi)
 end
 
+-- Vai trò tự tính (không có sẵn trong base46). Màu UI của rice dùng thẳng tên base_30 ở generic() bên dưới, đúng
+-- chỗ NvChad dùng màu đó (comment trong template của scripts/themes.lua ghi tên group NvChad tương ứng).
 M.roles = {
-	-- UI
-	accent = "blue",
-	-- Thiết kế chung mọi app (nvim, tmux, sway, waybar, yazi, fuzzel, dunst, fzf, lazygit, btop, GTK):
-	--   popup/float KHÔNG viền nét: tự tách khỏi nền bằng bg_float (pha 8% chữ vào nền), viền nếu bắt buộc phải có = border (mờ)
-	--   mục chọn trong danh sách = bg_selected: xám trung tính sáng hơn nền float, chữ đậm (không pha màu nhấn)
-	--   màu nhấn trên UI (ký tự khớp, prompt, tab/workspace hiện tại, tiêu đề) = bar_accent, không phải accent:
-	--   accent cùng tông đỏ với error => trông như báo lỗi và chói
-	border = "fg_faint",
-	-- Viền cửa sổ focus của sway / pane tmux: bar_accent dịu về phía nền, 2px màu nhấn thuần quá gắt trên nền tối
-	border_active = function(c) return M.blend(c.bar_accent, c.bg, 0.6) end,
-	cursearch = "orange", -- nền chip kết quả tìm hiện tại (CurSearch/IncSearch)
-	-- Thanh trạng thái (nvim statusline/winbar, tmux, waybar, yazi): kiểu "viên thuốc" bo tròn, 3 cấp nhấn
-	--   khối đặc (màu mode, chữ nền): mode / session / host / vị trí, và cảnh báo (REC, SYNC, urgent)
-	--   khối nhạt (bar_soft, chữ bar_soft_fg): mục đang chọn (tab tmux, workspace, file winbar, tab yazi)
-	--   còn lại chữ trung tính thẳng trên nền: icon bar_icon (mờ) + giá trị bar_label, tên file / đồng hồ = bar_title đậm
-	bar_label = "fg_secondary",
-	bar_title = "fg_emphasis",
-	-- Màu nhấn của thanh trạng thái: accent, trừ khi accent cùng tông với error (accent đỏ => trông như đang báo
-	-- lỗi) thì lấy màu nhấn khác đầu tiên đủ xa error (M.hue_distance)
-	bar_accent = function(c)
-		for _, key in ipairs({ "accent", "yellow", "blue", "green", "purple" }) do
-			if M.hue_distance(c[key], c.error) >= 0.6 then
-				return c[key]
-			end
-		end
-		return c.accent
-	end,
-	bar_icon = function(c) return M.blend(c.bar_label, c.bg, 0.62) end, -- icon trước giá trị: bar_label dịu về nền
-	-- Viên thuốc nhạt của mục đang chọn: bar_accent pha vào nền, chữ bar_accent kéo cho đủ tương phản (bản light: tối đi)
-	bar_soft = function(c) return M.blend(c.bar_accent, c.bg, 0.2) end,
-	bar_soft_fg = function(c) return M.readable(c.bar_accent, { c.bar_soft }, 4.5, c.fg_emphasis) end,
+	-- Nền split file không focus (highlights.lua M.inactive): pha nhẹ chữ vào nền
 	bg_inactive = function(c) return M.blend(c.fg, c.bg, 0.03) end,
-	bg_float = function(c) return M.blend(c.fg, c.bg, 0.08) end,
-	bg_line = function(c) return M.blend(c.fg, c.bg, 0.08) end,
-	bg_selected = function(c) return M.blend(c.fg, c.bg_float, 0.12) end,
-	bg_selection = function(c) return M.blend(c.mode_visual, c.bg, 0.3) end,
-	bg_search_match = function(c) return M.tint(c.cursearch, c.bg, 0.2) end,
-	bg_search_current = function(c) return M.blend(c.cursearch, c.bg, 0.31) end,
-	fg_search_current = "fg_emphasis", -- chữ trên bg_search_current
-
-	-- Trạng thái: diagnostic, thông báo
-	error = "red",
-	warn = "orange",
-	info = "blue",
-	hint = "purple",
-	-- Git / diff / buffer đã sửa
-	added = "green",
-	changed = "blue",
-	removed = "red",
-
-	-- Màu mode cho statusline, con trỏ, số dòng và trạng thái tmux tương ứng.
-	mode_normal = "accent",
-	mode_insert = "blue",
-	mode_visual = "purple",
-	mode_replace = "red",
-	mode_command = "fg_emphasis",
-	mode_other = "hint",
-
-	-- 16 màu ANSI: 0–7 thường, 8–15 sáng (base46 ghi đè bằng bảng TERM bên dưới)
-	ansi0 = "bg",
-	ansi1 = "red",
-	ansi2 = "green",
-	ansi3 = "yellow",
-	ansi4 = "blue",
-	ansi5 = "purple",
-	ansi6 = "cyan",
-	ansi7 = "fg",
-	ansi8 = "gray",
-	ansi9 = "red",
-	ansi10 = "green",
-	ansi11 = "yellow",
-	ansi12 = "blue",
-	ansi13 = "purple",
-	ansi14 = "cyan",
-	ansi15 = "fg_emphasis",
+	-- Chữ thông tin trên thanh trạng thái = St_gitIcons của statusline NvChad (light_grey sáng thêm 8)
+	stl_info = function(c) return M.lighten(c.light_grey, 8) end,
 }
+
+-- Đổi độ sáng hex theo % (âm = tối đi) như base46.colors.change_hex_lightness (NvChad dùng cho St_gitIcons...)
+function M.lighten(hex, percent) return require("base46.colors").change_hex_lightness(hex, percent) end
 
 -- Giải tham chiếu: mỗi khoá thành hex. Báo lỗi khi thiếu màu, tham chiếu vòng hoặc giá trị không phải hex.
 local function resolve(spec, palette)
@@ -173,60 +107,6 @@ local function resolve(spec, palette)
 	end
 	return c
 end
-
-local function lin_to_srgb(x)
-	x = math.max(0, math.min(1, x))
-	return x <= 0.0031308 and x * 12.92 or 1.055 * x ^ (1 / 2.4) - 0.055
-end
-local function cbrt(x) return x < 0 and -((-x) ^ (1 / 3)) or x ^ (1 / 3) end
-
-local function to_oklch(hex)
-	local function ch(i) return srgb_to_lin(tonumber(hex:sub(i, i + 1), 16) / 255) end
-	local r, g, b = ch(2), ch(4), ch(6)
-	local l = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
-	local m = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
-	local s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
-	local L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s
-	local A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
-	local B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
-	return L, math.sqrt(A * A + B * B), math.atan2(B, A)
-end
-
-local function from_oklch(L, C, h)
-	local A, B = C * math.cos(h), C * math.sin(h)
-	local l = (L + 0.3963377774 * A + 0.2158037573 * B) ^ 3
-	local m = (L - 0.1055613458 * A - 0.0638541728 * B) ^ 3
-	local s = (L - 0.0894841775 * A - 1.2914855480 * B) ^ 3
-	local r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s
-	local g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s
-	local b = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
-	return ("#%02x%02x%02x"):format(
-		math.floor(lin_to_srgb(r) * 255 + 0.5),
-		math.floor(lin_to_srgb(g) * 255 + 0.5),
-		math.floor(lin_to_srgb(b) * 255 + 0.5)
-	)
-end
-
--- Nền nhuộm: tông của `color` phủ lên nền `bg` với mức `s` (0–1), tính trong OKLCH: độ sáng lệch khỏi nền và chroma
---   tăng theo s, hue giữ nguyên. Dùng cho nền tìm kiếm/diff/chip thay cho blend: pha sRGB một màu chữ (tối, bản
---   light) vào nền sáng chỉ ra xám đục, và trên nền có tông thì xanh lá thành nâu
-function M.tint(color, bg, s)
-	local Lb = to_oklch(bg)
-	local _, C, h = to_oklch(color)
-	local dL = Lb < 0.5 and 0.6 or -0.3
-	return from_oklch(Lb + dL * s, math.min(C, 0.13) * s * 2.2, h)
-end
-
--- Khoảng cách tông màu (radian 0–π, hue OKLCH) giữa hai hex
-function M.hue_distance(a, b)
-	local _, _, ha = to_oklch(a)
-	local _, _, hb = to_oklch(b)
-	local d = math.abs(ha - hb) % (2 * math.pi)
-	return math.min(d, 2 * math.pi - d)
-end
-
--- Nền tối hơn chữ (bản dark), xét trên màu đã giải
-function M.is_dark(c) return to_oklch(c.bg) < to_oklch(c.fg) end
 
 -- ─── base46 ────────────────────────────────────────────────────────────────────
 -- 16 màu ANSI = base46/term.lua (vim.g.terminal_color_* của nvim) => terminal, :terminal, tmux cùng một bảng
@@ -287,11 +167,25 @@ function M.list()
 	return names
 end
 
--- "Tên chung" từ base_30/base_16, cùng chỗ NvChad dùng màu đó (base46/integrations/defaults, statusline, lsp, git)
--- => rice trông như nvim: float = NormalFloat, selection = Visual, mode = St_*Mode của statusline…
+-- Tên màu cho group riêng của config và template rice (scripts/themes.lua):
+--   mọi khoá base_30 (black, darker_black, black2, one_bg…one_bg3, grey, light_grey, lightbg, statusline_bg,
+--   nord_blue, dark_purple, pmenu_bg…) và base_16 (base00…base0F) giữ nguyên tên => template ghi đúng màu NvChad dùng
+--   + "tên chung" bên dưới, cùng chỗ NvChad dùng màu đó (base46/integrations/defaults, statusline, lsp, git)
 local function generic(t)
 	local b, s = t.base_30, t.base_16
-	local spec = {
+	local spec = {}
+	for _, tb in ipairs({ s, b }) do
+		for key, value in pairs(tb) do
+			if type(value) == "string" and value:find("^#%x%x%x%x%x%x$") then
+				spec[key] = value
+			end
+		end
+	end
+	-- Khoá base_30 vài theme thiếu (catppuccin-latte: vibrant_green)
+	for key, fallback in pairs({ vibrant_green = "green", teal = "cyan", pink = "red", baby_pink = "pink", sun = "yellow" }) do
+		spec[key] = spec[key] or fallback
+	end
+	return vim.tbl_extend("force", spec, {
 		background = t.type == "light" and "light" or "dark",
 		bg = b.black, -- Normal (= base00)
 		fg = s.base05, -- Normal
@@ -301,24 +195,13 @@ local function generic(t)
 		fg_muted = function(c) return M.readable(b.light_grey, { c.bg, c.bg_float }, 3, c.fg) end,
 		fg_faint = b.grey, -- LineNr
 		gray = b.grey_fg, -- Comment
-		bg_raised = b.one_bg, -- Pmenu
-		bg_line = b.black2, -- CursorLine
 		bg_float = b.darker_black, -- NormalFloat
-		bg_selected = b.one_bg2,
 		bg_selection = s.base02, -- Visual
-		red = b.red,
-		orange = b.orange,
-		yellow = b.yellow,
-		green = b.green,
-		cyan = b.cyan,
-		blue = b.blue,
-		purple = b.purple,
-		teal = b.teal or b.cyan,
-		pink = b.pink or b.red,
-		-- IncSearch = nền base09 chữ base01
-		cursearch = s.base09,
-		bg_search_current = s.base09,
-		fg_search_current = s.base01,
+		-- Search = chữ base01 nền base0A · IncSearch/CurSearch = chữ base01 nền base09
+		search_fg = s.base01,
+		search_bg = s.base0A,
+		cursearch_fg = s.base01,
+		cursearch_bg = s.base09,
 		-- base46/integrations/lsp.lua, git.lua
 		error = b.red,
 		warn = b.yellow,
@@ -327,24 +210,28 @@ local function generic(t)
 		added = b.green,
 		changed = b.yellow,
 		removed = b.red,
-		-- St_*Mode của statusline NvChad (số dòng, con trỏ, khối session tmux cùng màu)
+		-- St_*Mode của statusline NvChad (số dòng, con trỏ, khối mode của tmux/waybar/yazi cùng màu)
 		mode_normal = b.nord_blue,
 		mode_insert = b.dark_purple,
 		mode_visual = b.cyan,
 		mode_replace = b.orange,
 		mode_command = b.green,
-		mode_other = b.teal or b.cyan,
-	}
-	for i, key in ipairs(TERM) do
-		spec["ansi" .. (i - 1)] = s[key]
-	end
-	return spec
+		mode_terminal = b.green,
+		mode_nterminal = b.yellow,
+		mode_select = b.blue,
+		mode_confirm = "teal",
+		mode_other = "teal",
+	})
 end
 
 -- Màu đã giải (tên chung + vai trò) của theme `name` (mặc định: theme đang chọn) và "dark" | "light"
 function M.colors(name)
 	name = name or M.current()
-	local spec = vim.tbl_extend("force", M.roles, generic(M.base46(name)))
+	local t = M.base46(name)
+	local spec = vim.tbl_extend("force", M.roles, generic(t))
+	for i, key in ipairs(TERM) do
+		spec["ansi" .. (i - 1)] = t.base_16[key]
+	end
 	local background = spec.background
 	spec.background = nil
 	return resolve(spec, name), background

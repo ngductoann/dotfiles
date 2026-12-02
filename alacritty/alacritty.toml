@@ -1,5 +1,5 @@
 [general]
-import = ["~/.config/alacritty/themes/kanagawa.toml"]
+import = ["~/.config/alacritty/themes/gruvbox.toml"]
 
 [env]
 # Giữ xterm-256color: ssh thẳng vào máy không có terminfo "alacritty" vẫn chạy.

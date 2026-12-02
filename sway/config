@@ -1,7 +1,7 @@
 # sway config · https://github.com/swaywm/sway/wiki · man 5 sway
 # Màu (client.*, nền desktop): sway/themes/<tên>.conf sinh bởi scripts/themes.lua (đổi theme: scripts/link-dotfiles.sh <tên>).
 # Màn hình khoá: swaylock/config (cũng sinh theo theme) + sway/lock.sh (ảnh nền mờ).
-include ~/.config/sway/themes/kanagawa.conf
+include ~/.config/sway/themes/gruvbox.conf
 # Debian: 50-systemd-user.conf đẩy WAYLAND_DISPLAY/SWAYSOCK… vào systemd/D-Bus (portal, dunst, app mở qua D-Bus cần)
 include /etc/sway/config.d/*
 
@@ -37,9 +37,10 @@ input type:touchpad {
 seat seat0 hide_cursor when-typing enable
 
 # ── Giao diện ────────────────────────────────────────────────────────────────
-# Chung với waybar/tmux/yazi: phẳng, viền mảnh chỉ để biết cửa sổ focus = border_active (bar_accent dịu, màu: client.* trong theme);
-# tiêu đề (tab/stacked, floating) focus = viên nhạt như tab tmux => chỉ có glyph app + tên, không ngoặc.
-# Gaps luôn bật (cả khi chỉ 1 cửa sổ) => lộ ảnh nền quanh cửa sổ; waybar nổi cách mép đúng 8px nên thẳng hàng mép cửa sổ.
+# Kiểu NvChad chung với waybar/tmux/yazi (màu: client.* trong theme): phẳng, góc vuông, viền mảnh chỉ để biết cửa sổ
+# focus = FloatBorder (blue), cửa sổ khác = WinSeparator (line); tiêu đề (tab/stacked, floating) như buffer của
+# tabufline: focus = nền editor chữ white, khác = nền black2 chữ light_grey => chỉ có glyph app + tên, không ngoặc.
+# Gaps luôn bật (cả khi chỉ 1 cửa sổ) => lộ ảnh nền quanh cửa sổ; waybar = statusline trải hết đáy màn hình.
 default_border pixel 2
 default_floating_border normal 2
 hide_edge_borders smart

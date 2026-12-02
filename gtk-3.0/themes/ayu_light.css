@@ -7,10 +7,10 @@
 @define-color t_sel_fg #26292f;
 @define-color t_selection #eeeeee;
 @define-color t_fg #5C6166;
-@define-color t_muted #8b8d8f;
+@define-color t_muted #a0a0a0;
 @define-color t_faint #cdcdcd;
 @define-color t_accent #399EE6;
-@define-color t_border #ebebeb;
-@define-color t_focus #86c3ee;
+@define-color t_border #e1e1e1;
+@define-color t_focus #399EE6;
 @define-color t_error #E65050;
 @define-color t_warn #E6BA7E;

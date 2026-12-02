@@ -6,18 +6,18 @@ gui:
   showBottomLine: false
   # theme:begin
   theme:
-    activeBorderColor: ["#597889", bold]
-    inactiveBorderColor: ["#272730"]
-    searchingActiveBorderColor: ["#FF9E3B", bold]
-    optionsTextColor: ["#7FB4CA"]
-    selectedLineBgColor: ["#2f2f38"]
-    inactiveViewSelectedLineBgColor: ["#25252e"]
-    cherryPickedCommitFgColor: ["#7FB4CA"]
-    cherryPickedCommitBgColor: ["#272730"]
-    markedBaseCommitFgColor: ["#7FB4CA"]
-    markedBaseCommitBgColor: ["#272730"]
-    unstagedChangesColor: ["#d8616b"]
-    defaultFgColor: ["#c8c3a6"]
+    activeBorderColor: ["#458588", bold]
+    inactiveBorderColor: ["#444444"]
+    searchingActiveBorderColor: ["#d79921", bold]
+    optionsTextColor: ["#458588"]
+    selectedLineBgColor: ["#2e2e2e"]
+    inactiveViewSelectedLineBgColor: ["#353535"]
+    cherryPickedCommitFgColor: ["#458588"]
+    cherryPickedCommitBgColor: ["#353535"]
+    markedBaseCommitFgColor: ["#458588"]
+    markedBaseCommitBgColor: ["#353535"]
+    unstagedChangesColor: ["#fb4934"]
+    defaultFgColor: ["#d5c4a1"]
   # theme:end
 git:
   paging:

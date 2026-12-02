@@ -14,6 +14,10 @@ local root, I, SEV = util.root, util.ICONS, util.SEV_ICON
 --   vạch indent "│" như snacks indent, mũi tên thư mục = icon fold (options.lua), icon thư mục = mini.icons (󰉋)
 --   dòng đầu: tên project (như dashboard), đường dẫn đầy đủ ở statusline
 require("nvim-tree").setup({
+	-- netrw đã tắt ở init.lua => không có augroup FileExplorer để gỡ: hijack_netrw chỉ để lại E216 trong v:errmsg
+	-- (scripts/check.sh báo lỗi). disable_netrw giữ hijack_directories (:e dir => cây).
+	disable_netrw = true,
+	hijack_netrw = false,
 	hijack_cursor = true, -- con trỏ đứng ở tên file, không ở icon
 	sync_root_with_cwd = true,
 	view = {

@@ -2,6 +2,8 @@
 -- Cấu hình ở lua/chadrc.lua; màu dùng chung với rice + group riêng của config ở lua/theme/.
 --   <leader>th  theme picker (đổi theme cho nvim và mọi app: scripts/themes.lua)
 --   ]b / [b  buffer kế / trước theo thứ tự tabufline · <leader>x đóng buffer · <leader>? cheatsheet
+--   nút toggle (cạnh 󰅖) trên tabufline: đổi bản tối ↔ sáng của theme (gruvbox ↔ gruvbox_light…), cả rice
+-- Menu chuột phải / <leader>m + minty (chọn màu): plugins/menu.lua (volt, cùng bộ với theme picker)
 -- Phải nạp trước plugin khác kể cả snacks (thay colorscheme, icon lspkind cho picker) và sau mini-icons (mock
 -- nvim-web-devicons cho stl/tabufline). Snacks chưa setup ở đây => chỉ dùng `Snacks` trong callback.
 vim.g.base46_cache = vim.fn.stdpath("data") .. "/base46/"
@@ -67,6 +69,11 @@ vim.api.nvim_create_autocmd("User", {
 	callback = function()
 		write_key()
 		theme.apply()
+		-- Ex* của volt (menu, minty, theme picker, cheatsheet) chỉ tính một lần lúc require => tính lại theo theme mới
+		if package.loaded["volt.highlights"] then
+			package.loaded["volt.highlights"] = nil
+			require("volt.highlights")
+		end
 		vim.api.nvim_exec_autocmds("ColorScheme", { pattern = theme.current(), modeline = false })
 	end,
 })
@@ -104,6 +111,43 @@ function M.set_transparency(on)
 	require("base46").load_all_highlights()
 end
 
+-- Nút toggle của tabufline (base46.toggle_theme): cặp tối ↔ sáng của theme đang dùng. Theme không có bản sáng/tối
+-- riêng => onedark ↔ one_light như mặc định NvChad. base46 đòi theme hiện tại nằm trong cặp => đặt lại mỗi lần đổi.
+local PAIRS = {
+	ayu_dark = "ayu_light",
+	catppuccin = "catppuccin-latte",
+	["default-dark"] = "default-light",
+	espresso = "espresso-light",
+	everforest = "everforest_light",
+	flexoki = "flexoki-light",
+	github_dark = "github_light",
+	gruvbox = "gruvbox_light",
+	["material-darker"] = "material-lighter",
+	["oceanic-next"] = "oceanic-light",
+	onedark = "one_light",
+	onenord = "onenord_light",
+	penumbra_dark = "penumbra_light",
+	rosepine = "rosepine-dawn",
+	seoul256_dark = "seoul256_light",
+	solarized_dark = "solarized_light",
+	vscode_dark = "vscode_light",
+}
+local back = {} -- theme vừa rời bằng nút toggle => bấm lại về đúng theme đó (kanagawa → one_light → kanagawa)
+local function set_toggle_pair()
+	local cur = theme.current()
+	local other = back[cur] or PAIRS[cur] or vim.iter(PAIRS):find(function(_, light) return light == cur end)
+	if not other then
+		local ok, t = pcall(theme.base46, cur)
+		other = ok and t.type == "light" and "onedark" or "one_light"
+	end
+	local cfg = require("nvconfig").base46
+	cfg.theme_toggle = { cur, other }
+	-- Icon nút như base46.toggle_theme: bản tối (theme đầu của cặp) = toggle_on, bản sáng = toggle_off
+	local ok, t = pcall(theme.base46, cur)
+	vim.g.icon_toggled = ok and t.type == "light"
+	vim.g.toggle_theme_icon = vim.g.icon_toggled and " \u{f204}  " or " \u{f205}  "
+end
+
 -- Theme picker: <CR> như mặc định (ghi chadrc, đóng) + đổi theme cho rice
 function M.picker_mappings(buf)
 	vim.keymap.set({ "i", "n" }, "<cr>", function()
@@ -121,6 +165,30 @@ function M.picker_mappings(buf)
 end
 
 require("nvchad")
+
+-- toggle_theme của base46 chỉ đổi nvim (+ ghi chadrc): bọc lại để đổi luôn cả rice. Nút trên tabufline gọi qua
+-- require("base46").toggle_theme() lúc bấm => thay hàm trong bảng module là đủ.
+do
+	local base46 = require("base46")
+	local toggle = base46.toggle_theme
+	base46.toggle_theme = function()
+		set_toggle_pair()
+		local from = theme.current()
+		toggle()
+		local name = theme.current()
+		back[name] = from
+		set_toggle_pair()
+		M.sync_rice(name)
+	end
+end
+-- modules.lua của tabufline gán icon mặc định lúc nạp => nạp trước rồi mới đặt icon theo bản sáng/tối
+pcall(require, "nvchad.tabufline.modules")
+set_toggle_pair()
+vim.api.nvim_create_autocmd("User", {
+	pattern = "NvThemeReload",
+	group = vim.api.nvim_create_augroup("user_nvchad_toggle", { clear = true }),
+	callback = set_toggle_pair,
+})
 
 local map = vim.keymap.set
 map("n", "<leader>th", function() require("nvchad.themes").open() end, { desc = "Themes (NvChad)" })

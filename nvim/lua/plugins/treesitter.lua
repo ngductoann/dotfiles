@@ -129,7 +129,10 @@ local function install_missing()
 		return
 	end
 	if vim.fn.executable("tree-sitter") == 0 or vim.fn.executable("cc") == 0 then
-		Snacks.notify.warn("Thiếu tree-sitter CLI hoặc cc, chưa cài parser: " .. table.concat(missing, ", "), { title = "Tree-sitter" })
+		Snacks.notify.warn(
+			"Thiếu tree-sitter CLI hoặc cc, chưa cài parser: " .. table.concat(missing, ", "),
+			{ title = "Tree-sitter" }
+		)
 		return
 	end
 

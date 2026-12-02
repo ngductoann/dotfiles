@@ -73,7 +73,9 @@ local function ensure_installed()
 				done(name, false)
 			else
 				-- Đang cài từ trước (:Mason): vẫn theo dõi qua handle hiện có
-				local function cb(installed) vim.schedule(function() done(name, installed) end) end
+				local function cb(installed)
+					vim.schedule(function() done(name, installed) end)
+				end
 				if pkg:is_installing() then
 					pkg:once("install:success", function() cb(true) end)
 					pkg:once("install:failed", function() cb(false) end)

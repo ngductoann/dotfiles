@@ -1,99 +1,100 @@
-# Sinh từ theme base46 "kanagawa" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+# Sinh từ theme base46 "gruvbox" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
 #:schema https://yazi-rs.github.io/schemas/theme.json
 
 [mgr]
-cwd = { fg = "#7FB4CA", bold = true }
-find_keyword  = { fg = "#2a2a37", bg = "#ffa066", bold = true }
-find_position = { fg = "#FF9E3B" }
-symlink_target = { fg = "#6a696e", italic = true }
-marker_copied   = { fg = "#98BB6C", bg = "#98BB6C" }
-marker_cut      = { fg = "#d8616b", bg = "#d8616b" }
-marker_marked   = { fg = "#A3D4D5", bg = "#A3D4D5" }
-marker_selected = { fg = "#FF9E3B", bg = "#FF9E3B" }
+cwd = { fg = "#749689", bold = true }
+find_keyword  = { fg = "#3c3836", bg = "#fe8019", bold = true }
+find_position = { fg = "#d79921" }
+symlink_target = { fg = "#656565", italic = true }
+marker_copied   = { fg = "#b8bb26", bg = "#b8bb26" }
+marker_cut      = { fg = "#fb4934", bg = "#fb4934" }
+marker_marked   = { fg = "#82b3a8", bg = "#82b3a8" }
+marker_selected = { fg = "#d79921", bg = "#d79921" }
 border_symbol = "│"
-border_style  = { fg = "#272730" }
+border_style  = { fg = "#36393a" }
 
 [indicator]
-parent  = { fg = "#c8c3a6", bg = "#25252e" }
-current = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
-preview = { bg = "#25252e" }
+parent  = { fg = "#d5c4a1", bg = "#353535" }
+current = { fg = "#ebdbb2", bg = "#3f3f3f", bold = true }
+preview = { bg = "#353535" }
 padding = { open = " ", close = " " } # giữ thẳng cột với dòng không trỏ
 
 [status]
-perm_sep   = { fg = "#43434c" }
-perm_type  = { fg = "#7FB4CA" }
-perm_read  = { fg = "#FF9E3B" }
-perm_write = { fg = "#d8616b" }
-perm_exec  = { fg = "#98BB6C" }
-progress_label  = { fg = "#c8c3a6", bold = true }
-progress_normal = { fg = "#7FB4CA", bg = "#272730" }
-progress_error  = { fg = "#d8616b", bg = "#272730" }
+overall    = { bg = "#2c2c2c" }
+perm_sep   = { fg = "#4b4b4b" }
+perm_type  = { fg = "#458588" }
+perm_read  = { fg = "#d79921" }
+perm_write = { fg = "#fb4934" }
+perm_exec  = { fg = "#b8bb26" }
+progress_label  = { fg = "#ebdbb2", bold = true }
+progress_normal = { fg = "#458588", bg = "#353535" }
+progress_error  = { fg = "#fb4934", bg = "#353535" }
 
 [which]
-mask            = { bg = "#191922" }
-border          = { fg = "#43434c" }
-cand            = { fg = "#7FB4CA", bold = true }
-rest            = { fg = "#6a696e" }
-desc            = { fg = "#c8c3a6" }
-separator_style = { fg = "#43434c" }
+mask            = { bg = "#232323" }
+border          = { fg = "#458588" }
+cand            = { fg = "#458588", bold = true }
+rest            = { fg = "#656565" }
+desc            = { fg = "#d5c4a1" }
+separator_style = { fg = "#4b4b4b" }
 
 [confirm]
-border  = { fg = "#43434c" }
-title   = { fg = "#7FB4CA", bold = true }
-btn_yes = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
-btn_no  = { fg = "#6a696e" }
+border  = { fg = "#458588" }
+title   = { fg = "#282828", bg = "#fb4934", bold = true }
+btn_yes = { fg = "#282828", bg = "#83a598", bold = true }
+btn_no  = { fg = "#656565" }
 
 [spot]
-border   = { fg = "#43434c" }
-title    = { fg = "#7FB4CA", bold = true }
-tbl_col  = { fg = "#7FB4CA" }
-tbl_cell = { fg = "#DCD7BA", bg = "#2f2f38" }
+border   = { fg = "#458588" }
+title    = { fg = "#282828", bg = "#fb4934", bold = true }
+tbl_col  = { fg = "#458588" }
+tbl_cell = { fg = "#282828", bg = "#83a598" }
 
 [notify]
-title_info  = { fg = "#98BB6C" }
-title_warn  = { fg = "#FF9E3B" }
-title_error = { fg = "#d8616b" }
+title_info  = { fg = "#b8bb26" }
+title_warn  = { fg = "#e78a4e" }
+title_error = { fg = "#fb4934" }
 
 [pick]
-border   = { fg = "#43434c" }
-active   = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
-inactive = { fg = "#c8c3a6" }
+border   = { fg = "#458588" }
+active   = { fg = "#282828", bg = "#83a598", bold = true }
+inactive = { fg = "#d5c4a1" }
 
 [input]
-border   = { fg = "#597889" }
-title    = { fg = "#7FB4CA" }
-value    = { fg = "#c8c3a6" }
-selected = { bg = "#223249" }
+border   = { fg = "#458588" }
+title    = { fg = "#282828", bg = "#fb4934", bold = true }
+value    = { fg = "#ebdbb2" }
+selected = { bg = "#423e3c" }
 
 [cmp]
-border   = { fg = "#43434c" }
-active   = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
-inactive = { fg = "#c8c3a6" }
+border   = { fg = "#458588" }
+active   = { fg = "#282828", bg = "#83a598", bold = true }
+inactive = { fg = "#d5c4a1" }
 
 [tasks]
-border  = { fg = "#43434c" }
-title   = { fg = "#7FB4CA", bold = true }
-hovered = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
+border  = { fg = "#458588" }
+title   = { fg = "#282828", bg = "#fb4934", bold = true }
+hovered = { fg = "#282828", bg = "#83a598", bold = true }
 
 [help]
-border  = { fg = "#43434c" }
-chord   = { fg = "#7FB4CA" }
-action  = { fg = "#6a696e" }
-hovered = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
+border  = { fg = "#458588" }
+chord   = { fg = "#458588" }
+action  = { fg = "#656565" }
+hovered = { fg = "#282828", bg = "#83a598", bold = true }
 
-# Màu tên file: cùng ý với dircolors (thư mục xanh dương, chạy được xanh lá, ảnh vàng, media tím, nén đỏ)
+# Màu tên file: cùng ý với dircolors (thư mục = folder_bg như nvim-tree, chạy được green, ảnh yellow, media purple, nén red)
 [filetype]
 rules = [
-	{ mime = "**/image/*", fg = "#FF9E3B" },
-	{ mime = "**/{audio,video}/*", fg = "#a48ec7" },
-	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#d8616b" },
-	{ mime = "**/application/{pdf,doc,rtf}", fg = "#A3D4D5" },
-	{ mime = "vfs/{absent,stale}", fg = "#43434c" },
-	{ url = "*", is = "orphan", fg = "#d8616b", italic = true },
-	{ url = "*", is = "link", fg = "#A3D4D5" },
-	{ url = "*", is = "exec", fg = "#98BB6C" },
-	{ url = "*", is = "dummy", fg = "#1F1F28", bg = "#d8616b" },
-	{ url = "*/", is = "dummy", fg = "#1F1F28", bg = "#d8616b" },
-	{ url = "*/", fg = "#7FB4CA", bold = true },
-	{ url = "*", fg = "#c8c3a6" },
+	{ mime = "**/image/*", fg = "#d79921" },
+	{ mime = "**/{audio,video}/*", fg = "#b4bbc8" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#fb4934" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#82b3a8" },
+	{ mime = "vfs/{absent,stale}", fg = "#4b4b4b" },
+	{ url = "*", is = "orphan", fg = "#fb4934", italic = true },
+	{ url = "*", is = "link", fg = "#82b3a8" },
+	{ url = "*", is = "exec", fg = "#b8bb26" },
+	{ url = "*", is = "dummy", fg = "#282828", bg = "#fb4934" },
+	{ url = "*/", is = "dummy", fg = "#282828", bg = "#fb4934" },
+	{ url = "*/", fg = "#749689", bold = true },
+	{ url = "*", fg = "#d5c4a1" },
 ]

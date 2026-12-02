@@ -1,13 +1,14 @@
 #!/bin/sh
-# Bật/tắt nền trong suốt cho Ghostty + nvim + waybar (+ tmux, vốn để nền "default" nên tự theo terminal).
+# Bật/tắt nền trong suốt cho Ghostty + nvim + waybar + tmux (= transparency / glassy của base46).
 #   scripts/opacity.sh [toggle|on|off|key]     (mặc định toggle)
 #   key: cho phím Ctrl+Shift+O của sway. Đang ở Ghostty/Alacritty => toggle; app khác => gõ lại Ctrl+Shift+O
 #        bằng wtype (sway bắt phím cho mọi app, Ghostty không cho keybind chạy lệnh nên phải bắt ở sway)
 # Nguồn sự thật: dòng `background-opacity = ...` trong ghostty/config.
 #   Ghostty nạp lại khi nhận SIGUSR2 · nvim mới mở đọc dòng này (nvim/init.lua) · nvim đang mở được báo qua socket.
 #   alacritty/alacritty.toml (opacity) được ghi theo để Alacritty vẫn khớp nếu còn dùng.
-#   waybar: đổi nền các "đảo" (dòng `background-color: … /* opacity.sh */` trong waybar/style.css) giữa
-#   alpha(@float, 0.9) và @float (reload_style_on_change => tự nạp lại).
+#   waybar: đổi nền thanh (dòng `background-color: … /* opacity.sh */` trong waybar/style.css) giữa
+#   alpha(@statusline_bg, 0.9) và @statusline_bg (reload_style_on_change => tự nạp lại).
+#   tmux: @transparent (nền thanh = nền terminal thay cho TbFill), tmux.conf cũng tự đọc lúc nạp.
 # Gọi từ: sway $mod+o / Ctrl+Shift+O (Ghostty không cho keybind chạy lệnh => bắt phím ở sway)
 set -eu
 
@@ -60,12 +61,18 @@ if [ -f "$ala" ]; then
 	printf '%s\n' "$content" >"$ala"
 fi
 
-# waybar: nền các đảo (dòng có đánh dấu /* opacity.sh */)
+# waybar: nền thanh (dòng có đánh dấu /* opacity.sh */)
 wb="$root/waybar/style.css"
 if [ -f "$wb" ]; then
-	[ "$want" = true ] && bg="alpha(@float, $ON)" || bg="@float"
+	[ "$want" = true ] && bg="alpha(@statusline_bg, $ON)" || bg="@statusline_bg"
 	content=$(sed -E "s|^(\tbackground-color: )[^;]*(; /\* opacity\.sh \*/)\$|\1$bg\2|" "$wb")
 	printf '%s\n' "$content" >"$wb"
+fi
+
+# tmux đang chạy: nền thanh theo @transparent (format ở tmux/themes/<tên>.conf)
+if command -v tmux >/dev/null && tmux info >/dev/null 2>&1; then
+	[ "$want" = true ] && t=1 || t=0
+	tmux set -g @transparent "$t" \; refresh-client -S 2>/dev/null || true
 fi
 
 # nvim đang mở: base46 nạp lại theme với transparency mới (plugins/nvchad.lua)

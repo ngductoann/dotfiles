@@ -1,4 +1,4 @@
-# Sinh từ theme base46 "kanagawa" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+# Sinh từ theme base46 "gruvbox" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
 ignore-empty-password
 show-failed-attempts
 indicator-caps-lock
@@ -7,29 +7,29 @@ indicator-radius=110
 indicator-thickness=8
 font=Maple Mono NF
 font-size=18
-color=1F1F28
+color=282828
 scaling=fill
 line-uses-inside
 separator-color=00000000
-key-hl-color=7FB4CA
-bs-hl-color=FF9E3B
-caps-lock-key-hl-color=FF9E3B
-caps-lock-bs-hl-color=FF9E3B
-inside-color=191922d9
-inside-clear-color=191922d9
-inside-caps-lock-color=191922d9
-inside-ver-color=191922d9
-inside-wrong-color=191922d9
-ring-color=597889
-ring-clear-color=FF9E3B
-ring-caps-lock-color=FF9E3B
-ring-ver-color=7FB4CA
-ring-wrong-color=d8616b
-text-color=c8c3a6
-text-clear-color=FF9E3B
-text-caps-lock-color=FF9E3B
-text-ver-color=7FB4CA
-text-wrong-color=d8616b
+key-hl-color=d3869b
+bs-hl-color=e78a4e
+caps-lock-key-hl-color=d79921
+caps-lock-bs-hl-color=e78a4e
+inside-color=232323d9
+inside-clear-color=232323d9
+inside-caps-lock-color=232323d9
+inside-ver-color=232323d9
+inside-wrong-color=232323d9
+ring-color=83a598
+ring-clear-color=e78a4e
+ring-caps-lock-color=d79921
+ring-ver-color=458588
+ring-wrong-color=fb4934
+text-color=ebdbb2
+text-clear-color=e78a4e
+text-caps-lock-color=d79921
+text-ver-color=458588
+text-wrong-color=fb4934
 layout-bg-color=00000000
 layout-border-color=00000000
-layout-text-color=6a696e
+layout-text-color=656565

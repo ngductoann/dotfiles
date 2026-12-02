@@ -10,7 +10,7 @@
 @define-color t_muted #888888;
 @define-color t_faint #424242;
 @define-color t_accent #76bef9;
-@define-color t_border #242424;
-@define-color t_focus #507b9f;
+@define-color t_border #2e2e2e;
+@define-color t_focus #76bef9;
 @define-color t_error #ff7575;
 @define-color t_warn #e9a144;

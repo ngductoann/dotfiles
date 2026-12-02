@@ -10,7 +10,7 @@ sway/          swaylock/ waybar/  autostart/  fuzzel/  dunst/  gtk-3.0/  fontcon
 bin/           dmenu, dmenu_run (gọi fuzzel thay dmenu) => ~/.local/bin
 applications/  => ~/.local/share/applications (ẩn .desktop thừa khỏi launcher)
 zsh/zprofile   => ~/.zprofile (session "Sway" của sddm nạp env/PATH từ sway/env.sh)
-scripts/       install-packages.sh · link-dotfiles.sh · themes.lua · opacity.sh · check.sh
+scripts/       install-packages.sh · link-dotfiles.sh · themes.lua · theme.sh · opacity.sh · check.sh
 ```
 
 Ghi chú từng app:
@@ -52,24 +52,40 @@ Một nguồn màu cho cả nvim và rice: theme [base46](https://github.com/NvC
 rosepine, onedark…), chọn ở `nvim/lua/chadrc.lua` (`base46.theme`).
 
 - nvim: NvChad/ui cấp highlight (base46 + integration cho blink, gitsigns, nvim-tree, snacks, dap, neotest…),
-  statusline, tabufline, nvdash (màn hình khởi động), theme picker (`<leader>th`), colorify (ô màu hex / LSP).
-  Cấu hình ở `nvim/lua/chadrc.lua`, nạp ở `nvim/lua/plugins/nvchad.lua`.
-- `nvim/lua/theme/init.lua`: base_30/base_16 của theme base46 => "Tên chung" (bg, fg, red, ansi0–15…) + vai trò màu
-  (`M.roles`: `bar_accent`, `bar_soft`, `mode_*`…) dùng chung cho group riêng của config và mọi app.
-- `nvim/lua/theme/highlights.lua`: group riêng của config (chip diagnostic/notify, icon blink, số dòng theo mode,
-  winbar) đặt lên trên base46 mỗi lần nạp theme.
+  statusline, tabufline (nút toggle đổi bản tối ↔ sáng của theme, đổi luôn cả rice), nvdash (màn hình khởi động),
+  theme picker (`<leader>th`), colorify (ô màu hex / LSP), cheatsheet (`<leader>?`), menu chuột phải / `<leader>m`
+  (nvzone/menu: mục = phím thật của config) + chọn màu minty (`:Huefy`, `:Shades`). Snacks lo picker (kiểu telescope
+  borderless của NvChad), notifier, input (kiểu ô prompt telescope), indent, statuscolumn, toggle…
+  Cấu hình ở `nvim/lua/chadrc.lua`, nạp ở `nvim/lua/plugins/nvchad.lua`, menu ở `nvim/lua/plugins/menu.lua`.
+- `nvim/lua/theme/init.lua`: mọi màu base_30/base_16 của theme base46 (giữ nguyên tên: `black2`, `lightbg`,
+  `statusline_bg`, `nord_blue`…) + "tên chung" (bg, fg, `mode_*`, `search_*`, ansi0–15…) cho group riêng của config
+  và template của mọi app.
+- `nvim/lua/theme/highlights.lua`: group riêng của config (chip diagnostic/notify, số dòng theo mode, winbar) đặt
+  lên trên base46 mỗi lần nạp theme.
 - Theme riêng: `nvim/lua/themes/<tên>.lua` theo đúng định dạng base46 (`base_30`, `base_16`, `type`, `polish_hl`).
 
 Mọi app (terminal, tmux, sway, swaylock, waybar, fuzzel, dunst, btop, lazygit, fzf, yazi, GTK3) lấy màu qua
 `scripts/themes.lua`: sinh sẵn `<app>/themes/<tên>.*` cho mọi theme base46. File sinh ra có dòng "đừng sửa tay".
 
-Giao diện chung (tmux, waybar, yazi): kiểu "viên thuốc" bo tròn, 3 cấp nhấn — viên đặc màu mode
-(session, host, REC/SYNC; màu mode = `St_*Mode` của statusline NvChad), viên nhạt màu nhấn cho mục đang chọn
-(tab tmux, workspace, tab yazi), còn lại chữ trung tính thẳng trên nền. Waybar = 3 "đảo" nổi bo góc 12 (như fuzzel,
-dunst), sway luôn có gaps 8 để lộ ảnh nền.
+Giao diện chung = giao diện NvChad (góc vuông, separator "block"), mỗi app tô đúng group NvChad tương ứng
+(ghi trong comment template của `scripts/themes.lua`):
+
+- thanh trạng thái = statusline "default": khối mode `St_*Mode` + khe grey, ô chữ `lightbg`, thông tin chữ trên nền
+  `statusline_bg`, cuối thanh cặp ô [icon nền red][chữ] (cwd) và [icon nền green][chữ] (vị trí). Waybar (đáy màn
+  hình: logo = khối mode, ô cửa sổ, ô ngày, ô giờ), status của yazi (mode, file, cwd, `12/40`), đuôi phải của tmux.
+- dải tab = tabufline: nền `black2`, tab hiện tại nền editor chữ white, tab khác chữ `light_grey`, nút cuối
+  `one_bg3` / red. Thanh tmux (ở trên; tab = window, 󰅖 đỏ bấm để đóng), workspace waybar, header yazi, tiêu đề cửa
+  sổ sway (tabbed/stacked).
+- picker / popup / thông báo = telescope "borderless": khối `darker_black` không viền, tiêu đề chip chữ black trên
+  red, mục chọn `black2`, ký tự khớp blue: fuzzel, popup tmux (lazygit, terminal), dunst (chip tên app theo mức),
+  fzf. Menu tmux = Pmenu (mục chọn `pmenu_bg`).
+- viền focus = FloatBorder (blue): cửa sổ sway, pane tmux, khung lazygit; vạch ngăn = WinSeparator (`line`).
+- sway luôn có gaps 8 để lộ ảnh nền; nền trong suốt (`$mod+o`) = glassy của base46: nvim, ghostty, nền thanh tmux
+  (`@transparent`) và waybar.
 
 ```sh
-scripts/link-dotfiles.sh <tên>   # đổi theme cho mọi app, kể cả nvim đang mở (= chọn ở <leader>th trong nvim)
+scripts/theme.sh [<tên>|next|prev|random]   # đổi theme cho mọi app, kể cả nvim đang mở (= <leader>th trong nvim, $mod+Shift+t)
+scripts/link-dotfiles.sh <tên>   # như trên + link file theme mới (theme mới của base46)
 nvim -l scripts/themes.lua       # sinh lại file theme cho mọi theme (sau khi update base46 / sửa template)
 scripts/opacity.sh               # bật/tắt nền trong suốt (sway $mod+o; nvim dùng transparency của base46)
 ```

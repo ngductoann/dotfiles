@@ -1,5 +1,5 @@
--- Sinh theme cho mọi app từ theme base46 (NvChad/base46, như nvim), một nguồn màu duy nhất: base_30/base_16 của
--- theme => "Tên chung" + vai trò ở nvim/lua/theme/init.lua.
+-- Sinh theme cho mọi app từ theme base46 (NvChad/base46, như nvim), một nguồn màu duy nhất: màu base_30/base_16 của
+-- theme (+ "tên chung" ở nvim/lua/theme/init.lua), tô theo đúng chỗ giao diện NvChad dùng (xem đầu phần template).
 --   mọi theme base46: <app>/themes/<tên>.* của alacritty, ghostty, tmux, sway, waybar, fuzzel, btop, gtk-3.0
 --   theme đang dùng: dunst/dunstrc.d/colors.conf · swaylock/config · fzf/fzfrc · yazi/theme.toml · khối theme của lazygit/config.yml · color_theme của ~/.config/btop/btop.conf
 -- Dùng:
@@ -41,6 +41,19 @@ end
 local header =
 	"# Sinh từ theme base46 %q bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.\n"
 
+-- Template dùng thẳng tên màu base_30 / base_16 của base46 (black, darker_black, black2, one_bg…, lightbg,
+-- statusline_bg, nord_blue, base02…) + "tên chung" (bg, fg, mode_*, search_*…) ở nvim/lua/theme/init.lua. Comment
+-- ghi group NvChad tương ứng => app nào cũng tô đúng chỗ NvChad tô:
+--   thanh trạng thái = statusline "default" của NvChad (integrations/statusline/default.lua): nền statusline_bg,
+--     khối mode (St_*Mode: chữ black đậm trên màu mode) + khe grey (St_EmptySpace) + ô chữ lightbg (St_file),
+--     thông tin chữ trên nền thanh (St_gitIcons, diagnostics, St_Lsp), cuối thanh là cặp ô [icon nền màu][chữ nền
+--     lightbg]: cwd (St_cwd_*: red) và vị trí (St_pos_*: green). Góc vuông (separator_style "block").
+--   dải tab = tabufline (integrations/tbline.lua): nền TbFill black2, tab hiện tại TbBufOn (nền black = nền editor,
+--     chữ white), tab khác TbBufOff (chữ light_grey), nút TbThemeToggleBtn (one_bg3) / TbCloseAllBufsBtn (red)
+--   picker / popup / thông báo = telescope "borderless" (integrations/snacks.lua): khối darker_black không viền,
+--     ô nhập black2, tiêu đề chip chữ black trên nền red (preview: green), mục chọn black2, ký tự khớp blue
+--   menu = Pmenu (defaults.lua): nền one_bg, mục chọn pmenu_bg chữ black
+--   viền focus = FloatBorder (blue), vạch ngăn = WinSeparator (line)
 local alacritty = [==[
 [colors.primary]
 background = "${bg}"
@@ -50,9 +63,10 @@ foreground = "${fg}"
 text = "${bg}"
 cursor = "${fg}"
 
+# Visual
 [colors.selection]
 text = "CellForeground"
-background = "${bg_selection}"
+background = "${base02}"
 
 [colors.normal]
 black   = "${ansi0}"
@@ -74,18 +88,18 @@ magenta = "${ansi13}"
 cyan    = "${ansi14}"
 white   = "${ansi15}"
 
-# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+# Tìm kiếm = Search / IncSearch của nvim · hint = tmux-thumbs · footer = statusline
 [colors.search]
-matches = { foreground = "CellForeground", background = "${bg_search_match}" }
-focused_match = { foreground = "${fg_search_current}", background = "${bg_search_current}" }
+matches = { foreground = "${search_fg}", background = "${search_bg}" }
+focused_match = { foreground = "${cursearch_fg}", background = "${cursearch_bg}" }
 
 [colors.hints]
-start = { foreground = "${bg}", background = "${yellow}" }
-end = { foreground = "${green}", background = "${bg_raised}" }
+start = { foreground = "${black}", background = "${yellow}" }
+end = { foreground = "${green}", background = "${one_bg}" }
 
 [colors.footer_bar]
-foreground = "${fg}"
-background = "${bg_raised}"
+foreground = "${white}"
+background = "${statusline_bg}"
 ]==]
 
 local ghostty = [==[
@@ -93,120 +107,116 @@ background = ${bg}
 foreground = ${fg}
 cursor-color = ${fg}
 cursor-text = ${bg}
-selection-background = ${bg_selection}
+selection-background = ${base02}
 selection-foreground = cell-foreground
-search-foreground = cell-foreground
-search-background = ${bg_search_match}
-search-selected-foreground = ${fg_search_current}
-search-selected-background = ${bg_search_current}
+search-foreground = ${search_fg}
+search-background = ${search_bg}
+search-selected-foreground = ${cursearch_fg}
+search-selected-background = ${cursearch_bg}
 ]==]
 
--- Bố cục status bar giải thích ở tmux/tmux.conf. Kiểu "viên thuốc" bo tròn = statusline nvim, waybar, yazi:
---   khối đặc màu mode (session, host = khối mode/vị trí của statusline), khối nhạt bar_soft (tab hiện tại = file của
---   winbar), còn lại chữ trung tính thẳng trên nền bar, ngăn bằng khoảng trắng. Glyph: ${rd_l} ${rd_r} = khối đặc
---   hai đầu viên thuốc (tô màu = khối, nền = nền bar). Glyph thông tin là option @i-* / @win-icon ở tmux/tmux.conf.
+-- tmux (status ở trên) = tabufline + đuôi statusline của NvChad. Bố cục, glyph (@i-*, @win-icon) và lệnh dùng @title
+-- ở tmux/tmux.conf; đây chỉ có màu + format. @transparent (tmux.conf đọc từ ghostty/config, scripts/opacity.sh đổi)
+-- => nền thanh = nền terminal như glassy của base46 (TbFill/StatusLine => NONE).
+--   #[bg=..]#[fg=..] tách riêng: dấu phẩy trong #[...] nằm trong #{?...} bị hiểu là dấu phân cách điều kiện
 local tmux = [==[
-# Nền "default" = nền terminal (background-opacity của ghostty/config) => trong suốt cùng terminal, khớp nvim transparent
-set -g status-style "bg=default,fg=${fg}"
+set -g status-style "bg=#{?@transparent,default,${black2}},fg=${light_grey}"
 set -g window-style        "bg=default"
 set -g window-active-style "bg=default"
 
-# Viên thuốc như statusline nvim: (session)  1 tab  (2 hiện tại)  3 tab      ngày  giờ      cpu  mem  (host)
-#   #[bg=..]#[fg=..] tách riêng: dấu phẩy trong #[...] nằm trong #{?...} sẽ bị hiểu là dấu phân cách điều kiện
+# Chip tiêu đề (= SnacksPickerTitle / TelescopePromptTitle): popup lazygit/terminal, menu (tmux.conf)
+set -g @title "#[bg=${red}]#[fg=${black}]#[bold]"
 
-# Trái: session = khối đặc màu mode (= khối mode statusline nvim). Thường = mode_normal · prefix = prefix · copy mode = mode_visual
-set -g @mode-bg "#{?client_prefix,${prefix},#{?pane_in_mode,${mode_visual},${mode_normal}}}"
+# Trái: khối mode + khe grey như đầu statusline NvChad (St_*Mode + St_EmptySpace)
+#   thường = St_NormalMode (nord_blue) · đang nhấn prefix = St_CommandMode · copy mode = St_VisualMode
+set -g @mode-bg "#{?client_prefix,${mode_command},#{?pane_in_mode,${mode_visual},${mode_normal}}}"
 set -g @mode-icon "#{?client_prefix,#{@i-prefix},#{?pane_in_mode,#{@i-copy},#{@i-session}}}"
-set -g status-left "#[fg=#{E:@mode-bg}]#[bg=default]${rd_l}#[bg=#{E:@mode-bg}]#[fg=${bg}]#[bold]#{E:@mode-icon}#S#[nobold]\
-#[fg=#{E:@mode-bg}]#[bg=default]${rd_r} "
+set -g status-left "#[bg=#{E:@mode-bg}]#[fg=${black}]#[bold] #{E:@mode-icon}#S #[nobold]#[bg=${grey}] #[default]"
 
-# Tab: hiện tại = viên nhạt bar_soft chữ bar_soft_fg (= file winbar nvim, workspace waybar), tab khác = chữ mờ.
-#   Tab khác có 1 khoảng trắng mỗi bên đúng chỗ hai đầu viên thuốc => đổi tab không làm chữ nhảy.
-#   cờ sau tên: @i-activity có output mới · @i-bell bell · @i-zoom zoom
-setw -g window-status-separator " "
-setw -g window-status-format "#[bg=default]\
-#{?window_bell_flag,#[fg=${error}],#{?window_activity_flag,#[fg=${fg}],#[fg=${fg_muted}]}} #I #{E:@win-icon} #W\
-#{?window_zoomed_flag, #{@i-zoom},}#{?window_bell_flag, #{@i-bell},#{?window_activity_flag,#[fg=${bar_accent}] #{@i-activity},}} "
+# Tab (window) = buffer của tabufline: hiện tại = TbBufOn (chữ white trên nền black = màu "terminal": "default" trong
+#   status là nền thanh), không có nút đóng · tab khác = TbBufOff (chữ light_grey trên nền thanh).
+#   Cờ sau tên: @i-activity đỏ = có output mới (= TbBufOffModified) · @i-bell (tab đỏ) · @i-zoom
+setw -g window-status-separator ""
+setw -g window-status-format "\
+#{?window_bell_flag,#[fg=${red}],#[fg=${light_grey}]}  #I #{E:@win-icon} #W\
+#{?window_zoomed_flag, #{@i-zoom},}#{?window_bell_flag, #{@i-bell},#{?window_activity_flag, #[fg=${red}]#{@i-activity},}}   "
 setw -g window-status-current-format "\
-#[fg=${bar_soft}]#[bg=default]${rd_l}#[bg=${bar_soft}]#[fg=${bar_soft_fg}]#[bold]#I #{E:@win-icon} #W#{?window_zoomed_flag, #{@i-zoom},}\
-#[nobold]#[fg=${bar_soft}]#[bg=default]${rd_r}"
+#[bg=terminal]#[fg=${white}]#[bold]  #I #{E:@win-icon} #W#{?window_zoomed_flag, #{@i-zoom},}#[nobold]   "
 
-# Sau tab: SYNC (gõ vào mọi pane!) = viên đặc đỏ như REC của statusline nvim
-set -g @status-mode "#{?synchronize-panes,  #[fg=${error}]#[bg=default]${rd_l}#[bg=${error}]#[fg=${bg}]#[bold]#{@i-sync}SYNC#[nobold]#[fg=${error}]#[bg=default]${rd_r},}"
+# Sau tab: SYNC (gõ vào mọi pane!) = khối đỏ như TbCloseAllBufsBtn
+set -g @status-mode "#{?synchronize-panes, #[bg=${red}]#[fg=${black}]#[bold] #{@i-sync}SYNC #[nobold]#[default],}"
 
-# Giữa: icon mờ + ngày mờ, giờ đậm (= đồng hồ waybar), nằm thẳng trên nền
-set -g @status-centre "#[fg=${bar_icon}]#{@i-date}#[fg=${fg_muted}]%a %d.%m    \
-#[fg=${bar_icon}]#{@i-time}#[fg=${bar_title}]#[bold]%H:%M#[nobold]"
-
-# Phải: icon bar_icon + số bar_label (= thông tin statusline nvim), cách nhau bằng khoảng trắng, rồi viên host màu mode
-#   (= khối vị trí). Quá ngưỡng (@cpu_high_thresh / @ram_high_thresh ở tmux.conf) => số đổi màu error
-set -g @cpu_low_fg_color  "#[fg=${bar_label}]"
-set -g @cpu_high_fg_color "#[fg=${error}]#[bold]"
-set -g @ram_low_fg_color  "#[fg=${bar_label}]"
-set -g @ram_high_fg_color "#[fg=${error}]#[bold]"
-#   Cửa sổ hẹp: <100 cột ẩn cpu/mem, <70 cột ẩn luôn host
-set -g status-right "#{?#{e|<:#{client_width},70},,\
+# Phải = đuôi statusline NvChad: thông tin chữ trên nền thanh (icon màu như diagnostics/St_Lsp + số St_gitIcons),
+#   rồi ô cwd (St_cwd_icon: icon nền red + St_cwd_text: tên thư mục của pane trên nền lightbg) và ô giờ (St_pos_icon
+#   nền green + St_pos_text chữ green trên lightbg). Quá ngưỡng (@cpu_high_thresh / @ram_high_thresh) => số red đậm.
+set -g @cpu_low_fg_color  "#[fg=${stl_info}]"
+set -g @cpu_high_fg_color "#[fg=${red}]#[bold]"
+set -g @ram_low_fg_color  "#[fg=${stl_info}]"
+set -g @ram_high_fg_color "#[fg=${red}]#[bold]"
+#   Hẹp (NvChad ẩn cwd khi < 85 cột): < 100 cột ẩn cpu/mem/host, < 70 cột ẩn ô cwd
+set -g status-right "\
 #{?#{e|<:#{client_width},100},,\
-#[fg=${bar_icon}]#{@i-cpu}#{cpu_fg_color}#{cpu_percentage}#[nobold]   \
-#[fg=${bar_icon}]#{@i-mem}#{ram_fg_color}#{ram_percentage}#[nobold]  }\
-#[fg=#{E:@mode-bg}]#[bg=default]${rd_l}#[bg=#{E:@mode-bg}]#[fg=${bg}]#[bold]#{@i-host}#h#[nobold]#[fg=#{E:@mode-bg}]#[bg=default]${rd_r}#[default]}"
+#[fg=${green}]#{@i-cpu}#{cpu_fg_color}#{cpu_percentage}#[nobold]  \
+#[fg=${purple}]#{@i-mem}#{ram_fg_color}#{ram_percentage}#[nobold]  \
+#[fg=${nord_blue}]#{@i-host}#h  }\
+#{?#{e|<:#{client_width},70},,#[bg=${red}]#[fg=${one_bg}] #{@i-dir}#[bg=${lightbg}]#[fg=${white}] #{b:pane_current_path} }\
+#[bg=${green}]#[fg=${black}] #{@i-time}#[bg=${lightbg}]#[fg=${green}] %H:%M #[default]"
 
-# Pane: viền mảnh, pane active viền border_active; tiêu đề trên viền (chỉ khi >1 pane) = winbar nvim:
-#   active = viên nhạt bar_soft · khác = viên bg_raised chữ mờ
-set  -g pane-border-style        "fg=${bg_raised}"
-set  -g pane-active-border-style "fg=${border_active}"
+# Pane: vạch ngăn WinSeparator (line), pane active viền FloatBorder (blue). Tiêu đề trên viền (chỉ khi > 1 pane)
+#   = cặp ô của statusline: active [số pane nền blue][lệnh trên lightbg] · khác [one_bg3][black2, chữ light_grey]
+set  -g pane-border-style        "fg=${line}"
+set  -g pane-active-border-style "fg=${blue}"
 set  -g pane-border-format "#{?pane_active,\
-#[fg=${bar_soft}]#[bg=default]${rd_l}#[bg=${bar_soft}]#[fg=${bar_soft_fg}]#[bold]#P #{E:@win-icon} #{pane_current_command}#[nobold]#[fg=${bar_soft}]#[bg=default]${rd_r},\
-#[fg=${bg_raised}]#[bg=default]${rd_l}#[bg=${bg_raised}]#[fg=${fg_muted}]#P #{E:@win-icon} #{pane_current_command}#[fg=${bg_raised}]#[bg=default]${rd_r}}#[default]"
+#[bg=${blue}]#[fg=${black}]#[bold] #P #[nobold]#[bg=${lightbg}]#[fg=${white}] #{E:@win-icon} #{pane_current_command} ,\
+#[bg=${one_bg3}]#[fg=${light_grey}] #P #[bg=${black2}] #{E:@win-icon} #{pane_current_command} }#[default]"
 
-# Dòng lệnh / thông báo = float nvim (nền bg_float), prompt bar_accent
-set  -g message-style            "bg=${bg_float},fg=${fg}"
-set  -g message-command-style    "bg=${bg_float},fg=${bar_accent}"
+# Dòng lệnh / thông báo = ô prompt telescope (TelescopePromptNormal: nền black2)
+set  -g message-style            "bg=${black2},fg=${white}"
+set  -g message-command-style    "bg=${black2},fg=${white}"
 
-# Copy mode: selection = Visual nvim, kết quả tìm = Search/CurSearch nvim
-setw -g mode-style                    "bg=${bg_selection},fg=${fg}"
-setw -g copy-mode-match-style         "bg=${bg_search_match},fg=${fg}"
-setw -g copy-mode-current-match-style "bg=${bg_search_current},fg=${fg_search_current},bold"
-setw -g copy-mode-mark-style          "bg=${error},fg=${bg}"
-setw -gq copy-mode-position-style     "bg=${bg_float},fg=${fg}" # tmux >= 3.6 (-q: bản cũ bỏ qua, không báo lỗi)
+# Copy mode: chọn = Visual, kết quả tìm = Search, kết quả hiện tại = IncSearch
+setw -g mode-style                    "bg=${base02}"
+setw -g copy-mode-match-style         "bg=${search_bg},fg=${search_fg}"
+setw -g copy-mode-current-match-style "bg=${cursearch_bg},fg=${cursearch_fg},bold"
+setw -g copy-mode-mark-style          "bg=${red},fg=${black}"
+setw -gq copy-mode-position-style     "bg=${black2},fg=${white}" # tmux >= 3.6 (-q: bản cũ bỏ qua)
 
-# Popup / menu = float nvim: không viền nét (border-lines padded ở tmux.conf => viền = dải cùng nền float),
-#   tiêu đề bar_accent, mục chọn = PmenuSel (bg_selected, đậm)
-set  -g popup-style              "bg=${bg_float},fg=${fg}"
-set  -g popup-border-style       "bg=${bg_float},fg=${bar_accent}"
-set  -g menu-style               "bg=${bg_float},fg=${fg}"
-set  -g menu-border-style        "bg=${bg_float},fg=${bar_accent}"
-set  -g menu-selected-style      "bg=${bg_selected},fg=${fg_emphasis},bold"
+# Popup = telescope borderless: khối darker_black, viền "padded" cùng nền (tmux.conf), tiêu đề chip @title.
+# Menu = Pmenu: nền one_bg, mục chọn PmenuSel (pmenu_bg, chữ black)
+set  -g popup-style              "bg=${darker_black},fg=${fg}"
+set  -g popup-border-style       "bg=${darker_black},fg=${darker_black}"
+set  -g menu-style               "bg=${one_bg},fg=${fg}"
+set  -g menu-border-style        "bg=${one_bg},fg=${one_bg}"
+set  -g menu-selected-style      "bg=${pmenu_bg},fg=${black},bold"
 
-set  -g display-panes-colour        "${fg_faint}"
-set  -g display-panes-active-colour "${bar_accent}"
-setw -g clock-mode-colour "${bar_accent}"
+set  -g display-panes-colour        "${grey}"
+set  -g display-panes-active-colour "${blue}"
+setw -g clock-mode-colour "${blue}"
 
-set -g @thumbs-bg-color      "${bg_float}"
+set -g @thumbs-bg-color      "${darker_black}"
 set -g @thumbs-fg-color      "${green}"
 set -g @thumbs-hint-bg-color "${yellow}"
-set -g @thumbs-hint-fg-color "${bg}"
+set -g @thumbs-hint-fg-color "${black}"
 ]==]
 
--- sway: viền cửa sổ focus = border_active (bar_accent dịu); tiêu đề (tab/stacked, floating) focus = viên nhạt bar_soft
--- chữ bar_soft_fg (= tab hiện tại của tmux, workspace waybar); còn lại = nền float / bg_raised chữ mờ.
--- Viền mảnh chỉ để biết cửa sổ nào focus (smart: 1 cửa sổ thì không viền).
+-- sway: tiêu đề cửa sổ (tab/stacked, floating) = buffer tabufline: focus TbBufOn (nền black chữ white), còn lại
+-- TbBufOff (nền black2 chữ light_grey); viền focus = FloatBorder (blue), viền khác = WinSeparator (line).
 local sway = [==[
 # class                 border        bg            text          indicator     child_border
-client.focused          ${bar_soft}       ${bar_soft}       ${bar_soft_fg}       ${border_active}       ${border_active}
-client.focused_inactive ${bg_raised}       ${bg_raised}       ${fg}       ${fg_faint}       ${bg_raised}
-client.unfocused        ${bg_float}       ${bg_float}       ${fg_muted}       ${bg_raised}       ${bg_raised}
-client.urgent           ${error}       ${error}       ${bg}       ${error}       ${error}
-client.placeholder      ${bg}       ${bg}       ${fg_muted}       ${bg}       ${bg}
-client.background       ${bg}
+client.focused          ${black}      ${black}      ${white}      ${blue}       ${blue}
+client.focused_inactive ${black2}     ${black2}     ${white}      ${line}       ${line}
+client.unfocused        ${black2}     ${black2}     ${light_grey} ${line}       ${line}
+client.urgent           ${red}        ${red}        ${black}      ${red}        ${red}
+client.placeholder      ${black}      ${black}      ${light_grey} ${black}      ${black}
+client.background       ${black}
 
 # Nền desktop khi không có ảnh nền (ảnh nền ở sway/config đè lên nếu có)
-output * bg ${bg} solid_color
+output * bg ${black} solid_color
 ]==]
 
 -- swaylock: theme đang dùng (swaylock không có include => sinh thẳng ~/.config/swaylock/config). Ảnh nền mờ do
--- sway/lock.sh thêm. Vòng tròn giữa màn hình = float nvim: lõi bg_float hơi trong, vành border_active (= viền cửa sổ
--- focus); gõ phím = cung bar_accent, xoá = warn, đang kiểm tra = bar_accent, sai = error, Caps Lock = yellow.
+-- sway/lock.sh thêm. Vòng tròn theo màu mode statusline NvChad: lõi darker_black (float) hơi trong, vành St_NormalMode
+-- (nord_blue); gõ phím = St_InsertMode, xoá = St_ReplaceMode, đang kiểm tra = blue, sai = red, Caps Lock = yellow.
 -- Màu RRGGBB[AA], không có #.
 local swaylock = [==[
 ignore-empty-password
@@ -221,112 +231,136 @@ color=${bg_hex}
 scaling=fill
 line-uses-inside
 separator-color=00000000
-key-hl-color=${bar_accent_hex}
-bs-hl-color=${warn_hex}
+key-hl-color=${mode_insert_hex}
+bs-hl-color=${mode_replace_hex}
 caps-lock-key-hl-color=${yellow_hex}
-caps-lock-bs-hl-color=${warn_hex}
-inside-color=${bg_float_hex}d9
-inside-clear-color=${bg_float_hex}d9
-inside-caps-lock-color=${bg_float_hex}d9
-inside-ver-color=${bg_float_hex}d9
-inside-wrong-color=${bg_float_hex}d9
-ring-color=${border_active_hex}
-ring-clear-color=${warn_hex}
+caps-lock-bs-hl-color=${mode_replace_hex}
+inside-color=${darker_black_hex}d9
+inside-clear-color=${darker_black_hex}d9
+inside-caps-lock-color=${darker_black_hex}d9
+inside-ver-color=${darker_black_hex}d9
+inside-wrong-color=${darker_black_hex}d9
+ring-color=${mode_normal_hex}
+ring-clear-color=${mode_replace_hex}
 ring-caps-lock-color=${yellow_hex}
-ring-ver-color=${bar_accent_hex}
-ring-wrong-color=${error_hex}
-text-color=${fg_hex}
-text-clear-color=${warn_hex}
+ring-ver-color=${blue_hex}
+ring-wrong-color=${red_hex}
+text-color=${white_hex}
+text-clear-color=${mode_replace_hex}
 text-caps-lock-color=${yellow_hex}
-text-ver-color=${bar_accent_hex}
-text-wrong-color=${error_hex}
+text-ver-color=${blue_hex}
+text-wrong-color=${red_hex}
 layout-bg-color=00000000
 layout-border-color=00000000
-layout-text-color=${fg_muted_hex}
+layout-text-color=${light_grey_hex}
 ]==]
 
--- waybar: chỉ @define-color, rule ở waybar/style.css (@import file này). Viên thuốc như statusline nvim: các "đảo" nền
--- bg_float bo góc; workspace hiện tại = viên nhạt (bar_accent pha vào nền đảo, chữ bar_soft_fg), mode = viên đặc;
--- còn lại chữ bar_label (icon mờ bằng alpha), đồng hồ bar_title.
+-- waybar: chỉ @define-color (tên = tên base46), rule ở waybar/style.css (@import file này): waybar = statusline
+-- NvChad trải hết bề ngang đáy màn hình (cùng chỗ với statusline của nvim), workspace = tab của tabufline.
 local waybar = [==[
-@define-color bg ${bg};
-@define-color float ${bg_float};
-@define-color raised ${bg_raised};
+@define-color black ${black};
+@define-color darker_black ${darker_black};
+@define-color black2 ${black2};
+@define-color one_bg ${one_bg};
+@define-color one_bg2 ${one_bg2};
+@define-color one_bg3 ${one_bg3};
+@define-color grey ${grey};
+@define-color grey_fg ${grey_fg};
+@define-color light_grey ${light_grey};
+@define-color stl_info ${stl_info};
+@define-color white ${white};
 @define-color fg ${fg};
-@define-color dim ${gray};
-@define-color muted ${fg_muted};
-@define-color faint ${fg_faint};
-@define-color label ${bar_label};
-@define-color title ${bar_title};
-@define-color accent ${bar_accent};
-@define-color soft_fg ${bar_soft_fg};
-@define-color urgent ${error};
-@define-color warn ${warn};
-@define-color ok ${added};
-@define-color mode ${prefix};
+@define-color line ${line};
+@define-color statusline_bg ${statusline_bg};
+@define-color lightbg ${lightbg};
+@define-color pmenu_bg ${pmenu_bg};
+@define-color red ${red};
+@define-color orange ${orange};
+@define-color yellow ${yellow};
+@define-color green ${green};
+@define-color cyan ${cyan};
+@define-color blue ${blue};
+@define-color nord_blue ${nord_blue};
+@define-color purple ${purple};
+@define-color dark_purple ${dark_purple};
+@define-color teal ${teal};
+@define-color mode_normal ${mode_normal};
+@define-color mode_replace ${mode_replace};
 ]==]
 
--- fuzzel: chỉ màu (RRGGBBAA, không có #), bố cục ở fuzzel/fuzzel.ini. Danh sách giống picker nvim / dòng chọn yazi:
---   nền NormalFloat (bg_float), không viền nét (fuzzel.ini: border width 0), mục chọn = PmenuSel (bg_selected, chữ fg_emphasis),
---   ký tự khớp = bar_accent như Blink (cả trong mục chọn), prompt = bar_accent, đếm/placeholder mờ.
+-- fuzzel: chỉ màu (RRGGBBAA, không có #), bố cục ở fuzzel/fuzzel.ini. = picker telescope borderless của NvChad:
+--   khối darker_black không viền, prompt red (TelescopePromptPrefix), chữ gõ white, mục chọn black2 chữ white
+--   (TelescopeSelection), ký tự khớp blue (TelescopeMatching), đếm / placeholder grey_fg.
 local fuzzel = [==[
 [colors]
-background=${bg_float_hex}ff
+background=${darker_black_hex}ff
 text=${fg_hex}ff
-prompt=${bar_accent_hex}ff
-placeholder=${fg_faint_hex}ff
-input=${fg_emphasis_hex}ff
-match=${bar_accent_hex}ff
-selection=${bg_selected_hex}ff
-selection-text=${fg_emphasis_hex}ff
-selection-match=${bar_accent_hex}ff
-counter=${fg_faint_hex}ff
-border=${bg_float_hex}ff
+prompt=${red_hex}ff
+placeholder=${grey_fg_hex}ff
+input=${white_hex}ff
+match=${blue_hex}ff
+selection=${black2_hex}ff
+selection-text=${white_hex}ff
+selection-match=${blue_hex}ff
+counter=${grey_fg_hex}ff
+border=${darker_black_hex}ff
 ]==]
 
--- dunst: chỉ màu, bố cục ở dunst/dunstrc. Dunst không có include => chỉ sinh cho theme đang dùng
--- (dunstrc.d/colors.conf, drop-in đè lên dunstrc). Float nvim: nền bg_float, khung cùng màu nền (= không viền nét),
--- chỉ thông báo khẩn mới có khung đỏ. Thanh tiến trình = bar_accent.
+-- dunst: màu + format (cần màu của theme), bố cục ở dunst/dunstrc. Dunst không có include => chỉ sinh cho theme đang
+-- dùng (dunstrc.d/colors.conf, drop-in đè lên dunstrc). Như thông báo snacks của nvim (plugins/snacks.lua): khối
+-- darker_black không viền, tiêu đề = chip tên app (chữ black đậm trên màu mức như integration notify của base46:
+-- thường green, low grey, khẩn red + khung red). Thanh tiến trình OSD = blue. Rule OSD [system_osd] của dunstrc
+-- (format "%s") đè format thường (OSD luôn urgency normal).
 local dunst = [==[
 [global]
-background = "${bg_float}"
+background = "${darker_black}"
 foreground = "${fg}"
-frame_color = "${bg_float}"
-highlight = "${bar_accent}"
+frame_color = "${darker_black}"
+highlight = "${blue}"
+format = "<span background='${green}' foreground='${black}'><b> %a </b></span>  <b>%s</b>\n%b"
 
 [urgency_low]
-foreground = "${fg_muted}"
-frame_color = "${bg_float}"
+foreground = "${light_grey}"
+frame_color = "${darker_black}"
 
 [urgency_critical]
-frame_color = "${error}"
-highlight = "${error}"
+frame_color = "${red}"
+highlight = "${red}"
+
+[nvchad_low]
+msg_urgency = low
+format = "<span background='${grey}' foreground='${white}'><b> %a </b></span>  <b>%s</b>\n%b"
+
+[nvchad_critical]
+msg_urgency = critical
+format = "<span background='${red}' foreground='${black}'><b> %a </b></span>  <b>%s</b>\n%b"
 ]==]
 
--- btop: sinh cho mọi palette (~/.config/btop/themes/<tên>.theme), btop.conf (do btop tự ghi, ngoài repo) trỏ color_theme tới theme đang dùng.
--- Hộp = viền mờ (border), chữ nổi = bar_accent, dòng chọn = PmenuSel, dải màu tải: xanh lá → vàng → đỏ như cpu/ram tmux.
+-- btop: sinh cho mọi theme (~/.config/btop/themes/<tên>.theme), btop.conf (do btop tự ghi, ngoài repo) trỏ color_theme
+-- tới theme đang dùng. Hộp = viền telescope "bordered" (one_bg3), chữ nổi / phím = red (TelescopePromptPrefix), dòng
+-- chọn = TelescopeSelection (black2), dải màu tải: green → yellow → red như cpu/ram của tmux.
 local btop = [==[
 theme[main_bg]="${bg}"
 theme[main_fg]="${fg}"
-theme[title]="${fg}"
-theme[hi_fg]="${bar_accent}"
-theme[selected_bg]="${bg_selected}"
-theme[selected_fg]="${fg_emphasis}"
-theme[inactive_fg]="${fg_faint}"
-theme[graph_text]="${fg_muted}"
-theme[meter_bg]="${bg_raised}"
+theme[title]="${white}"
+theme[hi_fg]="${red}"
+theme[selected_bg]="${black2}"
+theme[selected_fg]="${white}"
+theme[inactive_fg]="${grey}"
+theme[graph_text]="${light_grey}"
+theme[meter_bg]="${one_bg}"
 theme[proc_misc]="${cyan}"
-theme[cpu_box]="${border}"
-theme[mem_box]="${border}"
-theme[net_box]="${border}"
-theme[proc_box]="${border}"
-theme[div_line]="${bg_raised}"
+theme[cpu_box]="${one_bg3}"
+theme[mem_box]="${one_bg3}"
+theme[net_box]="${one_bg3}"
+theme[proc_box]="${one_bg3}"
+theme[div_line]="${line}"
 theme[temp_start]="${green}"
 theme[temp_mid]="${yellow}"
-theme[temp_end]="${error}"
+theme[temp_end]="${red}"
 theme[cpu_start]="${green}"
 theme[cpu_mid]="${yellow}"
-theme[cpu_end]="${error}"
+theme[cpu_end]="${red}"
 theme[free_start]="${green}"
 theme[free_mid]="${green}"
 theme[free_end]="${cyan}"
@@ -338,7 +372,7 @@ theme[available_mid]="${cyan}"
 theme[available_end]="${green}"
 theme[used_start]="${yellow}"
 theme[used_mid]="${orange}"
-theme[used_end]="${error}"
+theme[used_end]="${red}"
 theme[download_start]="${blue}"
 theme[download_mid]="${blue}"
 theme[download_end]="${purple}"
@@ -347,199 +381,196 @@ theme[upload_mid]="${green}"
 theme[upload_end]="${yellow}"
 theme[process_start]="${green}"
 theme[process_mid]="${yellow}"
-theme[process_end]="${error}"
+theme[process_end]="${red}"
 ]==]
 
 -- lazygit: chỉ khối theme trong lazygit/config.yml (giữa "# theme:begin" và "# theme:end"), theme đang dùng.
--- Viền = tmux (pane active border_active, còn lại bg_raised), tiêu đề/phím bar_accent, dòng chọn = PmenuSel nvim.
+-- Viền khung focus = FloatBorder (blue) như pane tmux, khung khác one_bg3, dòng chọn = CursorLine (black2).
 local lazygit = [==[
   # theme:begin
   theme:
-    activeBorderColor: ["${border_active}", bold]
-    inactiveBorderColor: ["${bg_raised}"]
+    activeBorderColor: ["${blue}", bold]
+    inactiveBorderColor: ["${one_bg3}"]
     searchingActiveBorderColor: ["${yellow}", bold]
-    optionsTextColor: ["${bar_accent}"]
-    selectedLineBgColor: ["${bg_selected}"]
-    inactiveViewSelectedLineBgColor: ["${bg_line}"]
-    cherryPickedCommitFgColor: ["${bar_accent}"]
-    cherryPickedCommitBgColor: ["${bg_raised}"]
-    markedBaseCommitFgColor: ["${bar_accent}"]
-    markedBaseCommitBgColor: ["${bg_raised}"]
-    unstagedChangesColor: ["${removed}"]
+    optionsTextColor: ["${blue}"]
+    selectedLineBgColor: ["${black2}"]
+    inactiveViewSelectedLineBgColor: ["${one_bg}"]
+    cherryPickedCommitFgColor: ["${blue}"]
+    cherryPickedCommitBgColor: ["${one_bg}"]
+    markedBaseCommitFgColor: ["${blue}"]
+    markedBaseCommitBgColor: ["${one_bg}"]
+    unstagedChangesColor: ["${red}"]
     defaultFgColor: ["${fg}"]
   # theme:end
 ]==]
 
--- fzf: ~/.config/fzf/fzfrc cho theme đang dùng, nạp qua FZF_DEFAULT_OPTS_FILE (fzf >= 0.47).
--- Nền = nền terminal (-1), dòng chọn = PmenuSel, ký tự khớp/prompt = bar_accent như Blink/fuzzel.
+-- fzf: ~/.config/fzf/fzfrc cho theme đang dùng, nạp qua FZF_DEFAULT_OPTS_FILE (fzf >= 0.47). = picker telescope:
+-- nền terminal (-1), dòng chọn black2 chữ white, ký tự khớp blue, prompt / con trỏ red, viền one_bg3.
 local fzf = [==[
---color=fg:${fg},bg:-1,fg+:${fg_emphasis},bg+:${bg_selected},gutter:-1
---color=hl:${bar_accent}:bold,hl+:${bar_accent}:bold,query:${fg}
---color=info:${fg_muted},prompt:${bar_accent},pointer:${bar_accent},marker:${added},spinner:${yellow},header:${fg_muted}
---color=border:${bg_raised},label:${fg_muted},separator:${bg_raised},scrollbar:${bg_raised},preview-border:${bg_raised}
+--color=fg:${fg},bg:-1,fg+:${white},bg+:${black2},gutter:-1
+--color=hl:${blue}:bold,hl+:${blue}:bold,query:${white}
+--color=info:${grey_fg},prompt:${red},pointer:${red},marker:${green},spinner:${yellow},header:${grey_fg}
+--color=border:${one_bg3},label:${light_grey},separator:${line},scrollbar:${one_bg3},preview-border:${one_bg3}
 ]==]
 
--- yazi: theme đang dùng. theme.toml đè lên theme-dark mặc định (phần không ghi giữ nguyên);
--- header/status kiểu viên thuốc chung với waybar/tmux vẽ ở yazi/init.lua, lấy màu từ plugins/palette.yazi (yazi_palette bên dưới).
--- Nền = nền terminal, dòng chọn = PmenuSel, viền chia cột = tmux (bg_raised). Popup của yazi không tô nền được =>
--- giữ viền nhưng mờ (border, không còn đỏ), ô nhập viền border_active; tiêu đề/phím/cwd = bar_accent.
+-- yazi: theme đang dùng. theme.toml đè lên theme mặc định (phần không ghi giữ nguyên); header (= tabufline) và
+-- status (= statusline NvChad) vẽ ở yazi/init.lua, màu lấy từ plugins/palette.yazi (yazi_palette bên dưới).
+-- Thư mục = folder_bg (NvimTreeFolderName), dòng chọn one_bg2 chữ white, vạch chia cột = WinSeparator (line).
+-- Popup của yazi không tô nền được => viền FloatBorder (blue), tiêu đề chip red, mục chọn = PmenuSel.
 local yazi = [==[
 #:schema https://yazi-rs.github.io/schemas/theme.json
 
 [mgr]
-cwd = { fg = "${bar_accent}", bold = true }
-find_keyword  = { fg = "${fg_search_current}", bg = "${bg_search_current}", bold = true }
+cwd = { fg = "${folder_bg}", bold = true }
+find_keyword  = { fg = "${cursearch_fg}", bg = "${cursearch_bg}", bold = true }
 find_position = { fg = "${yellow}" }
-symlink_target = { fg = "${fg_muted}", italic = true }
-marker_copied   = { fg = "${added}", bg = "${added}" }
-marker_cut      = { fg = "${removed}", bg = "${removed}" }
+symlink_target = { fg = "${light_grey}", italic = true }
+marker_copied   = { fg = "${green}", bg = "${green}" }
+marker_cut      = { fg = "${red}", bg = "${red}" }
 marker_marked   = { fg = "${cyan}", bg = "${cyan}" }
 marker_selected = { fg = "${yellow}", bg = "${yellow}" }
 border_symbol = "│"
-border_style  = { fg = "${bg_raised}" }
+border_style  = { fg = "${line}" }
 
 [indicator]
-parent  = { fg = "${fg}", bg = "${bg_line}" }
-current = { fg = "${fg_emphasis}", bg = "${bg_selected}", bold = true }
-preview = { bg = "${bg_line}" }
+parent  = { fg = "${fg}", bg = "${one_bg}" }
+current = { fg = "${white}", bg = "${one_bg2}", bold = true }
+preview = { bg = "${one_bg}" }
 padding = { open = " ", close = " " } # giữ thẳng cột với dòng không trỏ
 
 [status]
-perm_sep   = { fg = "${fg_faint}" }
+overall    = { bg = "${statusline_bg}" }
+perm_sep   = { fg = "${grey}" }
 perm_type  = { fg = "${blue}" }
 perm_read  = { fg = "${yellow}" }
 perm_write = { fg = "${red}" }
 perm_exec  = { fg = "${green}" }
-progress_label  = { fg = "${fg}", bold = true }
-progress_normal = { fg = "${bar_accent}", bg = "${bg_raised}" }
-progress_error  = { fg = "${error}", bg = "${bg_raised}" }
+progress_label  = { fg = "${white}", bold = true }
+progress_normal = { fg = "${blue}", bg = "${one_bg}" }
+progress_error  = { fg = "${red}", bg = "${one_bg}" }
 
 [which]
-mask            = { bg = "${bg_float}" }
-border          = { fg = "${border}" }
-cand            = { fg = "${bar_accent}", bold = true }
-rest            = { fg = "${fg_muted}" }
+mask            = { bg = "${darker_black}" }
+border          = { fg = "${blue}" }
+cand            = { fg = "${blue}", bold = true }
+rest            = { fg = "${light_grey}" }
 desc            = { fg = "${fg}" }
-separator_style = { fg = "${fg_faint}" }
+separator_style = { fg = "${grey}" }
 
 [confirm]
-border  = { fg = "${border}" }
-title   = { fg = "${bar_accent}", bold = true }
-btn_yes = { fg = "${fg_emphasis}", bg = "${bg_selected}", bold = true }
-btn_no  = { fg = "${fg_muted}" }
+border  = { fg = "${blue}" }
+title   = { fg = "${black}", bg = "${red}", bold = true }
+btn_yes = { fg = "${black}", bg = "${pmenu_bg}", bold = true }
+btn_no  = { fg = "${light_grey}" }
 
 [spot]
-border   = { fg = "${border}" }
-title    = { fg = "${bar_accent}", bold = true }
-tbl_col  = { fg = "${bar_accent}" }
-tbl_cell = { fg = "${fg_emphasis}", bg = "${bg_selected}" }
+border   = { fg = "${blue}" }
+title    = { fg = "${black}", bg = "${red}", bold = true }
+tbl_col  = { fg = "${blue}" }
+tbl_cell = { fg = "${black}", bg = "${pmenu_bg}" }
 
 [notify]
-title_info  = { fg = "${info}" }
-title_warn  = { fg = "${warn}" }
-title_error = { fg = "${error}" }
+title_info  = { fg = "${green}" }
+title_warn  = { fg = "${orange}" }
+title_error = { fg = "${red}" }
 
 [pick]
-border   = { fg = "${border}" }
-active   = { fg = "${fg_emphasis}", bg = "${bg_selected}", bold = true }
+border   = { fg = "${blue}" }
+active   = { fg = "${black}", bg = "${pmenu_bg}", bold = true }
 inactive = { fg = "${fg}" }
 
 [input]
-border   = { fg = "${border_active}" }
-title    = { fg = "${bar_accent}" }
-value    = { fg = "${fg}" }
-selected = { bg = "${bg_selection}" }
+border   = { fg = "${blue}" }
+title    = { fg = "${black}", bg = "${red}", bold = true }
+value    = { fg = "${white}" }
+selected = { bg = "${base02}" }
 
 [cmp]
-border   = { fg = "${border}" }
-active   = { fg = "${fg_emphasis}", bg = "${bg_selected}", bold = true }
+border   = { fg = "${blue}" }
+active   = { fg = "${black}", bg = "${pmenu_bg}", bold = true }
 inactive = { fg = "${fg}" }
 
 [tasks]
-border  = { fg = "${border}" }
-title   = { fg = "${bar_accent}", bold = true }
-hovered = { fg = "${fg_emphasis}", bg = "${bg_selected}", bold = true }
+border  = { fg = "${blue}" }
+title   = { fg = "${black}", bg = "${red}", bold = true }
+hovered = { fg = "${black}", bg = "${pmenu_bg}", bold = true }
 
 [help]
-border  = { fg = "${border}" }
-chord   = { fg = "${bar_accent}" }
-action  = { fg = "${fg_muted}" }
-hovered = { fg = "${fg_emphasis}", bg = "${bg_selected}", bold = true }
+border  = { fg = "${blue}" }
+chord   = { fg = "${blue}" }
+action  = { fg = "${light_grey}" }
+hovered = { fg = "${black}", bg = "${pmenu_bg}", bold = true }
 
-# Màu tên file: cùng ý với dircolors (thư mục xanh dương, chạy được xanh lá, ảnh vàng, media tím, nén đỏ)
+# Màu tên file: cùng ý với dircolors (thư mục = folder_bg như nvim-tree, chạy được green, ảnh yellow, media purple, nén red)
 [filetype]
 rules = [
 	{ mime = "**/image/*", fg = "${yellow}" },
 	{ mime = "**/{audio,video}/*", fg = "${purple}" },
 	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "${red}" },
 	{ mime = "**/application/{pdf,doc,rtf}", fg = "${cyan}" },
-	{ mime = "vfs/{absent,stale}", fg = "${fg_faint}" },
-	{ url = "*", is = "orphan", fg = "${error}", italic = true },
+	{ mime = "vfs/{absent,stale}", fg = "${grey}" },
+	{ url = "*", is = "orphan", fg = "${red}", italic = true },
 	{ url = "*", is = "link", fg = "${cyan}" },
 	{ url = "*", is = "exec", fg = "${green}" },
-	{ url = "*", is = "dummy", fg = "${bg}", bg = "${error}" },
-	{ url = "*/", is = "dummy", fg = "${bg}", bg = "${error}" },
-	{ url = "*/", fg = "${blue}", bold = true },
+	{ url = "*", is = "dummy", fg = "${black}", bg = "${red}" },
+	{ url = "*/", is = "dummy", fg = "${black}", bg = "${red}" },
+	{ url = "*/", fg = "${folder_bg}", bold = true },
 	{ url = "*", fg = "${fg}" },
 ]
 ]==]
 
--- Màu cho yazi/init.lua (require("palette")): cùng vai trò màu với nvim statusline/waybar (bar_* = chip statusline)
+-- Màu cho yazi/init.lua (require("palette")): tên base46 như statusline / tabufline của NvChad
 local yazi_palette = [==[
 return {
-	bg = "${bg}",
-	bg_raised = "${bg_raised}",
+	black = "${black}",
+	black2 = "${black2}",
+	one_bg = "${one_bg}",
+	one_bg3 = "${one_bg3}",
+	grey = "${grey}",
+	light_grey = "${light_grey}",
+	stl_info = "${stl_info}", -- St_gitIcons
+	white = "${white}",
 	fg = "${fg}",
-	fg_muted = "${fg_muted}",
-	fg_faint = "${fg_faint}",
-	gray = "${gray}",
-	accent = "${bar_accent}", -- màu nhấn UI chung (bar_accent: accent trừ khi trùng tông đỏ của error)
-	soft = "${bar_soft}", -- viên nhạt của mục đang chọn (tab hiện tại)
-	soft_fg = "${bar_soft_fg}",
-	bg_float = "${bg_float}",
-	bar_label = "${bar_label}",
-	bar_icon = "${bar_icon}",
-	bar_title = "${bar_title}",
-	red = "${ansi9}",
-	green = "${ansi10}",
-	yellow = "${ansi11}",
+	lightbg = "${lightbg}",
+	statusline_bg = "${statusline_bg}",
+	red = "${red}",
+	green = "${green}",
+	yellow = "${yellow}",
 	blue = "${blue}",
-	mode_normal = "${mode_normal}",
-	mode_visual = "${mode_visual}",
-	mode_replace = "${mode_replace}",
+	nord_blue = "${nord_blue}",
+	purple = "${purple}",
+	folder_bg = "${folder_bg}",
+	mode_normal = "${mode_normal}", -- St_NormalMode
+	mode_visual = "${mode_visual}", -- St_VisualMode (chọn)
+	mode_replace = "${mode_replace}", -- St_ReplaceMode (bỏ chọn)
 }
 ]==]
 
 -- GTK3 (Thunar…): chỉ @define-color, rule ở gtk-3.0/gtk.css (@import file này). Tên t_* để khỏi đụng màu của Adwaita.
+-- Nền = Normal, sidebar/thanh công cụ = NormalFloat (darker_black), dòng chọn one_bg2 chữ white, viền focus blue.
 local gtk = [==[
 @define-color t_bg ${bg};
-@define-color t_float ${bg_float};
-@define-color t_raised ${bg_raised};
-@define-color t_line ${bg_line};
-@define-color t_sel_bg ${bg_selected};
-@define-color t_sel_fg ${fg_emphasis};
-@define-color t_selection ${bg_selection};
+@define-color t_float ${darker_black};
+@define-color t_raised ${one_bg};
+@define-color t_line ${black2};
+@define-color t_sel_bg ${one_bg2};
+@define-color t_sel_fg ${white};
+@define-color t_selection ${base02};
 @define-color t_fg ${fg};
-@define-color t_muted ${fg_muted};
-@define-color t_faint ${fg_faint};
-@define-color t_accent ${bar_accent};
-@define-color t_border ${bg_raised};
-@define-color t_focus ${border_active};
-@define-color t_error ${error};
-@define-color t_warn ${warn};
+@define-color t_muted ${light_grey};
+@define-color t_faint ${grey};
+@define-color t_accent ${blue};
+@define-color t_border ${line};
+@define-color t_focus ${blue};
+@define-color t_error ${red};
+@define-color t_warn ${yellow};
 ]==]
 
 local names = theme.list()
 
--- Biến cho template: màu đã giải của palette + glyph + <vai trò>_hex (màu không có dấu #: swaylock, fuzzel RRGGBBAA)
+-- Biến cho template: màu đã giải + <tên>_hex (màu không có dấu #: swaylock, fuzzel RRGGBBAA). Thiếu tên => lỗi
 local function template_vars(c)
-	return setmetatable({
-		-- prefix khác màu mode Normal (palette có mode Normal cũng vàng)
-		prefix = c.mode_normal == c.yellow and c.orange or c.yellow,
-		-- Hai đầu viên (= util.ROUND của nvim): khối đặc góc vuông, tô màu = khối, nền = nền bar
-		rd_l = "\u{2588}", -- đầu trái: khối đặc █ => mép vuông
-		rd_r = "\u{2588}", -- đầu phải: khối đặc █ => mép vuông
-	}, {
+	return setmetatable({}, {
 		__index = function(_, k)
 			local base = k:match("^(.+)_hex$")
 			return base and c[base]:sub(2) or c[k]
@@ -607,7 +638,7 @@ print(("Đã sinh %d theme"):format(#targets))
 -- dunst: theme đang dùng = <tên> nếu có, không thì theme đang chọn trong sway/config
 local active = use or read(root .. "/sway/config"):match("include ~/%.config/sway/themes/([%w_-]+)%.conf")
 if active then
-	local c = theme.colors(active)
+	local c = template_vars(theme.colors(active))
 	write(root .. "/dunst/dunstrc.d/colors.conf", header:format(active) .. fill(dunst, c))
 	if vim.fn.executable("dunstctl") == 1 then
 		vim.system({ "dunstctl", "reload" }):wait() -- không chạy => lỗi, bỏ qua (D-Bus tự bật dunst lần sau)
@@ -615,7 +646,7 @@ if active then
 	write(root .. "/fzf/fzfrc", header:format(active) .. fill(fzf, c))
 	write(root .. "/yazi/theme.toml", header:format(active) .. fill(yazi, c)) -- yazi đang mở: thoát rồi mở lại
 	write(root .. "/yazi/plugins/palette.yazi/main.lua", header:format(active):gsub("^#", "--") .. fill(yazi_palette, c))
-	write(root .. "/swaylock/config", header:format(active) .. fill(swaylock, template_vars(c)))
+	write(root .. "/swaylock/config", header:format(active) .. fill(swaylock, c))
 
 	-- lazygit: thay khối theme, giữ nguyên phần còn lại
 	local lg = root .. "/lazygit/config.yml"

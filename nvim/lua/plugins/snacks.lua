@@ -124,7 +124,7 @@ require("snacks").setup({
 		},
 	},
 	picker = require("config.pick").opts,
-	input = {},
+	input = { icon = "\u{f002} " }, -- icon prompt  như telescope của NvChad (màu ở hl_add của lua/chadrc.lua)
 	-- Như LazyVim (mặc định snacks): trái mark (a-z) rồi sign (diagnostic/DAP/test), phải fold đóng rồi Git (icon
 	-- foldclose ở options.lua). Setup gán thẳng 'statuscolumn' = snacks (không qua wrapper: hàm này chạy mỗi dòng mỗi
 	-- lần vẽ); snacks không nạp được (nvim < 0.12, lỗi cài) => gutter native của options.lua

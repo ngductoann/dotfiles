@@ -7,6 +7,7 @@ foreground = "#bfc5d0"
 text = "#101010"
 cursor = "#bfc5d0"
 
+# Visual
 [colors.selection]
 text = "CellForeground"
 background = "#2e2e2e"
@@ -31,9 +32,9 @@ magenta = "#DAD4C3"
 cyan    = "#DFDFDA"
 white   = "#ced4df"
 
-# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+# Tìm kiếm = Search / IncSearch của nvim · hint = tmux-thumbs · footer = statusline
 [colors.search]
-matches = { foreground = "CellForeground", background = "#2c2c2a" }
+matches = { foreground = "#1f1f1f", background = "#859ba2" }
 focused_match = { foreground = "#1f1f1f", background = "#B8B7B1" }
 
 [colors.hints]
@@ -41,5 +42,5 @@ start = { foreground = "#101010", background = "#ffe6b5" }
 end = { foreground = "#c9d36a", background = "#242424" }
 
 [colors.footer_bar]
-foreground = "#bfc5d0"
-background = "#242424"
+foreground = "#D8DEE9"
+background = "#1e1e1e"

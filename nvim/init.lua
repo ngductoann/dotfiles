@@ -56,12 +56,14 @@ end
 -- Nạp mini.icons, NvChad (theme) và snacks (notifier) trước để các plugin sau dùng được.
 -- Thêm plugin mới: tạo file rồi thêm tên vào đây.
 local plugins = {
-	-- UI: icon, theme + statusline + tabufline + nvdash (NvChad/ui), notify / indent / picker (snacks.nvim), which-key thu gọn (mini.clue), nvim-tree
+	-- UI: icon, theme + statusline + tabufline + nvdash (NvChad/ui), notify / indent / picker (snacks.nvim), which-key thu gọn (mini.clue), nvim-tree,
+	-- menu chuột phải + chọn màu (nvzone/menu, minty: volt của NvChad)
 	"mini-icons",
 	"nvchad",
 	"snacks",
 	"mini-clue",
 	"nvim-tree",
+	"menu",
 	-- Editor
 	"mini-pairs",
 	"mini-surround",

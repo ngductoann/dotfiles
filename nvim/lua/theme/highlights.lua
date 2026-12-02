@@ -36,26 +36,27 @@ end
 
 local function custom(c)
 	local g, float_bg = {}, c.bg_float
-	local function chip(color, bg) return { fg = blend(color, c.fg, 0.95), bg = theme.tint(color, bg, 0.2), bold = true } end
+	-- Chip = tiêu đề kiểu NvChad (SnacksPickerTitle / TelescopePromptTitle của base46): chữ black đậm trên nền màu đặc
+	local function chip(color) return { fg = c.black, bg = color, bold = true } end
 
 	local sev = { Error = c.error, Warn = c.warn, Info = c.info, Hint = c.hint }
 
 	-- Float diagnostic (config/diagnostic.lua): chip mức, nguồn mờ, tiêu đề
 	for name, color in pairs(sev) do
-		g["DiagnosticFloatChip" .. name] = chip(color, float_bg)
+		g["DiagnosticFloatChip" .. name] = chip(color)
 	end
 	g.DiagnosticFloatSource = { fg = c.fg_muted }
 	g.DiagnosticFloatTitle = "FloatTitle"
-	-- Hai đầu tròn quanh tiêu đề float (util.title: viên thuốc): màu = nền FloatTitle của base46 trên nền float
-	-- (FloatTitle không có nền riêng => đầu tròn hoà vào nền float)
+	-- Hai đầu khối quanh tiêu đề float (util.title): màu = nền FloatTitle của base46 (chữ white nền grey) trên nền float
 	g.FloatTitleCap = { fg = background("FloatTitle") or float_bg, bg = float_bg }
 
 	-- Thông báo snacks.notifier (style "toast" ở plugins/snacks.lua): khối nền float, vạch trái màu mức (viền
-	-- NotifyBorder*: chỉ cạnh trái có glyph, còn lại là đệm cùng nền), tiêu đề = chip màu mức như chip diagnostic
-	for name, color in pairs({ Error = c.error, Warn = c.warn, Info = c.info, Debug = c.hint, Trace = c.gray }) do
+	-- NotifyBorder*: chỉ cạnh trái có glyph, còn lại là đệm cùng nền), tiêu đề = chip màu mức. Màu mức như
+	-- integration "notify" của base46 (nvim-notify): ERROR red · WARN orange · INFO green · DEBUG grey · TRACE purple
+	for name, color in pairs({ Error = c.red, Warn = c.orange, Info = c.green, Debug = c.grey, Trace = c.purple }) do
 		g["NotifyBorder" .. name] = { fg = color, bg = float_bg }
-		g["NotifyChip" .. name] = chip(color, float_bg)
-		g["NotifyChip" .. name .. "Cap"] = { fg = theme.tint(color, float_bg, 0.2), bg = float_bg }
+		g["NotifyChip" .. name] = chip(color)
+		g["NotifyChip" .. name .. "Cap"] = { fg = color, bg = float_bg }
 	end
 
 	-- Số dòng hiện tại và con trỏ cùng màu khối mode của statusline (config/autocmds.lua đổi link CursorLineNr theo mode,

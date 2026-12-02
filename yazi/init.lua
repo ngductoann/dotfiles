@@ -1,16 +1,16 @@
--- Giao diện "viên thuốc" bo tròn chung với statusline/winbar nvim, tmux, waybar: viên đặc cho mode / host / vị trí,
--- viên nhạt (soft) cho tab hiện tại, phần còn lại nằm thẳng trên nền terminal, cách nhau bằng khoảng trắng. Màu:
--- plugins/palette.yazi (sinh theo theme bởi scripts/themes.lua): icon/nhãn bar_icon + giá trị bar_label như statusline nvim.
---   Header (= status bar tmux):  (NORMAL)  1 dotfiles  (2 ~)  ~/đường/dẫn (filter: x)          SELECT 3  (host)
---   Status (= statusline nvim):  SIZE 4.2K   MODIFIED 01.12 14:32                         drwxr-xr-x  (12/40)
---   viên mode = viên session tmux: thường = mode_normal · chọn = mode_visual · bỏ chọn = mode_replace (chữ tối)
---   viên host / vị trí = cùng màu mode (= viên vị trí statusline nvim) · tab hiện tại = viên nhạt (= tab tmux)
+-- Giao diện kiểu NvChad chung với nvim, tmux, waybar (góc vuông, separator "block"). Màu: plugins/palette.yazi (sinh
+-- theo theme base46 bởi scripts/themes.lua), tên = tên base_30 của base46.
+--   Header = tabufline:   1 <dir> dotfiles [ 2 <dir> ~ ]  ~/đường/dẫn (filter: x)              [<sel> 3][<host> host]
+--     nền TbFill (black2), tab hiện tại = TbBufOn (nền terminal, chữ white đậm), tab khác = TbBufOff (light_grey);
+--     số mục chọn / cắt / chép = khối màu như nút tabufline, host = TbThemeToggleBtn (one_bg3)
+--   Status = statusline "default":  [<vim> NORMAL ]▌[<icon> init.lua ] <size> 4.2K <clock> 01.12 14:32
+--                                                          drwxr-xr-x [<dir>][ dotfiles ][<pos>][ 12/40 ]
+--     khối mode = St_*Mode (thường nord_blue · chọn St_VisualMode · bỏ chọn St_ReplaceMode) + khe grey (St_EmptySpace),
+--     file đang trỏ = ô St_file (lightbg), size / mtime = St_gitIcons, ô cwd = St_cwd_* (red), ô vị trí = St_pos_* (green)
+--     nền thanh = statusline_bg ([status] overall ở theme.toml)
 local c = require("palette")
 
--- = util.ROUND của nvim: hai đầu vuông (khối đặc █) của viên (left: viên nằm bên phải glyph, right: bên trái)
-local RD = { left = "\u{2588}", right = "\u{2588}" }
-
--- Span màu; bg nil = nền terminal
+-- Span màu; fg/bg nil = giữ màu bên dưới, "reset" = màu mặc định của terminal
 local function span(s, fg, bg)
 	local sp = ui.Span(s)
 	if fg then
@@ -18,37 +18,19 @@ local function span(s, fg, bg)
 	end
 	return bg and sp:bg(bg) or sp
 end
--- Viên thuốc: hai đầu tròn màu `bg` trên nền terminal + chữ `fg` nền `bg` (đậm)
-local function pill(text, fg, bg) return ui.Line({ span(RD.left, bg), span(text, fg, bg):bold(), span(RD.right, bg) }) end
 
--- NHÃN giá-trị trên nền bg: trong chip = nhãn bar_icon + giá trị bar_label (như statusline nvim); `color` = cả hai một màu
-local function item(label, value, bg, color)
-	return ui.Line({ span(label .. " ", color or c.bar_icon, bg), span(value, color or c.bar_label, bg) })
+-- Ô [icon nền màu][chữ nền lightbg] cuối statusline NvChad (St_cwd_*, St_pos_*)
+local function cell(icon, icon_fg, icon_bg, text, text_fg)
+	return ui.Line({ span(" " .. icon .. " ", icon_fg, icon_bg), span(" " .. text .. " ", text_fg, c.lightbg) })
 end
-
--- Ghép các phần, bỏ phần rỗng, ngăn bằng sep() (hàm để mỗi chỗ ngăn là một Span mới)
-local function join(parts, sep)
-	local out = {}
-	for _, p in ipairs(parts) do
-		if p and p ~= "" then
-			if #out > 0 then
-				out[#out + 1] = sep()
-			end
-			out[#out + 1] = p
-		end
-	end
-	return out
-end
-
-local function gap() return span("   ") end
 
 -- ── Danh sách file: icon mặc định của yazi (Nerd Font), cột size mờ cho đỡ rối ─
 local size = Linemode.size
-function Linemode:size() return span(size(self), c.fg_muted) end
+function Linemode:size() return span(size(self), c.light_grey) end
 
--- ── Header = status bar tmux ─────────────────────────────────────────────────
-function Header:mode_color()
-	local m = self._tab.mode
+-- ── Mode (dùng chung cho header / status) ───────────────────────────────────────
+local function mode(tab)
+	local m = tab.mode
 	if m.is_select then
 		return c.mode_visual, "SELECT"
 	elseif m.is_unset then
@@ -57,28 +39,26 @@ function Header:mode_color()
 	return c.mode_normal, "NORMAL"
 end
 
--- (NORMAL)  1 dotfiles  (2 ~)  3 src: tab hiện tại = viên nhạt, tab khác chữ mờ (1 khoảng trắng mỗi bên = chỗ hai đầu
--- tròn => đổi tab không làm chữ nhảy)
-function Header:mode_tabs()
-	local color, name = self:mode_color()
-	local spans = { pill(name, c.bg, color), span(" ") }
+-- ── Header = tabufline ──────────────────────────────────────────────────────────
+-- Tab: hiện tại nền terminal chữ white đậm, tab khác chữ light_grey trên nền black2 (cùng bề rộng => không nhảy chữ)
+function Header:tabs()
+	local spans = {}
 	for i = 1, #cx.tabs do
 		local t = cx.tabs[i]
-		local tname = ui.truncate(t.name ~= "" and t.name or (t.current.cwd.name or "/"), { max = 20 })
-		local text = string.format("%d %s", i, tname)
-		spans[#spans + 1] = span(" ")
+		local name = ui.truncate(t.name ~= "" and t.name or (t.current.cwd.name or "/"), { max = 20 })
+		local text = string.format("  %d \u{f024b} %s  ", i, name)
 		if i == cx.tabs.idx then
-			spans[#spans + 1] = pill(text, c.soft_fg, c.soft)
+			spans[#spans + 1] = span(text, c.white, "reset"):bold()
 		else
-			spans[#spans + 1] = span(" " .. text .. " ", c.fg_muted)
+			spans[#spans + 1] = span(text, c.light_grey)
 		end
 	end
 	return ui.Line(spans)
 end
 
--- ~/đường/ + dẫn (= đường dẫn của statusline nvim: thư mục cha dịu, tên thư mục bar_title đậm) + cờ search/filter/find
+-- ~/đường/ + dẫn: thư mục cha light_grey, tên thư mục white đậm, cờ search/filter/find light_grey
 function Header:cwd(left)
-	local max = self._area.w - self._right_width - left - 1
+	local max = self._area.w - self._right_width - left - 2
 	if max <= 0 then
 		return ""
 	end
@@ -89,36 +69,44 @@ function Header:cwd(left)
 	end
 	local flags = self:flags()
 	if ui.width(name .. flags) + 1 > max then
-		return span(" " .. ui.truncate(name .. flags, { max = max - 1, rtl = true }), c.bar_title):bold()
+		return span(" " .. ui.truncate(name .. flags, { max = max - 1, rtl = true }), c.white):bold()
 	end
 	parent = ui.truncate(parent, { max = max - 1 - ui.width(name .. flags), rtl = true })
-	return ui.Line({ span(" " .. parent, c.gray), span(name, c.bar_title):bold(), span(flags, c.gray) })
+	return ui.Line({ span(" " .. parent, c.light_grey), span(name, c.white):bold(), span(flags, c.light_grey) })
 end
 
 function Header:left()
-	local head = self:mode_tabs()
-	return ui.Line({ head, self:cwd(head:width()) })
+	local tabs = self:tabs()
+	return ui.Line({ tabs, self:cwd(tabs:width()) })
 end
 
--- SELECT 3 (chọn) / CUT 2 / YANK 2 (chữ màu trên nền terminal) · host = viên màu mode (= host của tmux)
+-- Chọn / cắt / chép = khối màu (chữ black) như nút tabufline · host = TbThemeToggleBtn
 function Header:count()
 	local selected = #self._tab.selected
 	if selected > 0 then
-		return item("SELECT", tostring(selected), nil, c.yellow)
+		return span(" \u{f0486} " .. selected .. " ", c.black, c.yellow):bold()
 	elseif #cx.yanked > 0 then
-		return cx.yanked.is_cut and item("CUT", tostring(#cx.yanked), nil, c.red) or item("YANK", tostring(#cx.yanked), nil, c.green)
+		local cut = cx.yanked.is_cut
+		return span((cut and " \u{f0190} " or " \u{f018f} ") .. #cx.yanked .. " ", c.black, cut and c.red or c.green):bold()
 	end
 	return ""
 end
 
 function Header:right()
 	local host = ya.host_name and ya.host_name()
-	local count = self:count()
-	local spans = { count, count ~= "" and "  " or "" }
-	if host then
-		spans[#spans + 1] = pill(host, c.bg, (self:mode_color()))
-	end
-	return ui.Line(spans)
+	return ui.Line({ self:count(), host and span(" \u{f0379} " .. host .. " ", c.white, c.one_bg3):bold() or "" })
+end
+
+-- Nền TbFill cho cả dòng (yazi không có style "overall" cho header)
+function Header:redraw()
+	local right = self:children_redraw(self.RIGHT)
+	self._right_width = right:width()
+	local left = self:children_redraw(self.LEFT)
+	return {
+		ui.Text(""):area(self._area):style(ui.Style():bg(c.black2)),
+		ui.Line(left):area(self._area),
+		ui.Line(right):area(self._area):align(ui.Align.RIGHT),
+	}
 end
 
 Header._left = { { "left", id = 1, order = 1000 } }
@@ -127,62 +115,46 @@ Header._right = { { "right", id = 1, order = 1000 } }
 -- Tab đã nằm trong header => tắt dòng tab riêng
 function Tabs.height() return 0 end
 
--- ── Status = statusline nvim ──────────────────────────────────────────────────
-function Status:size()
+-- ── Status = statusline NvChad ──────────────────────────────────────────────────
+-- [<vim> NORMAL ]▌[ icon tên-file ]: khối mode + khe grey + ô St_file
+function Status:head()
+	local color, name = mode(self._tab)
+	local spans = { span(" \u{e7c5} " .. name .. " ", c.black, color):bold(), span(" ", nil, c.grey) }
 	local h = self._current.hovered
-	if not h then
-		return ""
-	end
-	return item("SIZE", ya.readable_size(h:size() or h.cha.len or 0))
-end
-
-function Status:mtime()
-	local h = self._current.hovered
-	local t = h and math.floor(h.cha.mtime or 0) or 0
-	if t == 0 then
-		return ""
-	end
-	return item("MODIFIED", os.date(os.date("%Y", t) == os.date("%Y") and "%d.%m %H:%M" or "%d.%m.%Y", t))
-end
-
--- drwxr-xr-x trên nền terminal: loại xanh dương, r vàng, w đỏ, x xanh lá, - mờ (= theme.toml [status] perm_*)
-local PERM = { r = c.yellow, w = c.red, x = c.green, s = c.green, t = c.green, ["-"] = c.fg_faint }
-function Status:perm()
-	local h = self._current.hovered
-	local perm = h and h.cha:perm()
-	if not perm then
-		return ""
-	end
-	local spans = {}
-	for i = 1, #perm do
-		local ch = perm:sub(i, i)
-		spans[i] = span(ch, i == 1 and (ch == "-" and c.fg_faint or c.blue) or PERM[ch] or c.fg)
+	if h then
+		local icon = th.icon:match(h)
+		local label = (icon and icon.text .. " " or "") .. ui.printable(h.name)
+		spans[#spans + 1] = span(" " .. ui.truncate(label, { max = 40 }) .. " ", c.white, c.lightbg)
 	end
 	return ui.Line(spans)
 end
 
-function Status:left()
-	local parts = join({ self:size(), self:mtime() }, gap)
-	if #parts == 0 then
+-- size / mtime = St_gitIcons (stl_info đậm) trên nền thanh
+function Status:info()
+	local h = self._current.hovered
+	if not h then
 		return ""
 	end
-	table.insert(parts, 1, span(" "))
-	return ui.Line(parts)
+	local parts = { "  \u{f02ca} " .. ya.readable_size(h:size() or h.cha.len or 0) }
+	local t = math.floor(h.cha.mtime or 0)
+	if t > 0 then
+		parts[#parts + 1] = "  \u{f0954} " .. os.date(os.date("%Y", t) == os.date("%Y") and "%d.%m %H:%M" or "%d.%m.%Y", t)
+	end
+	return span(table.concat(parts), c.stl_info):bold()
 end
 
--- drwxr-xr-x (12/40): số dòng hiện tại đậm trên viên màu mode (= viên vị trí statusline nvim)
+function Status:left() return ui.Line({ self:head(), self:info() }) end
+
+-- drwxr-xr-x (= [status] perm_* ở theme.toml) · ô cwd (St_cwd: icon one_bg trên red, tên thư mục white trên lightbg) ·
+-- ô vị trí (St_pos: icon black trên green, "12/40" green trên lightbg)
 function Status:right()
-	local mode = Header.mode_color(self) -- Status cũng có self._tab
 	local n = #self._current.files
-	local perm = self:perm()
-	local spans = {}
-	if perm ~= "" then
-		spans = { perm, span("  ") }
+	local pos = string.format("%d/%d", math.min(self._current.cursor + 1, n), n)
+	local spans = { self:perm(), span("  ") }
+	if self._area.w > 85 then -- như NvChad: cửa sổ hẹp thì ẩn ô cwd
+		spans[#spans + 1] = cell("\u{f024b}", c.one_bg, c.red, self._current.cwd.name or "/", c.white)
 	end
-	spans[#spans + 1] = span(RD.left, mode)
-	spans[#spans + 1] = span(tostring(math.min(self._current.cursor + 1, n)), c.bg, mode):bold()
-	spans[#spans + 1] = span("/" .. n, c.bg, mode)
-	spans[#spans + 1] = span(RD.right, mode)
+	spans[#spans + 1] = cell("\u{e612}", c.black, c.green, pos, c.green)
 	return ui.Line(spans)
 end
 

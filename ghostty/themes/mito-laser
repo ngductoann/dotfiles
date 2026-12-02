@@ -5,8 +5,8 @@ cursor-color = #eee8d5
 cursor-text = #201947
 selection-background = #2e2466
 selection-foreground = cell-foreground
-search-foreground = cell-foreground
-search-background = #593626
+search-foreground = #271e56
+search-background = #b58900
 search-selected-foreground = #271e56
 search-selected-background = #c85106
 palette = 0=#271e56
