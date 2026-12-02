@@ -1,0 +1,45 @@
+# Sinh từ theme base46 "chadracula-evondev" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+[colors.primary]
+background = "#141423"
+foreground = "#E9E9F4"
+
+[colors.cursor]
+text = "#141423"
+cursor = "#E9E9F4"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2b2b4c"
+
+[colors.normal]
+black   = "#23233d"
+red     = "#C197FD"
+green   = "#E5C697"
+yellow  = "#62D6E8"
+blue    = "#20E3B2"
+magenta = "#FF6BCB"
+cyan    = "#8BE9FD"
+white   = "#E9E9F4"
+
+[colors.bright]
+black   = "#373760"
+red     = "#C197FD"
+green   = "#E5C697"
+yellow  = "#62D6E8"
+blue    = "#20E3B2"
+magenta = "#FF6BCB"
+cyan    = "#8BE9FD"
+white   = "#F7F7FB"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#452d11" }
+focused_match = { foreground = "#23233d", background = "#FFB86C" }
+
+[colors.hints]
+start = { foreground = "#141423", background = "#F1FA8C" }
+end = { foreground = "#50FA7B", background = "#23233d" }
+
+[colors.footer_bar]
+foreground = "#E9E9F4"
+background = "#23233d"

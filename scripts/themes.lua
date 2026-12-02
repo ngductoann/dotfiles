@@ -1,12 +1,24 @@
--- Sinh theme cho mọi app từ palette Neovim (nvim/lua/theme/palettes/), một nguồn màu duy nhất:
---   mọi palette: <app>/themes/<tên>.* của alacritty, ghostty, tmux, sway, waybar, fuzzel, btop, gtk-3.0
+-- Sinh theme cho mọi app từ theme base46 (NvChad/base46, như nvim), một nguồn màu duy nhất: base_30/base_16 của
+-- theme => "Tên chung" + vai trò ở nvim/lua/theme/init.lua.
+--   mọi theme base46: <app>/themes/<tên>.* của alacritty, ghostty, tmux, sway, waybar, fuzzel, btop, gtk-3.0
 --   theme đang dùng: dunst/dunstrc.d/colors.conf · swaylock/config · fzf/fzfrc · yazi/theme.toml · khối theme của lazygit/config.yml · color_theme của ~/.config/btop/btop.conf
 -- Dùng:
---   nvim -l scripts/themes.lua          sinh lại file cho mọi palette (sau khi sửa palette)
---   nvim -l scripts/themes.lua <tên>    sinh lại + đổi theme cho mọi app
+--   nvim -l scripts/themes.lua          sinh lại file cho mọi theme (sau khi update base46 / sửa template), xoá file
+--                                       của theme không còn
+--   nvim -l scripts/themes.lua <tên>    sinh lại theme đó + đổi theme cho mọi app (lua/chadrc.lua của nvim, nvim
+--                                       đang mở nạp lại). Theme picker của nvim (<leader>th) gọi lệnh này.
 -- Thường gọi qua scripts/link-dotfiles.sh [<tên>]: sinh + link file theme mới + đổi theme trong một lệnh.
 local root = vim.fs.dirname(vim.fs.dirname(vim.fs.abspath(arg[0])))
 vim.opt.rtp:prepend(root .. "/nvim")
+-- base46 + NvChad/ui (nvconfig) do vim.pack cài (nvim/lua/plugins/nvchad.lua)
+for _, plugin in ipairs({ "base46", "ui" }) do
+	local dir = vim.fn.stdpath("data") .. "/site/pack/core/opt/" .. plugin
+	if not vim.uv.fs_stat(dir) then
+		io.stderr:write(("Thiếu plugin %s (%s): mở nvim một lần để vim.pack cài\n"):format(plugin, dir))
+		os.exit(1)
+	end
+	vim.opt.rtp:append(dir)
+end
 local theme = require("theme")
 
 local function read(path)
@@ -26,7 +38,8 @@ local function fill(template, c)
 	return (template:gsub("%${([%w_]+)}", function(key) return c[key] end))
 end
 
-local header = "# Sinh từ nvim/lua/theme/palettes/%s.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.\n"
+local header =
+	"# Sinh từ theme base46 %q bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.\n"
 
 local alacritty = [==[
 [colors.primary]
@@ -90,7 +103,7 @@ search-selected-background = ${bg_search_current}
 
 -- Bố cục status bar giải thích ở tmux/tmux.conf. Kiểu "viên thuốc" bo tròn = statusline nvim, waybar, yazi:
 --   khối đặc màu mode (session, host = khối mode/vị trí của statusline), khối nhạt bar_soft (tab hiện tại = file của
---   winbar), còn lại chữ trung tính thẳng trên nền bar, ngăn bằng khoảng trắng. Glyph: ${rd_l} ${rd_r} = nửa hình tròn
+--   winbar), còn lại chữ trung tính thẳng trên nền bar, ngăn bằng khoảng trắng. Glyph: ${rd_l} ${rd_r} = khối đặc
 --   hai đầu viên thuốc (tô màu = khối, nền = nền bar). Glyph thông tin là option @i-* / @win-icon ở tmux/tmux.conf.
 local tmux = [==[
 # Nền "default" = nền terminal (background-opacity của ghostty/config) => trong suốt cùng terminal, khớp nvim transparent
@@ -516,20 +529,16 @@ local gtk = [==[
 @define-color t_warn ${warn};
 ]==]
 
-local names = {}
-for file in vim.fs.dir(root .. "/nvim/lua/theme/palettes") do
-	names[#names + 1] = file:match("^(.+)%.lua$")
-end
-table.sort(names)
+local names = theme.list()
 
 -- Biến cho template: màu đã giải của palette + glyph + <vai trò>_hex (màu không có dấu #: swaylock, fuzzel RRGGBBAA)
 local function template_vars(c)
 	return setmetatable({
 		-- prefix khác màu mode Normal (palette có mode Normal cũng vàng)
 		prefix = c.mode_normal == c.yellow and c.orange or c.yellow,
-		-- Hai đầu viên thuốc (= util.ROUND của nvim): nửa hình tròn, tô màu = khối, nền = nền bar
-		rd_l = "\u{e0b6}", -- đầu trái (khối nằm bên phải glyph)
-		rd_r = "\u{e0b4}", -- đầu phải (khối nằm bên trái glyph)
+		-- Hai đầu viên (= util.ROUND của nvim): khối đặc góc vuông, tô màu = khối, nền = nền bar
+		rd_l = "\u{2588}", -- đầu trái: khối đặc █ => mép vuông
+		rd_r = "\u{2588}", -- đầu phải: khối đặc █ => mép vuông
 	}, {
 		__index = function(_, k)
 			local base = k:match("^(.+)_hex$")
@@ -538,7 +547,45 @@ local function template_vars(c)
 	})
 end
 
-for _, name in ipairs(names) do
+local use = arg[1]
+if use and not vim.tbl_contains(names, use) then
+	io.stderr:write(("Không có theme base46 %q (có: %s)\n"):format(use, table.concat(names, ", ")))
+	os.exit(1)
+end
+
+-- Thư mục theme của từng app => đuôi file
+local outputs = {
+	{ "alacritty/themes", ".toml" },
+	{ "ghostty/themes", "" },
+	{ "tmux/themes", ".conf" },
+	{ "sway/themes", ".conf" },
+	{ "waybar/themes", ".css" },
+	{ "fuzzel/themes", ".ini" },
+	{ "btop/themes", ".theme" },
+	{ "gtk-3.0/themes", ".css" },
+}
+
+-- Có <tên>: chỉ sinh theme đó; không: mọi theme + xoá file của theme không còn (vd palette port tay cũ)
+local targets = use and { use } or names
+if not use then
+	local keep = {}
+	for _, name in ipairs(names) do
+		keep[name] = true
+	end
+	for _, out in ipairs(outputs) do
+		local dir = root .. "/" .. out[1]
+		if vim.uv.fs_stat(dir) then
+			for file in vim.fs.dir(dir) do
+				local name = out[2] == "" and file or file:match("^(.+)" .. vim.pesc(out[2]) .. "$")
+				if name and not keep[name] then
+					os.remove(dir .. "/" .. file)
+				end
+			end
+		end
+	end
+end
+
+for _, name in ipairs(targets) do
 	local c = theme.colors(name)
 	local vars = template_vars(c)
 	local h = header:format(name)
@@ -555,13 +602,7 @@ for _, name in ipairs(names) do
 	write(("%s/btop/themes/%s.theme"):format(root, name), h .. fill(btop, vars))
 	write(("%s/gtk-3.0/themes/%s.css"):format(root, name), "/* " .. h:sub(3, -2) .. " */\n" .. fill(gtk, vars))
 end
-print("Đã sinh theme: " .. table.concat(names, ", "))
-
-local use = arg[1]
-if use and not vim.tbl_contains(names, use) then
-	io.stderr:write(("Không có palette %q (có: %s)\n"):format(use, table.concat(names, ", ")))
-	os.exit(1)
-end
+print(("Đã sinh %d theme"):format(#targets))
 
 -- dunst: theme đang dùng = <tên> nếu có, không thì theme đang chọn trong sway/config
 local active = use or read(root .. "/sway/config"):match("include ~/%.config/sway/themes/([%w_-]+)%.conf")
@@ -608,7 +649,7 @@ end
 
 -- Đổi tên theme ở dòng chọn theme của từng config (mỗi file đúng một dòng khớp pattern)
 for _, edit in ipairs({
-	{ "nvim/init.lua", '(vim%.cmd%.colorscheme%(")[%w_-]+("%))' },
+	{ "nvim/lua/chadrc.lua", '(\n%s*theme = ")[%w_-]+(",)' },
 	{ "alacritty/alacritty.toml", '(import = %["~/%.config/alacritty/themes/)[%w_-]+(%.toml"%])' },
 	{ "ghostty/config", "(\ntheme = )[%w_-]+(\n)" },
 	{ "tmux/tmux.conf", "(source%-file ~/%.config/tmux/themes/)[%w_-]+(%.conf)" },
@@ -638,12 +679,15 @@ end
 if vim.fn.executable("thunar") == 1 and vim.system({ "pgrep", "-x", "Thunar" }):wait().code == 0 then
 	vim.system({ "thunar", "-q" }):wait()
 end
+-- nvim đang mở: đọc lại chadrc + nạp theme base46 (trừ nvim vừa gọi script từ theme picker: đã đổi rồi)
 for _, sock in ipairs(vim.fn.glob(vim.fn.stdpath("run") .. "/nvim.*.0", false, true)) do
-	pcall(function()
-		local ch = vim.fn.sockconnect("pipe", sock, { rpc = true })
-		vim.rpcrequest(ch, "nvim_command", "colorscheme " .. use)
-		vim.fn.chanclose(ch)
-	end)
+	if sock ~= vim.env.NVIM_THEMES_SKIP then
+		pcall(function()
+			local ch = vim.fn.sockconnect("pipe", sock, { rpc = true })
+			vim.rpcrequest(ch, "nvim_exec_lua", "require('plugins.nvchad').reload(...)", { use })
+			vim.fn.chanclose(ch)
+		end)
+	end
 end
 -- Ghostty (>= 1.2) nạp lại config khi nhận SIGUSR2
 vim.system({ "pkill", "-USR2", "-x", "ghostty" }):wait()

@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "nightowl" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #011627
+foreground = #ced6e3
+cursor-color = #ced6e3
+cursor-text = #011627
+selection-background = #172c3d
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #49261b
+search-selected-foreground = #0c2132
+search-selected-background = #f78c6c
+palette = 0=#0c2132
+palette = 1=#ecc48d
+palette = 2=#29E68E
+palette = 3=#c792ea
+palette = 4=#82aaff
+palette = 5=#c792ea
+palette = 6=#aad2ff
+palette = 7=#ced6e3
+palette = 8=#223748
+palette = 9=#ecc48d
+palette = 10=#29E68E
+palette = 11=#c792ea
+palette = 12=#82aaff
+palette = 13=#c792ea
+palette = 14=#aad2ff
+palette = 15=#feffff

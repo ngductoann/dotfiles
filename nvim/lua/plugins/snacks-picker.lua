@@ -20,7 +20,7 @@ local function pick_root(source, opts)
 	end
 end
 
--- Bộ phím theo extras.editor.snacks_picker / snacks_explorer của LazyVim (+ vài phím riêng ở cuối mỗi nhóm)
+-- Bộ phím theo extras.editor.snacks_picker của LazyVim (+ vài phím riêng ở cuối mỗi nhóm)
 -- Thường dùng
 map("n", "<leader><space>", pick_root("files"), { desc = "Find files (root)" })
 map("n", "<leader>,", pick("buffers"), { desc = "Buffers" })
@@ -28,14 +28,7 @@ map("n", "<leader>/", pick_root("grep"), { desc = "Grep (root)" })
 map("n", "<leader>:", pick("command_history"), { desc = "Command history" })
 map("n", "<leader>n", pick("notifications"), { desc = "Notification history" })
 
--- Explorer (sidebar trái); mở thư mục (nvim .) cũng vào explorer (plugins/snacks.lua)
-local function explorer(cwd)
-	return function() Snacks.explorer({ cwd = cwd and vim.uv.cwd() or root() }) end
-end
-map("n", "<leader>e", explorer(false), { desc = "Explorer (root)" })
-map("n", "<leader>E", explorer(true), { desc = "Explorer (cwd)" })
-map("n", "<leader>fe", explorer(false), { desc = "Explorer (root)" })
-map("n", "<leader>fE", explorer(true), { desc = "Explorer (cwd)" })
+-- Explorer: nvim-tree (<leader>e / <C-n>, plugins/nvim-tree.lua)
 
 -- Find
 map("n", "<leader>fb", pick("buffers"), { desc = "Buffers" })
@@ -122,4 +115,4 @@ map(
 map("n", "z=", pick("spelling"), { desc = "Spell suggest" })
 
 -- UI
-map("n", "<leader>uC", pick("colorschemes"), { desc = "Colorschemes" })
+map("n", "<leader>uC", function() require("nvchad.themes").open() end, { desc = "Themes (NvChad)" })

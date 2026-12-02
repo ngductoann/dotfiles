@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "obsidian-ember" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #1e1e1e;
+@define-color t_float #161616;
+@define-color t_raised #2c2c2c;
+@define-color t_line #252525;
+@define-color t_sel_bg #333333;
+@define-color t_sel_fg #d3d3d3;
+@define-color t_selection #333333;
+@define-color t_fg #aaaaaa;
+@define-color t_muted #696969;
+@define-color t_faint #414141;
+@define-color t_accent #eeeeee;
+@define-color t_border #2c2c2c;
+@define-color t_focus #9b9b9b;
+@define-color t_error #ff6464;
+@define-color t_warn #ffcc00;

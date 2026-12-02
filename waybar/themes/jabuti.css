@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "jabuti" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #292A37;
+@define-color float #272734;
+@define-color raised #343545;
+@define-color fg #c0cbe3;
+@define-color dim #555772;
+@define-color muted #6f7192;
+@define-color faint #50526b;
+@define-color label #9fa8bd;
+@define-color title #d9e0ee;
+@define-color accent #78a9ff;
+@define-color soft_fg #85b1fd;
+@define-color urgent #ec6a88;
+@define-color warn #e1c697;
+@define-color ok #3FDAA4;
+@define-color mode #e1c697;

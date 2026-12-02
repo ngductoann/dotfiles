@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "penumbra_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #FFF7ED;
+@define-color t_float #f5ede3;
+@define-color t_raised #F2E6D4;
+@define-color t_line #f0e8de;
+@define-color t_sel_bg #e6ded4;
+@define-color t_sel_fg #3E4044;
+@define-color t_selection #F2E6D4;
+@define-color t_fg #636363;
+@define-color t_muted #8d8883;
+@define-color t_faint #cec6bc;
+@define-color t_accent #6E8DD5;
+@define-color t_border #F2E6D4;
+@define-color t_focus #a8b7df;
+@define-color t_error #ca7081;
+@define-color t_warn #92963a;

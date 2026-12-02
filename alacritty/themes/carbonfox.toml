@@ -1,4 +1,4 @@
-# Sinh từ nvim/lua/theme/palettes/carbonfox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ theme base46 "carbonfox" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
 [colors.primary]
 background = "#161616"
 foreground = "#f2f4f8"
@@ -13,33 +13,33 @@ background = "#2a2a2a"
 
 [colors.normal]
 black   = "#282828"
-red     = "#ee5396"
+red     = "#78A9FF"
 green   = "#25be6a"
-yellow  = "#08bdba"
-blue    = "#78a9ff"
-magenta = "#be95ff"
-cyan    = "#33b1ff"
-white   = "#dfdfe0"
+yellow  = "#3DDBD9"
+blue    = "#FF7EB6"
+magenta = "#BE95FF"
+cyan    = "#33B1FF"
+white   = "#f2f4f8"
 
 [colors.bright]
-black   = "#484848"
-red     = "#f16da6"
-green   = "#46c880"
-yellow  = "#2dc7c4"
-blue    = "#8cb6ff"
-magenta = "#c8a5ff"
-cyan    = "#52bdff"
-white   = "#e4e4e5"
+black   = "#3b3b3b"
+red     = "#78A9FF"
+green   = "#25be6a"
+yellow  = "#3DDBD9"
+blue    = "#FF7EB6"
+magenta = "#BE95FF"
+cyan    = "#33B1FF"
+white   = "#ffffff"
 
 # Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
 [colors.search]
-matches = { foreground = "CellForeground", background = "#525253" }
-focused_match = { foreground = "#161616", background = "#3ddbd9" }
+matches = { foreground = "CellForeground", background = "#013b3a" }
+focused_match = { foreground = "#282828", background = "#08BDBA" }
 
 [colors.hints]
-start = { foreground = "#161616", background = "#08bdba" }
-end = { foreground = "#25be6a", background = "#252525" }
+start = { foreground = "#161616", background = "#ffe731" }
+end = { foreground = "#25be6a", background = "#242424" }
 
 [colors.footer_bar]
 foreground = "#f2f4f8"
-background = "#252525"
+background = "#242424"

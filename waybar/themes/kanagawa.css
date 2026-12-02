@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "kanagawa" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #1F1F28;
+@define-color float #191922;
+@define-color raised #272730;
+@define-color fg #c8c3a6;
+@define-color dim #4c4c55;
+@define-color muted #6a696e;
+@define-color faint #43434c;
+@define-color label #a39f8a;
+@define-color title #DCD7BA;
+@define-color accent #7FB4CA;
+@define-color soft_fg #7FB4CA;
+@define-color urgent #d8616b;
+@define-color warn #FF9E3B;
+@define-color ok #98BB6C;
+@define-color mode #FF9E3B;

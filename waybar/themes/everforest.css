@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "everforest" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #2b3339;
+@define-color float #272f35;
+@define-color raised #363e44;
+@define-color fg #d3c6aa;
+@define-color dim #545c62;
+@define-color muted #777b7c;
+@define-color faint #4e565c;
+@define-color label #aea691;
+@define-color title #D3C6AA;
+@define-color accent #7393b3;
+@define-color soft_fg #aeb2ae;
+@define-color urgent #e67e80;
+@define-color warn #dbbc7f;
+@define-color ok #83c092;
+@define-color mode #dbbc7f;

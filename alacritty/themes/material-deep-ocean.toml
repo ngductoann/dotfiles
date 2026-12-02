@@ -1,0 +1,45 @@
+# Sinh từ theme base46 "material-deep-ocean" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+[colors.primary]
+background = "#0F111A"
+foreground = "#eeffff"
+
+[colors.cursor]
+text = "#0F111A"
+cursor = "#eeffff"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2d3550"
+
+[colors.normal]
+black   = "#23293e"
+red     = "#f07178"
+green   = "#c3e88d"
+yellow  = "#ffcb6b"
+blue    = "#82aaff"
+magenta = "#c792ea"
+cyan    = "#89ddff"
+white   = "#eeffff"
+
+[colors.bright]
+black   = "#374162"
+red     = "#f07178"
+green   = "#c3e88d"
+yellow  = "#ffcb6b"
+blue    = "#82aaff"
+magenta = "#c792ea"
+cyan    = "#89ddff"
+white   = "#b5b8c1"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#462318" }
+focused_match = { foreground = "#23293e", background = "#f78c6c" }
+
+[colors.hints]
+start = { foreground = "#0F111A", background = "#ffcb6b" }
+end = { foreground = "#c3e88d", background = "#23293e" }
+
+[colors.footer_bar]
+foreground = "#eeffff"
+background = "#23293e"

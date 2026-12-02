@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "hiberbee" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #121110;
+@define-color float #090908;
+@define-color raised #2a2625;
+@define-color fg #bbbab9;
+@define-color dim #4a4241;
+@define-color muted #675f5e;
+@define-color faint #423b3a;
+@define-color label #969594;
+@define-color title #fffefd;
+@define-color accent #409cff;
+@define-color soft_fg #409cff;
+@define-color urgent #ee7762;
+@define-color warn #ffb900;
+@define-color ok #92D923;
+@define-color mode #ffb900;

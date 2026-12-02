@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "seoul256_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #e0e0e0;
+@define-color float #d7d7d7;
+@define-color raised #c8c8c8;
+@define-color fg #4E4E4E;
+@define-color dim #a8a8a8;
+@define-color muted #797979;
+@define-color faint #b0b0b0;
+@define-color label #6e6e6e;
+@define-color title #4e4e4e;
+@define-color accent #5F87AE;
+@define-color soft_fg #515860;
+@define-color urgent #AF5F5F;
+@define-color warn #AF8760;
+@define-color ok #5F885F;
+@define-color mode #AF8760;

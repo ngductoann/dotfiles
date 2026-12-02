@@ -5,7 +5,7 @@
 --                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ một khối nền nhạt theo mức, chữ màu mức
 --
 -- Float (<leader>cd, <C-w>d, khi nhảy ]d [d ]e [e): viền solid, tiêu đề, mỗi mục "chip message  source(code)".
--- Màu: Diagnostic{Sign,VirtualText}* của theme gốc (lua/theme/groups/); DiagnosticFloat{Chip*,Source,Title} ở
+-- Màu: Diagnostic{Sign,VirtualText}* của base46; DiagnosticFloat{Chip*,Source,Title} ở
 -- lua/theme/highlights.lua.
 local M = {}
 

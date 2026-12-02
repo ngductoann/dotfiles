@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "slatewave" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #282c34;
+@define-color t_float #21252b;
+@define-color t_raised #323843;
+@define-color t_line #2d323c;
+@define-color t_sel_bg #3a4150;
+@define-color t_sel_fg #e2e8f0;
+@define-color t_selection #334155;
+@define-color t_fg #e2e8f0;
+@define-color t_muted #7a8393;
+@define-color t_faint #545c6b;
+@define-color t_accent #7dd3fc;
+@define-color t_border #323843;
+@define-color t_focus #5b90ac;
+@define-color t_error #ef5350;
+@define-color t_warn #fbbf24;

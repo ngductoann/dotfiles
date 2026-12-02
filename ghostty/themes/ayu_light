@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "ayu_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #fafafa
+foreground = #5C6166
+cursor-color = #5C6166
+cursor-text = #fafafa
+selection-background = #eeeeee
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #efddff
+search-selected-foreground = #f0f0f0
+search-selected-background = #A37ACC
+palette = 0=#f0f0f0
+palette = 1=#F07171
+palette = 2=#86B300
+palette = 3=#399EE6
+palette = 4=#55B4D4
+palette = 5=#FA8D3E
+palette = 6=#4CBF99
+palette = 7=#5C6166
+palette = 8=#dfdfdf
+palette = 9=#F07171
+palette = 10=#86B300
+palette = 11=#399EE6
+palette = 12=#55B4D4
+palette = 13=#FA8D3E
+palette = 14=#4CBF99
+palette = 15=#484d52

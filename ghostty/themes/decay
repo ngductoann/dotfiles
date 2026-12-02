@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "decay" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #171B20
+foreground = #b6beca
+cursor-color = #b6beca
+cursor-text = #171B20
+selection-background = #242931
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #4b3125
+search-selected-foreground = #21262e
+search-selected-background = #e9a180
+palette = 0=#21262e
+palette = 1=#70A5EB
+palette = 2=#78DBA9
+palette = 3=#f1cf8a
+palette = 4=#86aaec
+palette = 5=#c68aee
+palette = 6=#e26c7c
+palette = 7=#b6beca
+palette = 8=#485263
+palette = 9=#70A5EB
+palette = 10=#78DBA9
+palette = 11=#f1cf8a
+palette = 12=#86aaec
+palette = 13=#c68aee
+palette = 14=#e26c7c
+palette = 15=#dee1e6

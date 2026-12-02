@@ -39,7 +39,7 @@ o.guicursor = table.concat({
 o.breakindent = true
 o.showbreak = "↪ "
 o.pumheight = 10
--- S: số kết quả tìm hiện ở statusline (plugins/mini-statusline.lua), không qua message
+-- S: số kết quả tìm hiện ở statusline (module "search" ở lua/chadrc.lua), không qua message
 o.shortmess:append({ I = true, c = true, C = true, W = true, S = true })
 
 -- Soạn thảo
@@ -88,7 +88,7 @@ o.foldenable = true
 o.foldtext = "v:lua.require'config.ui'.foldtext()"
 o.fillchars:append({ fold = " ", foldopen = "", foldclose = "", foldsep = " " })
 
-o.showtabline = 0 -- không tabline: tên file ở winbar (config/winbar.lua)
+-- showtabline: tabufline NvChad tự bật khi có từ 2 buffer (plugins/nvchad.lua)
 
 -- Hiệu năng / tmux
 o.updatetime = 200

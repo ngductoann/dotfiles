@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "blossom_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #e6dfdc;
+@define-color float #dfd8d5;
+@define-color raised #d0c9c6;
+@define-color fg #746862;
+@define-color dim #b2aba8;
+@define-color muted #847975;
+@define-color faint #b9b2af;
+@define-color label #8d827d;
+@define-color title #695d57;
+@define-color accent #5f7d9b;
+@define-color soft_fg #695d57;
+@define-color urgent #b28069;
+@define-color warn #a9a29f;
+@define-color ok #6c805c;
+@define-color mode #a9a29f;

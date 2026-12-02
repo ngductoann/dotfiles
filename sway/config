@@ -1,7 +1,7 @@
 # sway config · https://github.com/swaywm/sway/wiki · man 5 sway
 # Màu (client.*, nền desktop): sway/themes/<tên>.conf sinh bởi scripts/themes.lua (đổi theme: scripts/link-dotfiles.sh <tên>).
 # Màn hình khoá: swaylock/config (cũng sinh theo theme) + sway/lock.sh (ảnh nền mờ).
-include ~/.config/sway/themes/kanagawa-wave.conf
+include ~/.config/sway/themes/kanagawa.conf
 # Debian: 50-systemd-user.conf đẩy WAYLAND_DISPLAY/SWAYSOCK… vào systemd/D-Bus (portal, dunst, app mở qua D-Bus cần)
 include /etc/sway/config.d/*
 
@@ -131,6 +131,8 @@ bindsym $mod+Shift+Return exec $term --class=ghostty.floating_term
 bindsym $mod+o exec ~/.config/dotfiles/scripts/opacity.sh
 # Ctrl+Shift+O như Alacritty: chỉ toggle khi đang ở Ghostty/Alacritty, app khác nhận lại phím qua wtype (opacity.sh key)
 bindsym ctrl+shift+o exec ~/.config/dotfiles/scripts/opacity.sh key
+# Đổi theme toàn bộ rice: chọn bằng fuzzel (scripts/theme.sh)
+bindsym $mod+Shift+t exec ~/.config/dotfiles/scripts/theme.sh
 bindsym $mod+Shift+w exec firefox
 bindsym $mod+Shift+v exec pavucontrol
 bindsym $mod+Shift+x exec $lock

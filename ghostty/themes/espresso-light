@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "espresso-light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #ffffff
+foreground = #383838
+cursor-color = #383838
+cursor-text = #ffffff
+selection-background = #ededed
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #f3e2ff
+search-selected-foreground = #f8f8f8
+search-selected-background = #902fe0
+palette = 0=#f8f8f8
+palette = 1=#0781e5
+palette = 2=#c7830f
+palette = 3=#21784f
+palette = 4=#30a69b
+palette = 5=#d06111
+palette = 6=#d92121
+palette = 7=#383838
+palette = 8=#e2e2e2
+palette = 9=#0781e5
+palette = 10=#c7830f
+palette = 11=#21784f
+palette = 12=#30a69b
+palette = 13=#d06111
+palette = 14=#d92121
+palette = 15=#000000

@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "gruvbox_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #F2E5BC;
+@define-color float #e8dbb2;
+@define-color raised #e5d8af;
+@define-color fg #504945;
+@define-color dim #b6a980;
+@define-color muted #867c5f;
+@define-color faint #c0b38a;
+@define-color label #746b5f;
+@define-color title #504945;
+@define-color accent #458588;
+@define-color soft_fg #4c5c5b;
+@define-color urgent #d65d0e;
+@define-color warn #d79921;
+@define-color ok #79740e;
+@define-color mode #d79921;

@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "nord" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #2E3440
+foreground = #E5E9F0
+cursor-color = #E5E9F0
+cursor-text = #2E3440
+selection-background = #434C5E
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #495562
+search-selected-foreground = #3B4252
+search-selected-background = #81A1C1
+palette = 0=#3B4252
+palette = 1=#88C0D0
+palette = 2=#A3BE8C
+palette = 3=#88C0D0
+palette = 4=#81A1C1
+palette = 5=#81A1C1
+palette = 6=#81A1C1
+palette = 7=#E5E9F0
+palette = 8=#4C566A
+palette = 9=#88C0D0
+palette = 10=#A3BE8C
+palette = 11=#88C0D0
+palette = 12=#81A1C1
+palette = 13=#81A1C1
+palette = 14=#81A1C1
+palette = 15=#8FBCBB

@@ -7,8 +7,8 @@
 --   viên host / vị trí = cùng màu mode (= viên vị trí statusline nvim) · tab hiện tại = viên nhạt (= tab tmux)
 local c = require("palette")
 
--- = util.ROUND của nvim: hai đầu tròn của viên thuốc (left: viên nằm bên phải glyph, right: bên trái)
-local RD = { left = "\u{e0b6}", right = "\u{e0b4}" }
+-- = util.ROUND của nvim: hai đầu vuông (khối đặc █) của viên (left: viên nằm bên phải glyph, right: bên trái)
+local RD = { left = "\u{2588}", right = "\u{2588}" }
 
 -- Span màu; bg nil = nền terminal
 local function span(s, fg, bg)

@@ -1,33 +1,15 @@
--- Colorscheme tĩnh: port từ colorscheme gốc (gruvbox.nvim, kanagawa.nvim, everforest, catppuccin/nvim, tokyonight.nvim,
--- nightfox.nvim). Tên colorscheme = tên palette.
+-- Màu dùng chung cho nvim và rice, nguồn duy nhất = theme base46 (NvChad/base46) đang chọn ở lua/chadrc.lua.
 --
---   lua/theme/palettes/<tên>.lua   bảng màu gốc chép nguyên văn (`upstream`, đúng cấu trúc của plugin gốc) + `groups`
---                                  (họ highlight) + "Tên chung" (bg, fg, accent, ansi0–15…) cho app khác và group
---                                  riêng của config
---   lua/theme/groups/<họ>.lua      highlight gốc của plugin (chép nguyên văn): function(c, upstream) -> bảng group
---   lua/theme/init.lua (M.roles)   vai trò mặc định: accent, error, mode_normal… trỏ tới tên màu chung
---   lua/theme/highlights.lua       group riêng của config (statusline, winbar, picker, quickfix…) đè lên groups/
---   colors/<tên>.lua               một dòng: require("theme").load("<tên>")
+--   base46 (plugins/nvchad.lua)   highlight của nvim: theme + integration (compile ra stdpath("data")/base46/)
+--   lua/theme/init.lua            base_30/base_16 của theme base46 => "Tên chung" (bg, fg, red, ansi0–15…) + vai trò
+--                                 (M.roles: accent, bar_accent, mode_*…) cho group riêng của config và app khác
+--   lua/theme/highlights.lua      group RIÊNG của config (chip diagnostic/notify, icon blink, số dòng theo mode…),
+--                                 đặt sau base46 mỗi lần nạp theme (User NvThemeReload)
 --
--- Đổi màu (gọi trước `colorscheme`, hoặc sau đó cũng được: tự nạp lại). Chỉ đổi tên chung/vai trò (group riêng của
--- config + app khác); màu cú pháp là của theme gốc, sửa ở `upstream` trong palette:
---   require("theme").setup({
---     colors = { accent = "#e5c07b", warn = "yellow" },         -- mọi palette; giá trị: hex, tên màu khác, function(c)
---     palettes = { gruvbox = { accent = "#8ec07c" } },  -- chỉ một palette
---     highlights = function(c) return { Comment = { fg = c.fg_muted } } end, -- hoặc bảng; ghi đè cả group
---   })
--- Thêm preset: tạo lua/theme/palettes/<tên>.lua (như các palette có sẵn: upstream + groups + đủ "Tên chung"),
---   lua/theme/groups/<họ>.lua nếu là họ mới, và colors/<tên>.lua chứa `require("theme").load("<tên>")`.
--- App khác: `scripts/link-dotfiles.sh [<tên>]` sinh theme cho mọi app từ palette và link
---   (có <tên>: đổi luôn theme cho tất cả, kể cả nvim).
--- Sửa palette rồi chạy lại `:colorscheme <tên>` là thấy ngay (module được nạp lại mỗi lần load).
+-- Đổi theme: <leader>th (theme picker của NvChad, đổi luôn cả rice), hoặc `scripts/link-dotfiles.sh <tên>`.
+-- Thêm theme riêng: lua/themes/<tên>.lua theo đúng định dạng base46 (base_30, base_16, type, polish_hl).
 local M = {}
 
-M.default = "gruvbox"
-
--- transparent: nền editor (mọi group có bg = nền palette, và nền split không focus) thành NONE => lộ nền
---   terminal (background-opacity của Ghostty, nvim/init.lua đọc). Float/popup/chip vẫn giữ nền riêng cho dễ đọc.
-M.config = { colors = {}, palettes = {}, highlights = {}, transparent = false }
 -- Namespace nền split file không focus (gắn từng cửa sổ ở config/autocmds.lua, màu ở highlights.lua M.inactive)
 M.inactive_ns = vim.api.nvim_create_namespace("user_inactive")
 
@@ -80,7 +62,6 @@ function M.readable(fg, bgs, ratio, toward)
 	return M.blend(toward, fg, hi)
 end
 
--- Vai trò mặc định, dùng chung cho mọi palette. Giá trị: tên màu khác, hex, hoặc function(c) -> hex.
 M.roles = {
 	-- UI
 	accent = "blue",
@@ -140,7 +121,7 @@ M.roles = {
 	mode_command = "fg_emphasis",
 	mode_other = "hint",
 
-	-- 16 màu ANSI (alacritty, ghostty; không dùng :terminal): 0–7 thường, 8–15 sáng. Palette có bảng ANSI riêng thì ghi đè.
+	-- 16 màu ANSI: 0–7 thường, 8–15 sáng (base46 ghi đè bằng bảng TERM bên dưới)
 	ansi0 = "bg",
 	ansi1 = "red",
 	ansi2 = "green",
@@ -247,207 +228,150 @@ end
 -- Nền tối hơn chữ (bản dark), xét trên màu đã giải
 function M.is_dark(c) return to_oklch(c.bg) < to_oklch(c.fg) end
 
--- Màu đã giải của palette (tên chung + vai trò), không áp highlight (vd. dùng cho statusline/plugin khác).
--- Trả thêm `meta` = { groups = họ highlight, upstream = bảng màu gốc của plugin } (không giải: cấu trúc riêng của plugin).
-function M.colors(palette)
-	palette = palette or M.palette or M.default
-	local module = "theme.palettes." .. palette
-	package.loaded[module] = nil
-	local spec = vim.tbl_extend("force", M.roles, require(module), M.config.colors, M.config.palettes[palette] or {})
-	local background = spec.background or "dark"
-	local meta = { groups = spec.groups, upstream = spec.upstream }
-	spec.background, spec.groups, spec.upstream = nil, nil, nil
-	return resolve(spec, palette), background, meta
+-- ─── base46 ────────────────────────────────────────────────────────────────────
+-- 16 màu ANSI = base46/term.lua (vim.g.terminal_color_* của nvim) => terminal, :terminal, tmux cùng một bảng
+local TERM = {
+	"base01",
+	"base08",
+	"base0B",
+	"base0A",
+	"base0D",
+	"base0E",
+	"base0C",
+	"base05",
+	"base03",
+	"base08",
+	"base0B",
+	"base0A",
+	"base0D",
+	"base0E",
+	"base0C",
+	"base07",
+}
+
+-- Theme đang chọn (nvconfig = mặc định của NvChad/ui + lua/chadrc.lua)
+function M.current() return require("nvconfig").base46.theme end
+function M.transparent() return require("nvconfig").base46.transparency == true end
+
+-- Bảng theme base46 gốc ({ base_30, base_16, type, polish_hl }): theme có sẵn của base46, hoặc lua/themes/<tên>.lua
+function M.base46(name)
+	name = name or M.current()
+	for _, mod in ipairs({ "base46.themes." .. name, "themes." .. name }) do
+		package.loaded[mod] = nil
+		local ok, t = pcall(require, mod)
+		if ok and type(t) == "table" and t.base_30 then
+			return t
+		end
+	end
+	error(("theme: không có theme base46 %q"):format(name), 0)
 end
 
--- Highlight gốc của plugin (lua/theme/groups/<họ>.lua). { link = "X" } không kèm thuộc tính khác => chuỗi "X"
--- (highlights.lua lần theo link dạng chuỗi để lấy màu)
-local function upstream_groups(c, meta, palette)
-	if not meta.groups then
-		error(("theme(%s): palette thiếu `groups`"):format(palette), 0)
+-- Mọi theme (base46 + lua/themes/), xếp theo tên
+function M.list()
+	local names, seen = {}, {}
+	for _, dir in ipairs(vim.api.nvim_get_runtime_file("lua/base46/themes", true)) do
+		for file in vim.fs.dir(dir) do
+			seen[file:match("^(.+)%.lua$") or ""] = true
+		end
 	end
-	local module = "theme.groups." .. meta.groups
-	package.loaded[module] = nil
-	local groups = {}
-	for name, spec in pairs(require(module)(c, meta.upstream)) do
-		local only_link = type(spec) == "table" and spec.link ~= nil and next(spec, (next(spec))) == nil
-		groups[name] = only_link and spec.link or spec
+	for _, dir in ipairs(vim.api.nvim_get_runtime_file("lua/themes", true)) do
+		for file in vim.fs.dir(dir) do
+			seen[file:match("^(.+)%.lua$") or ""] = true
+		end
 	end
-	return groups
+	seen[""] = nil
+	for name in pairs(seen) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	return names
 end
 
-local function apply(groups, ns)
-	for name, spec in pairs(groups) do
-		vim.api.nvim_set_hl(ns or 0, name, type(spec) == "string" and { link = spec } or spec)
+-- "Tên chung" từ base_30/base_16, cùng chỗ NvChad dùng màu đó (base46/integrations/defaults, statusline, lsp, git)
+-- => rice trông như nvim: float = NormalFloat, selection = Visual, mode = St_*Mode của statusline…
+local function generic(t)
+	local b, s = t.base_30, t.base_16
+	local spec = {
+		background = t.type == "light" and "light" or "dark",
+		bg = b.black, -- Normal (= base00)
+		fg = s.base05, -- Normal
+		fg_emphasis = b.white, -- CursorLineNr, FloatTitle
+		fg_secondary = function(c) return M.blend(c.fg, c.bg, 0.78) end,
+		-- light_grey (Folded, NvDashButtons) nhiều theme quá mờ trên nền => kéo cho đủ tương phản 3
+		fg_muted = function(c) return M.readable(b.light_grey, { c.bg, c.bg_float }, 3, c.fg) end,
+		fg_faint = b.grey, -- LineNr
+		gray = b.grey_fg, -- Comment
+		bg_raised = b.one_bg, -- Pmenu
+		bg_line = b.black2, -- CursorLine
+		bg_float = b.darker_black, -- NormalFloat
+		bg_selected = b.one_bg2,
+		bg_selection = s.base02, -- Visual
+		red = b.red,
+		orange = b.orange,
+		yellow = b.yellow,
+		green = b.green,
+		cyan = b.cyan,
+		blue = b.blue,
+		purple = b.purple,
+		teal = b.teal or b.cyan,
+		pink = b.pink or b.red,
+		-- IncSearch = nền base09 chữ base01
+		cursearch = s.base09,
+		bg_search_current = s.base09,
+		fg_search_current = s.base01,
+		-- base46/integrations/lsp.lua, git.lua
+		error = b.red,
+		warn = b.yellow,
+		info = b.green,
+		hint = b.purple,
+		added = b.green,
+		changed = b.yellow,
+		removed = b.red,
+		-- St_*Mode của statusline NvChad (số dòng, con trỏ, khối session tmux cùng màu)
+		mode_normal = b.nord_blue,
+		mode_insert = b.dark_purple,
+		mode_visual = b.cyan,
+		mode_replace = b.orange,
+		mode_command = b.green,
+		mode_other = b.teal or b.cyan,
+	}
+	for i, key in ipairs(TERM) do
+		spec["ansi" .. (i - 1)] = s[key]
 	end
+	return spec
 end
 
--- Neovim dùng chung một group cho các tên chỉ khác chữ hoa/thường.
-local function overlay(groups, names, layer)
-	local keys = vim.tbl_keys(layer)
-	table.sort(keys)
-	for _, name in ipairs(keys) do
-		local key = name:lower()
-		local canonical = names[key] or name
-		names[key] = canonical
-		groups[canonical] = layer[name]
-	end
+-- Màu đã giải (tên chung + vai trò) của theme `name` (mặc định: theme đang chọn) và "dark" | "light"
+function M.colors(name)
+	name = name or M.current()
+	local spec = vim.tbl_extend("force", M.roles, generic(M.base46(name)))
+	local background = spec.background
+	spec.background = nil
+	return resolve(spec, name), background
 end
 
-function M.is_active() return M.palette ~= nil and vim.g.colors_name == M.palette end
-
--- Đặt 'background' rồi xoá highlight cũ (trước khi dựng: group vắng mặt đọc mặc định của Neovim, không phải theme cũ)
-local function reset(background)
-	vim.o.termguicolors = true
-	if vim.o.background ~= background then
-		vim.g.colors_name = nil -- tránh đổi 'background' kích nạp lại colorscheme cũ
-		vim.o.background = background
-	end
-	vim.cmd.highlight("clear")
-end
-
--- Dựng toàn bộ highlight của một palette:
---   { editor = {...}, inactive = {...}, background = "dark"|"light", term = { ansi0..15 }, groups = "<họ>" }
-local function build(palette)
-	local c, background, meta = M.colors(palette)
-	local base = upstream_groups(c, meta, palette)
+-- Group riêng của config (highlights.lua) lên trên highlight base46. Gọi sau mỗi lần base46 nạp theme.
+function M.apply()
+	local c = M.colors()
 	package.loaded["theme.highlights"] = nil
 	local ui = require("theme.highlights")
-	local user = M.config.highlights
-	if type(user) == "function" then
-		user = user(c)
-	end
-	reset(background)
-
-	-- groups/ (highlight gốc) → highlights.lua (group riêng của config) → tùy chỉnh (setup highlights). Lớp sau thay cả group.
-	local editor, names = {}, {}
-	overlay(editor, names, ui.editor(c, base))
-	overlay(editor, names, user or {})
-	local inactive = ui.inactive(c)
-	if M.config.transparent then
-		local function clear(groups, bg)
-			for name, spec in pairs(groups) do
-				if type(spec) == "table" and type(spec.bg) == "string" and spec.bg:lower() == bg:lower() then
-					groups[name] = vim.tbl_extend("force", spec, { bg = "NONE" })
+	local editor, inactive = ui.editor(c), ui.inactive(c)
+	if M.transparent() then
+		-- Trong suốt (glassy của base46): nền editor / split không focus => NONE, lộ nền terminal
+		for _, groups in ipairs({ { editor, c.bg }, { inactive, c.bg_inactive } }) do
+			for name, spec in pairs(groups[1]) do
+				if type(spec) == "table" and type(spec.bg) == "string" and spec.bg:lower() == groups[2]:lower() then
+					groups[1][name] = vim.tbl_extend("force", spec, { bg = "NONE" })
 				end
 			end
 		end
-		clear(editor, c.bg)
-		clear(inactive, c.bg_inactive)
 	end
-	local term = {}
-	for i = 0, 15 do
-		term[i + 1] = c["ansi" .. i]
-	end
-	return { editor = editor, inactive = inactive, background = background, term = term, groups = meta.groups }
-end
-
--- Cache: dựng highlight (giải màu + nâng tương phản) chỉ phụ thuộc palette, M.config, phiên bản nvim và file theme mà
---   palette dùng (init.lua, highlights.lua, palettes/<tên>.lua, groups/<họ>.lua + groups/<họ>/) => lưu ra
---   stdpath("cache")/theme/<tên>.mpack kèm khoá = các yếu tố đó (mtime + size file); sửa palette/highlights là tự dựng
---   lại. Cache ghi cả họ (`groups`) => khoá chỉ stat file của họ đó, không quét cả groups/. Config có function
---   (colors/highlights dạng function) => không cache. Xoá cache: :lua require("theme").clear_cache()
--- Khoá là chuỗi thô, không băm: lần gọi đầu vim.fn.sha256 tốn ~3ms, vim.version() ~1ms (api_info) — quá đắt khi cả
---   startup chỉ ~20ms.
-local theme_dir = debug.getinfo(1, "S").source:sub(2):match("(.*)/")
-local cache_dir = vim.fn.stdpath("cache") .. "/theme"
-
--- Chuỗi ổn định (khoá sắp xếp) của giá trị; nil nếu có function
-local function serialize(v)
-	local t = type(v)
-	if t == "function" then
-		return nil
-	elseif t ~= "table" then
-		return t == "string" and ("%q"):format(v) or tostring(v)
-	end
-	local keys = vim.tbl_keys(v)
-	table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
-	local out = {}
-	for _, k in ipairs(keys) do
-		local s = serialize(v[k])
-		if not s then
-			return nil
-		end
-		out[#out + 1] = tostring(k) .. "=" .. s
-	end
-	return "{" .. table.concat(out, ",") .. "}"
-end
-
--- `family`: họ highlight của palette (groups/<họ>); nil => không cache
-local function cache_key(palette, family)
-	local config = serialize(M.config)
-	if not config or type(family) ~= "string" then
-		return nil
-	end
-	-- Dòng đầu của :version ("NVIM v0.13.0-dev-2231+g…"): đổi theo cả bản build nightly
-	local parts = { palette, config, vim.fn.execute("version"):match("NVIM v[^\n]+") or "" }
-	local files = { "init.lua", "highlights.lua", "palettes/" .. palette .. ".lua", "groups/" .. family .. ".lua" }
-	for name, kind in vim.fs.dir(theme_dir .. "/groups/" .. family, { depth = 2 }) do -- file con của họ (nếu có)
-		if kind == "file" then
-			files[#files + 1] = "groups/" .. family .. "/" .. name
+	for _, layer in ipairs({ { editor, 0 }, { inactive, M.inactive_ns } }) do
+		for name, spec in pairs(layer[1]) do
+			vim.api.nvim_set_hl(layer[2], name, type(spec) == "string" and { link = spec } or spec)
 		end
 	end
-	table.sort(files)
-	for _, f in ipairs(files) do
-		local st = vim.uv.fs_stat(theme_dir .. "/" .. f)
-		parts[#parts + 1] = f .. ":" .. (st and (st.mtime.sec .. "." .. st.mtime.nsec .. ":" .. st.size) or "-")
-	end
-	return table.concat(parts, "\n")
-end
-
-local function read_cache(path)
-	local f = io.open(path, "rb")
-	if not f then
-		return nil
-	end
-	local ok, data = pcall(vim.mpack.decode, f:read("a"))
-	f:close()
-	return ok and type(data) == "table" and data or nil
-end
-
-local function write_cache(path, data)
-	vim.fn.mkdir(cache_dir, "p")
-	local f = io.open(path, "wb")
-	if f then
-		f:write(vim.mpack.encode(data))
-		f:close()
-	end
-end
-
-function M.clear_cache() vim.fn.delete(cache_dir, "rf") end
-
-function M.load(palette)
-	palette = palette or M.default
-	local path = cache_dir .. "/" .. palette .. ".mpack"
-	local data = read_cache(path)
-	if data and data.key ~= nil and data.key == cache_key(palette, data.groups) then
-		reset(data.background)
-	else
-		data = build(palette)
-		data.key = cache_key(palette, data.groups)
-		if data.key then
-			write_cache(path, data)
-		end
-	end
-	apply(data.editor)
-	apply(data.inactive, M.inactive_ns)
-	-- :terminal dùng cùng 16 màu ANSI với alacritty/ghostty (= màu terminal của theme gốc)
-	for i, color in ipairs(data.term or {}) do
-		vim.g["terminal_color_" .. (i - 1)] = color
-	end
-	M.palette = palette
-	vim.g.colors_name = palette
-end
-
-function M.setup(opts)
-	M.config = vim.tbl_deep_extend("force", M.config, opts or {})
-	-- highlights có thể là function: không deep-merge, thay luôn
-	if opts and opts.highlights ~= nil then
-		M.config.highlights = opts.highlights
-	end
-	if M.is_active() then
-		vim.cmd.colorscheme(M.palette)
-	end
+	vim.g.colors_name = M.current()
 end
 
 return M

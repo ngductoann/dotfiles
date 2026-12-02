@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "horizon" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #1D1F27
+foreground = #D5D8DA
+cursor-color = #D5D8DA
+cursor-text = #1D1F27
+selection-background = #3a324a
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #4f372b
+search-selected-foreground = #4B4C53
+search-selected-background = #FAB795
+palette = 0=#4B4C53
+palette = 1=#E95678
+palette = 2=#21BFC2
+palette = 3=#FABD2F
+palette = 4=#59C2FF
+palette = 5=#B877DB
+palette = 6=#B877DB
+palette = 7=#D5D8DA
+palette = 8=#4B4C53
+palette = 9=#E95678
+palette = 10=#21BFC2
+palette = 11=#FABD2F
+palette = 12=#59C2FF
+palette = 13=#B877DB
+palette = 14=#B877DB
+palette = 15=#6C6F93

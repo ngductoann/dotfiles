@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "oceanic-light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #d8dee9
+foreground = #343d46
+cursor-color = #343d46
+cursor-text = #d8dee9
+selection-background = #c0c5ce
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #e3c3ad
+search-selected-foreground = #cdd3de
+search-selected-background = #b4713d
+palette = 0=#cdd3de
+palette = 1=#b40b11
+palette = 2=#869235
+palette = 3=#a48c32
+palette = 4=#526f93
+palette = 5=#896a98
+palette = 6=#5b9c90
+palette = 7=#343d46
+palette = 8=#a7adba
+palette = 9=#b40b11
+palette = 10=#869235
+palette = 11=#a48c32
+palette = 12=#526f93
+palette = 13=#896a98
+palette = 14=#5b9c90
+palette = 15=#1b2b34

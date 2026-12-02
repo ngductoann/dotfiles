@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "flouromachine" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #262335;
+@define-color float #1f1c2b;
+@define-color raised #322f47;
+@define-color fg #61E2FF;
+@define-color dim #545076;
+@define-color muted #606d97;
+@define-color faint #4a476b;
+@define-color label #54b8d3;
+@define-color title #ffffff;
+@define-color accent #61E2FF;
+@define-color soft_fg #61E2FF;
+@define-color urgent #FE4450;
+@define-color warn #FFCC00;
+@define-color ok #72F1B8;
+@define-color mode #FFCC00;

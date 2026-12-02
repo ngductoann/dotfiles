@@ -16,7 +16,7 @@ padding = 10
 horizontal_padding = 12
 text_icon_padding = 12
 frame_width = 2 # khung cùng màu nền float (= không viền nét), chỉ thông báo khẩn mới có khung đỏ
-corner_radius = 12
+corner_radius = 0
 separator_height = 0
 sort = urgency_descending
 idle_threshold = 120
@@ -46,7 +46,7 @@ progress_bar_frame_width = 0
 # Thanh tiến trình = width - 2 × horizontal_padding (trải đủ lề chữ)
 progress_bar_min_width = 356
 progress_bar_max_width = 356
-progress_bar_corner_radius = 4 # = nửa progress_bar_height (dunst kẹp về mức này)
+progress_bar_corner_radius = 0
 
 mouse_left_click = do_action, close_current
 mouse_middle_click = close_all

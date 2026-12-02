@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "material-lighter" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #fafafa
+foreground = #435862
+cursor-color = #435862
+cursor-text = #fafafa
+selection-background = #E7E7E8
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #ffdacc
+search-selected-foreground = #EEEEEE
+search-selected-background = #F76D47
+palette = 0=#EEEEEE
+palette = 1=#F59717
+palette = 2=#91B859
+palette = 3=#00BCD4
+palette = 4=#6182B8
+palette = 5=#7C4DFF
+palette = 6=#39ADB5
+palette = 7=#435862
+palette = 8=#D2D4D5
+palette = 9=#F59717
+palette = 10=#91B859
+palette = 11=#00BCD4
+palette = 12=#6182B8
+palette = 13=#7C4DFF
+palette = 14=#39ADB5
+palette = 15=#546e7a

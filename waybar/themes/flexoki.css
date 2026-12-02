@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "flexoki" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #100F0F;
+@define-color float #171616;
+@define-color raised #292626;
+@define-color fg #CECDC3;
+@define-color dim #555050;
+@define-color muted #6a6363;
+@define-color faint #393636;
+@define-color label #a4a39b;
+@define-color title #CECDC3;
+@define-color accent #4385BE;
+@define-color soft_fg #5991bf;
+@define-color urgent #D14D41;
+@define-color warn #D0A215;
+@define-color ok #879A39;
+@define-color mode #D0A215;

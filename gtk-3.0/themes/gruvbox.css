@@ -1,16 +1,16 @@
-/* Sinh từ nvim/lua/theme/palettes/gruvbox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
-@define-color t_bg #1d2021;
-@define-color t_float #3c3836;
-@define-color t_raised #3c3836;
-@define-color t_line #3c3836;
-@define-color t_sel_bg #504945;
-@define-color t_sel_fg #fbf1c7;
-@define-color t_selection #665c54;
-@define-color t_fg #ebdbb2;
-@define-color t_muted #7c6f64;
-@define-color t_faint #665c54;
-@define-color t_accent #fabd2f;
-@define-color t_border #3c3836;
-@define-color t_focus #a27e29;
+/* Sinh từ theme base46 "gruvbox" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #282828;
+@define-color t_float #232323;
+@define-color t_raised #353535;
+@define-color t_line #2e2e2e;
+@define-color t_sel_bg #3f3f3f;
+@define-color t_sel_fg #ebdbb2;
+@define-color t_selection #423e3c;
+@define-color t_fg #d5c4a1;
+@define-color t_muted #73716c;
+@define-color t_faint #4b4b4b;
+@define-color t_accent #458588;
+@define-color t_border #353535;
+@define-color t_focus #396062;
 @define-color t_error #fb4934;
-@define-color t_warn #fabd2f;
+@define-color t_warn #d79921;

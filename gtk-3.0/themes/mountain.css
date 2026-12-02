@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "mountain" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #0f0f0f;
+@define-color t_float #090909;
+@define-color t_raised #191919;
+@define-color t_line #181818;
+@define-color t_sel_bg #222222;
+@define-color t_sel_fg #F0f0f0;
+@define-color t_selection #191919;
+@define-color t_fg #d8d8d8;
+@define-color t_muted #5f5f5f;
+@define-color t_faint #373737;
+@define-color t_accent #9691b3;
+@define-color t_border #191919;
+@define-color t_focus #605d71;
+@define-color t_error #ac8a8c;
+@define-color t_warn #ACA98A;

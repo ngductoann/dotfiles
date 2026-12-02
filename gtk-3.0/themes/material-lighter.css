@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "material-lighter" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #fafafa;
+@define-color t_float #F2F2F2;
+@define-color t_raised #EBEBEB;
+@define-color t_line #EBEBEB;
+@define-color t_sel_bg #E1E1E1;
+@define-color t_sel_fg #435862;
+@define-color t_selection #E7E7E8;
+@define-color t_fg #435862;
+@define-color t_muted #858d92;
+@define-color t_faint #C4C4C4;
+@define-color t_accent #6182b8;
+@define-color t_border #EBEBEB;
+@define-color t_focus #9eb2d2;
+@define-color t_error #e53935;
+@define-color t_warn #F59717;

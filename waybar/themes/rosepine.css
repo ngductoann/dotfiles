@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "rosepine" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #191724;
+@define-color float #13111e;
+@define-color raised #262431;
+@define-color fg #e0def4;
+@define-color dim #474552;
+@define-color muted #656370;
+@define-color faint #3f3d4a;
+@define-color label #b4b2c6;
+@define-color title #e0def4;
+@define-color accent #8bbec7;
+@define-color soft_fg #8bbec7;
+@define-color urgent #eb6f92;
+@define-color warn #f6c177;
+@define-color ok #ABE9B3;
+@define-color mode #f6c177;

@@ -1,45 +1,45 @@
-# Sinh từ nvim/lua/theme/palettes/catppuccin-latte.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ theme base46 "catppuccin-latte" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
 [colors.primary]
-background = "#eff1f5"
-foreground = "#4c4f69"
+background = "#EFF1F5"
+foreground = "#4C4F69"
 
 [colors.cursor]
-text = "#eff1f5"
-cursor = "#4c4f69"
+text = "#EFF1F5"
+cursor = "#4C4F69"
 
 [colors.selection]
 text = "CellForeground"
-background = "#bcc0cc"
+background = "#dbdfe9"
 
 [colors.normal]
-black   = "#9ca0b0"
-red     = "#d20f39"
-green   = "#40a02b"
-yellow  = "#df8e1d"
-blue    = "#1e66f5"
-magenta = "#ea76cb"
-cyan    = "#04a5e5"
-white   = "#4c4f69"
+black   = "#e5e8ef"
+red     = "#E64553"
+green   = "#40A02B"
+yellow  = "#DF8E1D"
+blue    = "#1E66F5"
+magenta = "#8839EF"
+cyan    = "#04A5E5"
+white   = "#4C4F69"
 
 [colors.bright]
-black   = "#8c8fa1"
-red     = "#d20f39"
-green   = "#40a02b"
-yellow  = "#df8e1d"
-blue    = "#1e66f5"
-magenta = "#ea76cb"
-cyan    = "#04a5e5"
-white   = "#4c4f69"
+black   = "#c3c7d3"
+red     = "#E64553"
+green   = "#40A02B"
+yellow  = "#DF8E1D"
+blue    = "#1E66F5"
+magenta = "#8839EF"
+cyan    = "#04A5E5"
+white   = "#6C6F85"
 
 # Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
 [colors.search]
-matches = { foreground = "CellForeground", background = "#A8DAF0" }
-focused_match = { foreground = "#e6e9ef", background = "#d20f39" }
+matches = { foreground = "CellForeground", background = "#ffd2c0" }
+focused_match = { foreground = "#e5e8ef", background = "#FE640B" }
 
 [colors.hints]
-start = { foreground = "#eff1f5", background = "#df8e1d" }
-end = { foreground = "#40a02b", background = "#ccd0da" }
+start = { foreground = "#EFF1F5", background = "#DF8E1D" }
+end = { foreground = "#40A02B", background = "#d1d6e3" }
 
 [colors.footer_bar]
-foreground = "#4c4f69"
-background = "#ccd0da"
+foreground = "#4C4F69"
+background = "#d1d6e3"

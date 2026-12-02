@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "solarized_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #fdf6e3;
+@define-color float #ede7d3;
+@define-color raised #e8dfc9;
+@define-color fg #657b83;
+@define-color dim #b6a99b;
+@define-color muted #838581;
+@define-color faint #c4b8aa;
+@define-color label #869698;
+@define-color title #002b36;
+@define-color accent #268bd2;
+@define-color soft_fg #186798;
+@define-color urgent #dc322f;
+@define-color warn #b58900;
+@define-color ok #859900;
+@define-color mode #b58900;

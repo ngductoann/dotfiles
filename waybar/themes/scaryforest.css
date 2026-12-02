@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "scaryforest" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #121f1d;
+@define-color float #0d1917;
+@define-color raised #1d2b28;
+@define-color fg #dde5e0;
+@define-color dim #455952;
+@define-color muted #5c7068;
+@define-color faint #3a4d47;
+@define-color label #b0b9b5;
+@define-color title #dde5e0;
+@define-color accent #c0b283;
+@define-color soft_fg #c0b283;
+@define-color urgent #3ec195;
+@define-color warn #c0b283;
+@define-color ok #83aa7c;
+@define-color mode #c0b283;

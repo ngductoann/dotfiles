@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "material-deep-ocean" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #0F111A;
+@define-color float #0a0b14;
+@define-color raised #23293e;
+@define-color fg #eeffff;
+@define-color dim #46537d;
+@define-color muted #5a6ba1;
+@define-color faint #3c476b;
+@define-color label #bdcbcd;
+@define-color title #eeffff;
+@define-color accent #82aaff;
+@define-color soft_fg #82aaff;
+@define-color urgent #f07178;
+@define-color warn #ffcb6b;
+@define-color ok #c3e88d;
+@define-color mode #ffcb6b;

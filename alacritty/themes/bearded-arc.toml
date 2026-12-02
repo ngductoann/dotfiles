@@ -1,0 +1,45 @@
+# Sinh từ theme base46 "bearded-arc" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+[colors.primary]
+background = "#1c2433"
+foreground = "#c3cfd9"
+
+[colors.cursor]
+text = "#1c2433"
+cursor = "#c3cfd9"
+
+[colors.selection]
+text = "CellForeground"
+background = "#303847"
+
+[colors.normal]
+black   = "#262e3d"
+red     = "#FF738A"
+green   = "#3CEC85"
+yellow  = "#EACD61"
+blue    = "#69C3FF"
+magenta = "#22ECDB"
+cyan    = "#77aed7"
+white   = "#c3cfd9"
+
+[colors.bright]
+black   = "#444c5b"
+red     = "#FF738A"
+green   = "#3CEC85"
+yellow  = "#EACD61"
+blue    = "#69C3FF"
+magenta = "#22ECDB"
+cyan    = "#77aed7"
+white   = "#08bdba"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#5b3927" }
+focused_match = { foreground = "#262e3d", background = "#FF955C" }
+
+[colors.hints]
+start = { foreground = "#1c2433", background = "#EACD61" }
+end = { foreground = "#3CEC85", background = "#262e3d" }
+
+[colors.footer_bar]
+foreground = "#c3cfd9"
+background = "#262e3d"

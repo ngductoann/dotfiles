@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "tundra" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #111827;
+@define-color float #0b1221;
+@define-color raised #1e2534;
+@define-color fg #F3F4F6;
+@define-color dim #4a5160;
+@define-color muted #5f6675;
+@define-color faint #3e4554;
+@define-color label #c1c4c8;
+@define-color title #FFFFFF;
+@define-color accent #A5B4FC;
+@define-color soft_fg #A5B4FC;
+@define-color urgent #FCA5A5;
+@define-color warn #E8D4B0;
+@define-color ok #B5E8B0;
+@define-color mode #E8D4B0;

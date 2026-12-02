@@ -27,7 +27,7 @@ local function leave()
 	local wo = vim.wo[0][0]
 	vim.w.user_ui = { cul = wo.cursorline, rnu = wo.relativenumber, buf = vim.api.nvim_get_current_buf() }
 	wo.cursorline, wo.relativenumber = false, false
-	set_inactive(0, theme.is_active() and vim.bo.buftype == "")
+	set_inactive(0, vim.bo.buftype == "")
 end
 local function restore(saved)
 	local wo = vim.wo[0][0]
@@ -68,9 +68,9 @@ au("BufWinEnter", {
 	end,
 })
 
--- Số dòng hiện tại cùng màu khối mode của statusline (group CursorLineNr<Mode> ở theme/highlights.lua).
+-- Số dòng hiện tại cùng màu khối mode của statusline (group CursorLineNr<Mode> ở theme/highlights.lua, = St_*Mode).
 -- Chỉ đổi link khi nhóm mode đổi (đổi highlight => vẽ lại toàn màn hình).
--- Cùng bảng mode của mini.statusline (terminal/r/! => Other)
+-- terminal/r/! => Other
 local MODE_HL = {
 	n = "Normal",
 	i = "Insert",
@@ -85,9 +85,6 @@ local MODE_HL = {
 }
 local mode_hl
 local function mode_color()
-	if not theme.is_active() then
-		return
-	end
 	local link = "CursorLineNr" .. (MODE_HL[vim.api.nvim_get_mode().mode:sub(1, 1)] or "Other")
 	if link ~= mode_hl then
 		local current = vim.api.nvim_get_hl(0, { name = "CursorLineNr", create = false }).link
@@ -105,7 +102,7 @@ au("ColorScheme", {
 		for _, win in ipairs(vim.api.nvim_list_wins()) do
 			local saved = vim.w[win].user_ui
 			local buf = vim.api.nvim_win_get_buf(win)
-			set_inactive(win, theme.is_active() and saved ~= nil and saved.buf == buf and vim.bo[buf].buftype == "")
+			set_inactive(win, saved ~= nil and saved.buf == buf and vim.bo[buf].buftype == "")
 		end
 	end,
 })
@@ -116,7 +113,7 @@ au("FileType", {
 	callback = function() vim.opt_local.wrap = true end,
 })
 -- Markdown: ẩn ký hiệu **, `, [](url) trên các dòng không có con trỏ (dòng đang sửa vẫn hiện đủ).
--- Màu @markup.* của theme gốc (lua/theme/groups/)
+-- Màu @markup.* của base46 (integration treesitter)
 au("FileType", {
 	pattern = "markdown",
 	callback = function()

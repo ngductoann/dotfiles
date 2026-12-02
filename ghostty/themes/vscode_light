@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "vscode_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #FFFFFF
+foreground = #343434
+cursor-color = #343434
+cursor-text = #FFFFFF
+selection-background = #dfdfdf
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #d3eeff
+search-selected-foreground = #efefef
+search-selected-background = #0451A5
+palette = 0=#efefef
+palette = 1=#007ACC
+palette = 2=#C72E0F
+palette = 3=#AF00DB
+palette = 4=#0000FF
+palette = 5=#0064C1
+palette = 6=#007ACC
+palette = 7=#343434
+palette = 8=#d7d7d7
+palette = 9=#007ACC
+palette = 10=#C72E0F
+palette = 11=#AF00DB
+palette = 12=#0000FF
+palette = 13=#0064C1
+palette = 14=#007ACC
+palette = 15=#424242

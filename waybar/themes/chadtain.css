@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "chadtain" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #1a2026;
+@define-color float #151b21;
+@define-color raised #242a30;
+@define-color fg #bebebe;
+@define-color dim #474d53;
+@define-color muted #656a6f;
+@define-color faint #42484e;
+@define-color label #9a9b9d;
+@define-color title #b0b0b0;
+@define-color accent #6b8bab;
+@define-color soft_fg #8e9eae;
+@define-color urgent #ac8a8c;
+@define-color warn #c4c19e;
+@define-color ok #8aac8b;
+@define-color mode #c4c19e;

@@ -120,7 +120,7 @@ end
 map("<leader>cx", fix_all, "Fix all (eslint/oxlint)", { name = "eslint" })
 map("<leader>cx", fix_all, "Fix all (eslint/oxlint)", { name = "oxlint" })
 map("<leader>ch", "<cmd>LspClangdSwitchSourceHeader<cr>", "Switch source/header", { name = "clangd" })
--- Tô các chỗ dùng symbol dưới cursor (màu LspReference* của theme gốc): snacks.words (plugins/snacks.lua)
+-- Tô các chỗ dùng symbol dưới cursor (màu LspReference* của base46): snacks.words (plugins/snacks.lua)
 
 -- Giữ gq của ftplugin hoặc người dùng. Format mã nguồn dùng <leader>cf.
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -135,9 +135,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- Sửa thẻ mở/đóng (html, jsx...) cùng lúc nếu server hỗ trợ linkedEditingRange.
 vim.lsp.linked_editing_range.enable(true)
 
--- Màu từ LSP (documentColor: cssls, tailwindcss...): bật sẵn từ nvim 0.12; đổi kiểu thành ô màu trước mã màu, như
--- màu hex của plugins/mini-hipatterns.lua (buffer có server documentColor thì mini.hipatterns nhường).
-vim.lsp.document_color.enable(true, nil, { style = require("config.util").COLOR_SWATCH })
+-- Màu từ LSP (documentColor: cssls, tailwindcss...) + mã hex: colorify của NvChad/ui (lua/chadrc.lua), nó tự tắt
+-- vim.lsp.document_color native để không vẽ hai ô màu.
 
 -- Codelens (run test, số references... ngay trên hàm: jdtls, gopls, rust-analyzer).
 -- Mặc định TẮT (dòng ảo chèn giữa code => rối, màn hình nhảy khi lens về muộn).

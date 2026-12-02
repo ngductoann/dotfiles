@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "ayu_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #fafafa;
+@define-color t_float #f3f3f3;
+@define-color t_raised #ebebeb;
+@define-color t_line #efefef;
+@define-color t_sel_bg #e1e1e1;
+@define-color t_sel_fg #26292f;
+@define-color t_selection #eeeeee;
+@define-color t_fg #5C6166;
+@define-color t_muted #8b8d8f;
+@define-color t_faint #cdcdcd;
+@define-color t_accent #399EE6;
+@define-color t_border #ebebeb;
+@define-color t_focus #86c3ee;
+@define-color t_error #E65050;
+@define-color t_warn #E6BA7E;

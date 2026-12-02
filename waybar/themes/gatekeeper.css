@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "gatekeeper" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #101010;
+@define-color float #0a0a0a;
+@define-color raised #1e1e1e;
+@define-color fg #d8d9dd;
+@define-color dim #3d3d3d;
+@define-color muted #5f6060;
+@define-color faint #363636;
+@define-color label #acadb0;
+@define-color title #cccdd1;
+@define-color accent #29adff;
+@define-color soft_fg #29adff;
+@define-color urgent #ff1a67;
+@define-color warn #fff024;
+@define-color ok #00e756;
+@define-color mode #fff024;

@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "chocolate" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #252221;
+@define-color t_float #201d1c;
+@define-color t_raised #2f2c2b;
+@define-color t_line #2b2827;
+@define-color t_sel_bg #393635;
+@define-color t_sel_fg #cdc0ad;
+@define-color t_selection #2f2c2b;
+@define-color t_fg #c8bAA4;
+@define-color t_muted #6f6c6a;
+@define-color t_faint #4d4a49;
+@define-color t_accent #7d92a2;
+@define-color t_border #2f2c2b;
+@define-color t_focus #5a656e;
+@define-color t_error #c65f5f;
+@define-color t_warn #d9b27c;

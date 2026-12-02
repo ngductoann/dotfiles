@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "chadtain" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #1a2026
+foreground = #bebebe
+cursor-color = #bebebe
+cursor-text = #1a2026
+selection-background = #292f35
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #4c3834
+search-selected-foreground = #242a30
+search-selected-background = #C9938A
+palette = 0=#242a30
+palette = 1=#ac8a8c
+palette = 2=#8aac8b
+palette = 3=#aca98a
+palette = 4=#7797b7
+palette = 5=#948fb1
+palette = 6=#8aabac
+palette = 7=#bebebe
+palette = 8=#2e343a
+palette = 9=#ac8a8c
+palette = 10=#8aac8b
+palette = 11=#aca98a
+palette = 12=#7797b7
+palette = 13=#948fb1
+palette = 14=#8aabac
+palette = 15=#b0b0b0

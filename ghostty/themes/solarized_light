@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "solarized_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #fdf6e3
+foreground = #657b83
+cursor-color = #657b83
+cursor-text = #fdf6e3
+selection-background = #eae3cb
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #ffd6c7
+search-selected-foreground = #eee8d5
+search-selected-background = #cb4b16
+palette = 0=#eee8d5
+palette = 1=#dc322f
+palette = 2=#859900
+palette = 3=#b58900
+palette = 4=#268bd2
+palette = 5=#6c71c4
+palette = 6=#2aa198
+palette = 7=#657b83
+palette = 8=#93a1a1
+palette = 9=#dc322f
+palette = 10=#859900
+palette = 11=#b58900
+palette = 12=#268bd2
+palette = 13=#6c71c4
+palette = 14=#2aa198
+palette = 15=#002b36

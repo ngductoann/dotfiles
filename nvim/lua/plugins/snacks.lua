@@ -2,27 +2,26 @@
 -- theo event):
 --   notifier   thay mini.notify       vim.notify ở góc phải trên (dưới winbar), kiểu toast tự vẽ, <leader>n lịch sử,
 --              <leader>un xoá
---   dashboard  thay mini.starter      start screen khi mở nvim trống (config/dashboard.lua)
 --   indent     thay indent-blankline  vạch indent "│" + scope "╎" của khối đang đứng (nạp ở file đầu tiên)
 --   picker     thay mini.pick/extra   layout + vim.ui.select ở config/pick.lua, phím ở plugins/snacks-picker.lua
---   explorer   thay oil.nvim          sidebar file (<leader>e, plugins/snacks-picker.lua); mở thư mục (nvim .) => explorer
 --   bufdelete  thay mini.bufremove    xoá buffer giữ layout (<leader>bd / <leader>bo ở config/keymaps.lua)
 --   bigfile    thay autocmd tự viết   file > 1.5MB hoặc dòng trung bình > 1000 ký tự => filetype "bigfile"
 --   words      thay autocmd tự viết   tô các chỗ dùng symbol dưới con trỏ (LSP documentHighlight, LspReference*)
 --   zen        thay zen tự viết       <leader>uz: buffer hiện tại căn giữa, rộng textwidth + 4 (không có: 90 cột)
 --   input      thay vim.ui.input      prompt float cạnh con trỏ (LSP rename, dap, code action...), tự gán ở UIEnter
---   rename     thay lsp_file_methods  đổi tên file báo LSP sửa import: <leader>cR (config/lsp.lua), explorer
+--   rename     thay lsp_file_methods  đổi tên file báo LSP sửa import: <leader>cR (config/lsp.lua), nvim-tree
 --   keymap     thay LspAttach map tay keymap theo LSP method / tên client / filetype (config/lsp.lua, jdtls.lua)
 --   statuscolumn  thay gutter tự viết  [mark/sign] số dòng [fold đóng/git] (giống LazyVim, snacks tự gán 'statuscolumn')
 --   toggle     thay map bật/tắt tay   <leader>u*: thông báo Enabled/Disabled (cuối file; plugin khác map ở file riêng)
 --   scope      text object ii/ai (khối indent / treesitter đang đứng), [i ]i nhảy tới mép trên / dưới của khối
---   image      mở ảnh / pdf (explorer, :e x.png) thành ảnh qua kitty graphics (Ghostty, tmux allow-passthrough);
+--   image      mở ảnh / pdf (:e x.png) thành ảnh qua kitty graphics (Ghostty, tmux allow-passthrough);
 --              picker preview ảnh sẵn. Không render ảnh trong markdown/html/css (doc): khỏi parse thêm buffer code
 --   scratch    <leader>. buffer nháp theo filetype + cwd + branch (lưu tự động), <leader>S chọn; nháp lua: <CR> chạy
 --   gitbrowse  <leader>go mở file/dòng trên GitHub/GitLab..., <leader>gY copy link (plugins/snacks-picker.lua)
 --   debug      dd(...) in giá trị ra notifier kèm vị trí gọi, bt() in backtrace (debug config Lua)
--- Màu: Snacks* của theme gốc (lua/theme/groups/), thiếu thì link mặc định của snacks; group tự thêm của dashboard ở
--- lua/theme/highlights.lua. Icon: mini.icons (nạp trước, plugins/mini-icons.lua).
+-- Màu: Snacks* của base46 (lua/chadrc.lua): picker theo ui.telescope.style (integration "snacks"), indent theo
+-- hl_add (màu blankline của NvChad); thiếu thì link mặc định của snacks. Nạp sau NvChad (init.lua) => base46 đã đặt màu.
+-- Màn hình khởi động = nvdash (NvChad/ui, lua/chadrc.lua). Icon: mini.icons (nạp trước, plugins/mini-icons.lua).
 vim.pack.add({ "https://github.com/folke/snacks.nvim" })
 
 local util = require("config.util")
@@ -71,7 +70,7 @@ end
 
 require("snacks").setup({
 	-- LSP progress không qua notify (basedpyright/jdtls/lua_ls gửi sau mỗi lần sửa => spam): ⟳ cạnh tên server ở
-	-- statusline (plugins/mini-statusline.lua). Tiêu đề = icon mức trên viền "solid" như mọi float.
+	-- statusline (lsp_msg của NvChad). Tiêu đề = icon mức trên viền "solid" như mọi float.
 	notifier = {
 		style = toast,
 		width = { min = 40, max = 0.45 },
@@ -80,7 +79,6 @@ require("snacks").setup({
 		icons = { error = util.SEV_ICON[1], warn = util.SEV_ICON[2], info = util.SEV_ICON[3] }, -- như diagnostic
 		more_format = " ↓ %d dòng ",
 	},
-	dashboard = require("config.dashboard"),
 	indent = {
 		indent = { char = "│" },
 		scope = { char = "╎" },
@@ -100,7 +98,6 @@ require("snacks").setup({
 			local buf = ctx.buf
 			vim.bo[buf].undofile = false
 			vim.b[buf].completion = false
-			vim.b[buf].minihipatterns_disable = true
 			for _, win in ipairs(vim.fn.win_findbuf(buf)) do
 				bigfile_window(win)
 			end
@@ -127,8 +124,6 @@ require("snacks").setup({
 		},
 	},
 	picker = require("config.pick").opts,
-	-- Bật module explorer => replace_netrw: mở thư mục (nvim ., :e dir) thành explorer (netrw tắt ở init.lua)
-	explorer = {},
 	input = {},
 	-- Như LazyVim (mặc định snacks): trái mark (a-z) rồi sign (diagnostic/DAP/test), phải fold đóng rồi Git (icon
 	-- foldclose ở options.lua). Setup gán thẳng 'statuscolumn' = snacks (không qua wrapper: hàm này chạy mỗi dòng mỗi
@@ -162,6 +157,21 @@ require("snacks").setup({
 	scroll = { enabled = true },
 })
 
+-- Gutter gọn hơn 1 ô: snacks luôn đệm mỗi bên thành 2 ô, nhưng sign bên phải (git "▎"/"", fold "") chỉ rộng 1
+-- ô => cắt dấu cách đệm cuối. M.get gọi M._get qua bảng (kết quả vẫn được snacks cache theo dòng). Chỉ khớp khi có
+-- cột phải: "<icon> %*%T" (sign có hl) hoặc "  %T" (dòng trống); "12 %T" (không cột phải) giữ nguyên.
+do
+	local sc = require("snacks.statuscolumn")
+	local get = sc._get
+	sc._get = function()
+		local s, n = get():gsub(" (%%%*)%%T$", "%1%%T", 1)
+		if n == 0 then
+			s = s:gsub("  %%T$", " %%T", 1)
+		end
+		return s
+	end
+end
+
 -- Debug Lua: :lua dd(vim.lsp.get_clients()) => notifier (giữ vim.print gốc cho :=)
 _G.dd = function(...) Snacks.debug.inspect(...) end
 _G.bt = function() Snacks.debug.backtrace() end
@@ -191,13 +201,18 @@ toggle.option("spell", { name = "Spelling" }):map("<leader>us")
 toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
 toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")
 toggle.line_number():map("<leader>ul")
--- <leader>uC là chọn colorscheme (plugins/snacks-picker.lua), <leader>uc là codelens
+-- <leader>uC / <leader>th là theme picker NvChad (plugins/nvchad.lua), <leader>uc là codelens
 toggle
 	.option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2, name = "Conceal Level" })
 	:map("<leader>uK")
--- showtabline = 0 ở options.lua (winbar thay tabline): bật tạm khi dùng nhiều tab
-toggle.option("showtabline", { off = 0, on = vim.o.showtabline > 0 and vim.o.showtabline or 2, name = "Tabline" }):map("<leader>uA")
-toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
+-- Nền trong suốt của base46 cho phiên này (không ghi chadrc: mặc định đọc từ ghostty/config, $mod+o đổi cả hai)
+toggle({
+	name = "Transparent Background",
+	get = function() return require("nvconfig").base46.transparency == true end,
+	set = function(state) require("plugins.nvchad").set_transparency(state) end,
+}):map("<leader>ub")
+-- Tabufline NvChad tự bật khi có từ 2 buffer; tắt tạm để thêm chỗ
+toggle.option("showtabline", { off = 0, on = 2, name = "Tabline" }):map("<leader>uA")
 toggle.diagnostics():map("<leader>ud")
 -- Global (snacks mặc định chỉ buffer hiện tại): gopls/vtsls hiện rất nhiều nên tắt sẵn, bật một lần cho mọi buffer
 toggle({

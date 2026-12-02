@@ -1,4 +1,4 @@
-# Sinh từ nvim/lua/theme/palettes/kanagawa-wave.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ theme base46 "kanagawa" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
 ignore-empty-password
 show-failed-attempts
 indicator-caps-lock
@@ -11,25 +11,25 @@ color=1F1F28
 scaling=fill
 line-uses-inside
 separator-color=00000000
-key-hl-color=7E9CD8
+key-hl-color=7FB4CA
 bs-hl-color=FF9E3B
-caps-lock-key-hl-color=E6C384
+caps-lock-key-hl-color=FF9E3B
 caps-lock-bs-hl-color=FF9E3B
-inside-color=16161Dd9
-inside-clear-color=16161Dd9
-inside-caps-lock-color=16161Dd9
-inside-ver-color=16161Dd9
-inside-wrong-color=16161Dd9
-ring-color=586a92
+inside-color=191922d9
+inside-clear-color=191922d9
+inside-caps-lock-color=191922d9
+inside-ver-color=191922d9
+inside-wrong-color=191922d9
+ring-color=597889
 ring-clear-color=FF9E3B
-ring-caps-lock-color=E6C384
-ring-ver-color=7E9CD8
-ring-wrong-color=E82424
-text-color=DCD7BA
+ring-caps-lock-color=FF9E3B
+ring-ver-color=7FB4CA
+ring-wrong-color=d8616b
+text-color=c8c3a6
 text-clear-color=FF9E3B
-text-caps-lock-color=E6C384
-text-ver-color=7E9CD8
-text-wrong-color=E82424
+text-caps-lock-color=FF9E3B
+text-ver-color=7FB4CA
+text-wrong-color=d8616b
 layout-bg-color=00000000
 layout-border-color=00000000
-layout-text-color=727169
+layout-text-color=6a696e

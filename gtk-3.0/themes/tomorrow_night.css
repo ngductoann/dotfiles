@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "tomorrow_night" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #1d1f21;
+@define-color t_float #191b1d;
+@define-color t_raised #2d2f31;
+@define-color t_line #232527;
+@define-color t_sel_bg #353b45;
+@define-color t_sel_fg #C5C8C2;
+@define-color t_selection #373b41;
+@define-color t_fg #c5c8c6;
+@define-color t_muted #676e7b;
+@define-color t_faint #434547;
+@define-color t_accent #6f8dab;
+@define-color t_border #2d2f31;
+@define-color t_focus #4e6174;
+@define-color t_error #cc6666;
+@define-color t_warn #d7bd8d;

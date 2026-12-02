@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "nightlamp" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #18191f;
+@define-color float #13141a;
+@define-color raised #27282e;
+@define-color fg #b8af9e;
+@define-color dim #48494f;
+@define-color muted #656567;
+@define-color faint #3d3e44;
+@define-color label #958e82;
+@define-color title #e0d6bd;
+@define-color accent #5a6986;
+@define-color soft_fg #899099;
+@define-color urgent #a67476;
+@define-color warn #ccb89c;
+@define-color ok #8aa387;
+@define-color mode #ccb89c;

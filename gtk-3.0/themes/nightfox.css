@@ -1,16 +1,16 @@
-/* Sinh từ nvim/lua/theme/palettes/nightfox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại. */
+/* Sinh từ theme base46 "nightfox" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
 @define-color t_bg #192330;
-@define-color t_float #131a24;
-@define-color t_raised #212e3f;
-@define-color t_line #29394f;
-@define-color t_sel_bg #3c5372;
-@define-color t_sel_fg #d6d6d7;
-@define-color t_selection #2b3b51;
-@define-color t_fg #cdcecf;
-@define-color t_muted #71839b;
-@define-color t_faint #39506d;
+@define-color t_float #121c29;
+@define-color t_raised #252f3c;
+@define-color t_line #202a37;
+@define-color t_sel_bg #313b48;
+@define-color t_sel_fg #cdcecf;
+@define-color t_selection #313b48;
+@define-color t_fg #c0c8d5;
+@define-color t_muted #646e7b;
+@define-color t_faint #495360;
 @define-color t_accent #719cd6;
-@define-color t_border #212e3f;
+@define-color t_border #252f3c;
 @define-color t_focus #4e6c94;
 @define-color t_error #c94f6d;
 @define-color t_warn #dbc074;

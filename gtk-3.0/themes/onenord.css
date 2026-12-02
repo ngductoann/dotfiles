@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "onenord" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #2a303c;
+@define-color t_float #252b37;
+@define-color t_raised #343a46;
+@define-color t_line #2f3541;
+@define-color t_sel_bg #3e4450;
+@define-color t_sel_fg #D8DEE9;
+@define-color t_selection #434C5E;
+@define-color t_fg #bfc5d0;
+@define-color t_muted #737984;
+@define-color t_faint #4d535f;
+@define-color t_accent #7797b7;
+@define-color t_border #343a46;
+@define-color t_focus #586e86;
+@define-color t_error #d57780;
+@define-color t_warn #EBCB8B;

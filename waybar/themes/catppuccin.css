@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "catppuccin" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #1E1D2D;
+@define-color float #191828;
+@define-color raised #2d2c3c;
+@define-color fg #bfc6d4;
+@define-color dim #4e4d5d;
+@define-color muted #686877;
+@define-color faint #474656;
+@define-color label #9ca1af;
+@define-color title #D9E0EE;
+@define-color accent #89B4FA;
+@define-color soft_fg #89B4FA;
+@define-color urgent #F38BA8;
+@define-color warn #FAE3B0;
+@define-color ok #ABE9B3;
+@define-color mode #FAE3B0;

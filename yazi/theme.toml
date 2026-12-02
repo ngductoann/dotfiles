@@ -1,99 +1,99 @@
-# Sinh từ nvim/lua/theme/palettes/kanagawa-wave.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ theme base46 "kanagawa" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
 #:schema https://yazi-rs.github.io/schemas/theme.json
 
 [mgr]
-cwd = { fg = "#7E9CD8", bold = true }
-find_keyword  = { fg = "#223249", bg = "#FF9E3B", bold = true }
-find_position = { fg = "#E6C384" }
-symlink_target = { fg = "#727169", italic = true }
-marker_copied   = { fg = "#76946A", bg = "#76946A" }
-marker_cut      = { fg = "#C34043", bg = "#C34043" }
-marker_marked   = { fg = "#7AA89F", bg = "#7AA89F" }
-marker_selected = { fg = "#E6C384", bg = "#E6C384" }
+cwd = { fg = "#7FB4CA", bold = true }
+find_keyword  = { fg = "#2a2a37", bg = "#ffa066", bold = true }
+find_position = { fg = "#FF9E3B" }
+symlink_target = { fg = "#6a696e", italic = true }
+marker_copied   = { fg = "#98BB6C", bg = "#98BB6C" }
+marker_cut      = { fg = "#d8616b", bg = "#d8616b" }
+marker_marked   = { fg = "#A3D4D5", bg = "#A3D4D5" }
+marker_selected = { fg = "#FF9E3B", bg = "#FF9E3B" }
 border_symbol = "│"
-border_style  = { fg = "#2A2A37" }
+border_style  = { fg = "#272730" }
 
 [indicator]
-parent  = { fg = "#DCD7BA", bg = "#363646" }
-current = { fg = "#DCD7BA", bg = "#2D4F67", bold = true }
-preview = { bg = "#363646" }
+parent  = { fg = "#c8c3a6", bg = "#25252e" }
+current = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
+preview = { bg = "#25252e" }
 padding = { open = " ", close = " " } # giữ thẳng cột với dòng không trỏ
 
 [status]
-perm_sep   = { fg = "#54546D" }
-perm_type  = { fg = "#7E9CD8" }
-perm_read  = { fg = "#E6C384" }
-perm_write = { fg = "#FF5D62" }
+perm_sep   = { fg = "#43434c" }
+perm_type  = { fg = "#7FB4CA" }
+perm_read  = { fg = "#FF9E3B" }
+perm_write = { fg = "#d8616b" }
 perm_exec  = { fg = "#98BB6C" }
-progress_label  = { fg = "#DCD7BA", bold = true }
-progress_normal = { fg = "#7E9CD8", bg = "#2A2A37" }
-progress_error  = { fg = "#E82424", bg = "#2A2A37" }
+progress_label  = { fg = "#c8c3a6", bold = true }
+progress_normal = { fg = "#7FB4CA", bg = "#272730" }
+progress_error  = { fg = "#d8616b", bg = "#272730" }
 
 [which]
-mask            = { bg = "#16161D" }
-border          = { fg = "#54546D" }
-cand            = { fg = "#7E9CD8", bold = true }
-rest            = { fg = "#727169" }
-desc            = { fg = "#DCD7BA" }
-separator_style = { fg = "#54546D" }
+mask            = { bg = "#191922" }
+border          = { fg = "#43434c" }
+cand            = { fg = "#7FB4CA", bold = true }
+rest            = { fg = "#6a696e" }
+desc            = { fg = "#c8c3a6" }
+separator_style = { fg = "#43434c" }
 
 [confirm]
-border  = { fg = "#54546D" }
-title   = { fg = "#7E9CD8", bold = true }
-btn_yes = { fg = "#DCD7BA", bg = "#2D4F67", bold = true }
-btn_no  = { fg = "#727169" }
+border  = { fg = "#43434c" }
+title   = { fg = "#7FB4CA", bold = true }
+btn_yes = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
+btn_no  = { fg = "#6a696e" }
 
 [spot]
-border   = { fg = "#54546D" }
-title    = { fg = "#7E9CD8", bold = true }
-tbl_col  = { fg = "#7E9CD8" }
-tbl_cell = { fg = "#DCD7BA", bg = "#2D4F67" }
+border   = { fg = "#43434c" }
+title    = { fg = "#7FB4CA", bold = true }
+tbl_col  = { fg = "#7FB4CA" }
+tbl_cell = { fg = "#DCD7BA", bg = "#2f2f38" }
 
 [notify]
-title_info  = { fg = "#658594" }
+title_info  = { fg = "#98BB6C" }
 title_warn  = { fg = "#FF9E3B" }
-title_error = { fg = "#E82424" }
+title_error = { fg = "#d8616b" }
 
 [pick]
-border   = { fg = "#54546D" }
-active   = { fg = "#DCD7BA", bg = "#2D4F67", bold = true }
-inactive = { fg = "#DCD7BA" }
+border   = { fg = "#43434c" }
+active   = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
+inactive = { fg = "#c8c3a6" }
 
 [input]
-border   = { fg = "#586a92" }
-title    = { fg = "#7E9CD8" }
-value    = { fg = "#DCD7BA" }
+border   = { fg = "#597889" }
+title    = { fg = "#7FB4CA" }
+value    = { fg = "#c8c3a6" }
 selected = { bg = "#223249" }
 
 [cmp]
-border   = { fg = "#54546D" }
-active   = { fg = "#DCD7BA", bg = "#2D4F67", bold = true }
-inactive = { fg = "#DCD7BA" }
+border   = { fg = "#43434c" }
+active   = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
+inactive = { fg = "#c8c3a6" }
 
 [tasks]
-border  = { fg = "#54546D" }
-title   = { fg = "#7E9CD8", bold = true }
-hovered = { fg = "#DCD7BA", bg = "#2D4F67", bold = true }
+border  = { fg = "#43434c" }
+title   = { fg = "#7FB4CA", bold = true }
+hovered = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
 
 [help]
-border  = { fg = "#54546D" }
-chord   = { fg = "#7E9CD8" }
-action  = { fg = "#727169" }
-hovered = { fg = "#DCD7BA", bg = "#2D4F67", bold = true }
+border  = { fg = "#43434c" }
+chord   = { fg = "#7FB4CA" }
+action  = { fg = "#6a696e" }
+hovered = { fg = "#DCD7BA", bg = "#2f2f38", bold = true }
 
 # Màu tên file: cùng ý với dircolors (thư mục xanh dương, chạy được xanh lá, ảnh vàng, media tím, nén đỏ)
 [filetype]
 rules = [
-	{ mime = "**/image/*", fg = "#E6C384" },
-	{ mime = "**/{audio,video}/*", fg = "#957FB8" },
-	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#FF5D62" },
-	{ mime = "**/application/{pdf,doc,rtf}", fg = "#7AA89F" },
-	{ mime = "vfs/{absent,stale}", fg = "#54546D" },
-	{ url = "*", is = "orphan", fg = "#E82424", italic = true },
-	{ url = "*", is = "link", fg = "#7AA89F" },
+	{ mime = "**/image/*", fg = "#FF9E3B" },
+	{ mime = "**/{audio,video}/*", fg = "#a48ec7" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#d8616b" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#A3D4D5" },
+	{ mime = "vfs/{absent,stale}", fg = "#43434c" },
+	{ url = "*", is = "orphan", fg = "#d8616b", italic = true },
+	{ url = "*", is = "link", fg = "#A3D4D5" },
 	{ url = "*", is = "exec", fg = "#98BB6C" },
-	{ url = "*", is = "dummy", fg = "#1F1F28", bg = "#E82424" },
-	{ url = "*/", is = "dummy", fg = "#1F1F28", bg = "#E82424" },
-	{ url = "*/", fg = "#7E9CD8", bold = true },
-	{ url = "*", fg = "#DCD7BA" },
+	{ url = "*", is = "dummy", fg = "#1F1F28", bg = "#d8616b" },
+	{ url = "*/", is = "dummy", fg = "#1F1F28", bg = "#d8616b" },
+	{ url = "*/", fg = "#7FB4CA", bold = true },
+	{ url = "*", fg = "#c8c3a6" },
 ]

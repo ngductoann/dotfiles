@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "chadracula-evondev" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #141423;
+@define-color float #19192c;
+@define-color raised #23233d;
+@define-color fg #E9E9F4;
+@define-color dim #4b4b83;
+@define-color muted #6060a4;
+@define-color faint #414171;
+@define-color label #babac6;
+@define-color title #F8F8F2;
+@define-color accent #2CCCFF;
+@define-color soft_fg #2CCCFF;
+@define-color urgent #FF5555;
+@define-color warn #F1FA8C;
+@define-color ok #50FA7B;
+@define-color mode #F1FA8C;

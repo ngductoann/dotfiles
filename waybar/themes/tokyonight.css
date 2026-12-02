@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "tokyonight" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #1a1b26;
+@define-color float #16161e;
+@define-color raised #24283b;
+@define-color fg #a9b1d6;
+@define-color dim #565f89;
+@define-color muted #5e6688;
+@define-color faint #40486a;
+@define-color label #8a90af;
+@define-color title #c0caf5;
+@define-color accent #7aa2f7;
+@define-color soft_fg #7aa2f7;
+@define-color urgent #f7768e;
+@define-color warn #e0af68;
+@define-color ok #9ece6a;
+@define-color mode #e0af68;

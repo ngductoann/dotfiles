@@ -1,0 +1,45 @@
+# Sinh từ theme base46 "catppuccin" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+[colors.primary]
+background = "#1E1D2D"
+foreground = "#bfc6d4"
+
+[colors.cursor]
+text = "#1E1D2D"
+cursor = "#bfc6d4"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2f2e3e"
+
+[colors.normal]
+black   = "#282737"
+red     = "#F38BA8"
+green   = "#ABE9B3"
+yellow  = "#FAE3B0"
+blue    = "#89B4FA"
+magenta = "#CBA6F7"
+cyan    = "#89DCEB"
+white   = "#bfc6d4"
+
+[colors.bright]
+black   = "#383747"
+red     = "#F38BA8"
+green   = "#ABE9B3"
+yellow  = "#FAE3B0"
+blue    = "#89B4FA"
+magenta = "#CBA6F7"
+cyan    = "#89DCEB"
+white   = "#D9E0EE"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#4d382a" }
+focused_match = { foreground = "#282737", background = "#F8BD96" }
+
+[colors.hints]
+start = { foreground = "#1E1D2D", background = "#FAE3B0" }
+end = { foreground = "#ABE9B3", background = "#2d2c3c" }
+
+[colors.footer_bar]
+foreground = "#bfc6d4"
+background = "#2d2c3c"

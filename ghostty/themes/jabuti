@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "jabuti" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #292A37
+foreground = #c0cbe3
+cursor-color = #c0cbe3
+cursor-text = #292A37
+selection-background = #3c3e51
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #5a4638
+search-selected-foreground = #343545
+search-selected-background = #efb993
+palette = 0=#343545
+palette = 1=#ec6a88
+palette = 2=#3FDAA4
+palette = 3=#e1c697
+palette = 4=#3FC6DE
+palette = 5=#be95ff
+palette = 6=#ff7eb6
+palette = 7=#c0cbe3
+palette = 8=#45475d
+palette = 9=#ec6a88
+palette = 10=#3FDAA4
+palette = 11=#e1c697
+palette = 12=#3FC6DE
+palette = 13=#be95ff
+palette = 14=#ff7eb6
+palette = 15=#ffffff

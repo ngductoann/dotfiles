@@ -1,0 +1,45 @@
+# Sinh từ theme base46 "mito-laser" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+[colors.primary]
+background = "#201947"
+foreground = "#eee8d5"
+
+[colors.cursor]
+text = "#201947"
+cursor = "#eee8d5"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2e2466"
+
+[colors.normal]
+black   = "#271e56"
+red     = "#ff047d"
+green   = "#859900"
+yellow  = "#b58900"
+blue    = "#268bd2"
+magenta = "#6c71c4"
+cyan    = "#2aa198"
+white   = "#eee8d5"
+
+[colors.bright]
+black   = "#352975"
+red     = "#ff047d"
+green   = "#859900"
+yellow  = "#b58900"
+blue    = "#268bd2"
+magenta = "#6c71c4"
+cyan    = "#2aa198"
+white   = "#fdf6e3"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#593626" }
+focused_match = { foreground = "#271e56", background = "#c85106" }
+
+[colors.hints]
+start = { foreground = "#201947", background = "#b58900" }
+end = { foreground = "#859900", background = "#2e2466" }
+
+[colors.footer_bar]
+foreground = "#eee8d5"
+background = "#2e2466"

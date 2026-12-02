@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "mito-laser" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #201947;
+@define-color t_float #1d1741;
+@define-color t_raised #2e2466;
+@define-color t_line #271e56;
+@define-color t_sel_bg #352975;
+@define-color t_sel_fg #eee8d5;
+@define-color t_selection #2e2466;
+@define-color t_fg #eee8d5;
+@define-color t_muted #6d5dc6;
+@define-color t_faint #423494;
+@define-color t_accent #268bd2;
+@define-color t_border #2e2466;
+@define-color t_focus #245d9a;
+@define-color t_error #ff047d;
+@define-color t_warn #b58900;

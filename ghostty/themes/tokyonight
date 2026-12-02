@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "tokyonight" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #1a1b26
+foreground = #a9b1d6
+cursor-color = #a9b1d6
+cursor-text = #1a1b26
+selection-background = #2f3549
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #51301d
+search-selected-foreground = #16161e
+search-selected-background = #ff9e64
+palette = 0=#16161e
+palette = 1=#73daca
+palette = 2=#9ece6a
+palette = 3=#0db9d7
+palette = 4=#2ac3de
+palette = 5=#bb9af7
+palette = 6=#b4f9f8
+palette = 7=#a9b1d6
+palette = 8=#444b6a
+palette = 9=#73daca
+palette = 10=#9ece6a
+palette = 11=#0db9d7
+palette = 12=#2ac3de
+palette = 13=#bb9af7
+palette = 14=#b4f9f8
+palette = 15=#d5d6db

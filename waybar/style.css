@@ -5,8 +5,8 @@
    mode = viên đặc @mode; còn lại chữ @label thẳng trên nền đảo, icon mờ bằng <span alpha> (config.jsonc).
    Rê chuột lên module = viên nhạt @fg 8% (biết bấm được).
    Thang khoảng cách (px): đảo cách mép màn hình 8 (= gaps sway) · viên trong đảo cách mép đảo 5 trên/dưới ·
-   lề chữ trong viên 10 · bo góc: đảo 12, viên 8. */
-@import url("themes/kanagawa-wave.css");
+   lề chữ trong viên 10 · góc vuông (không bo). */
+@import url("themes/kanagawa.css");
 
 * {
 	font-family: "Maple Mono NF", "DejaVu Sans Mono", monospace;
@@ -29,15 +29,15 @@ window#waybar {
 .modules-left,
 .modules-center,
 .modules-right {
-	background-color: alpha(@float, 0.9); /* opacity.sh */
-	border-radius: 12px;
+	background-color: @float; /* opacity.sh */
+	border-radius: 0;
 	padding: 0 5px;
 }
 
 /* Tooltip = float nvim: nền @float, không viền nét */
 tooltip {
 	background-color: @float;
-	border-radius: 10px;
+	border-radius: 0;
 }
 tooltip label {
 	color: @fg;
@@ -61,7 +61,7 @@ tooltip label {
 #custom-power {
 	margin: 5px 0;
 	padding: 0 10px;
-	border-radius: 8px;
+	border-radius: 0;
 	color: @label;
 	transition: background-color 150ms ease, color 150ms ease;
 }
@@ -84,13 +84,13 @@ tooltip label {
 	font-size: 13pt;
 }
 
-/* Workspace: số trong viên bo góc. Hiện tại = viên nhạt dài hơn (= tab tmux) · màn hình khác = chữ sáng ·
+/* Workspace: số trong viên góc vuông. Hiện tại = viên nhạt dài hơn (= tab tmux) · màn hình khác = chữ sáng ·
    có cửa sổ = mờ · trống (1–5 luôn hiện) = rất mờ · urgent = viên đặc đỏ */
 #workspaces button {
 	margin: 5px 1px;
 	padding: 0 8px;
 	min-width: 10px;
-	border-radius: 8px;
+	border-radius: 0;
 	color: @muted;
 	background-color: transparent;
 	transition: all 200ms ease;
@@ -148,7 +148,7 @@ tooltip label {
 }
 #tray > .needs-attention {
 	background-color: @urgent;
-	border-radius: 6px;
+	border-radius: 0;
 }
 
 #pulseaudio.muted,

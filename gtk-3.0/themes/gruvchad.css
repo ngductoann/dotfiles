@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "gruvchad" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #1e2122;
+@define-color t_float #1a1d1e;
+@define-color t_raised #282b2c;
+@define-color t_line #242728;
+@define-color t_sel_bg #393c3d;
+@define-color t_sel_fg #c7b89d;
+@define-color t_selection #36393a;
+@define-color t_fg #c0b196;
+@define-color t_muted #696b69;
+@define-color t_faint #484b4c;
+@define-color t_accent #6d8dad;
+@define-color t_border #282b2c;
+@define-color t_focus #4d6275;
+@define-color t_error #ec6b64;
+@define-color t_warn #d6b676;

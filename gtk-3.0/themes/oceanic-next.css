@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "oceanic-next" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #1B2B34;
+@define-color t_float #15252e;
+@define-color t_raised #25353e;
+@define-color t_line #21313a;
+@define-color t_sel_bg #2e3e47;
+@define-color t_sel_fg #D8DEE9;
+@define-color t_selection #4F5B66;
+@define-color t_fg #C0C5Ce;
+@define-color t_muted #64747d;
+@define-color t_faint #43535c;
+@define-color t_accent #6699CC;
+@define-color t_border #25353e;
+@define-color t_focus #486d8f;
+@define-color t_error #EC5F67;
+@define-color t_warn #FAC863;

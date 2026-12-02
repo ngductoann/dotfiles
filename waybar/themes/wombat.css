@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "wombat" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #222222;
+@define-color float #1b1b1b;
+@define-color raised #333333;
+@define-color fg #d6d2c9;
+@define-color dim #535353;
+@define-color muted #6c6c6b;
+@define-color faint #4b4b4b;
+@define-color label #aeaba4;
+@define-color title #e4e0d7;
+@define-color accent #88B8F6;
+@define-color soft_fg #88B8F6;
+@define-color urgent #FF8F7E;
+@define-color warn #efdeab;
+@define-color ok #AEE474;
+@define-color mode #efdeab;

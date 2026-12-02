@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "eldritch" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #171928;
+@define-color float #131421;
+@define-color raised #292D48;
+@define-color fg #ABB4DA;
+@define-color dim #4D5588;
+@define-color muted #6770AA;
+@define-color faint #444B78;
+@define-color label #8a92b3;
+@define-color title #EBFAFA;
+@define-color accent #04D1F9;
+@define-color soft_fg #04D1F9;
+@define-color urgent #F16C75;
+@define-color warn #F1FC79;
+@define-color ok #37F499;
+@define-color mode #F1FC79;

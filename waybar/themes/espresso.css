@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "espresso" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #171717;
+@define-color float #0d0d0d;
+@define-color raised #242424;
+@define-color fg #d9d9d9;
+@define-color dim #575757;
+@define-color muted #888888;
+@define-color faint #424242;
+@define-color label #aeaeae;
+@define-color title #d9d9d9;
+@define-color accent #76bef9;
+@define-color soft_fg #76bef9;
+@define-color urgent #ff7575;
+@define-color warn #e9a144;
+@define-color ok #7dc5a2;
+@define-color mode #e9a144;

@@ -1,45 +1,45 @@
-# Sinh từ nvim/lua/theme/palettes/gruvbox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ theme base46 "gruvbox" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
 [colors.primary]
-background = "#1d2021"
-foreground = "#ebdbb2"
+background = "#282828"
+foreground = "#d5c4a1"
 
 [colors.cursor]
-text = "#1d2021"
-cursor = "#ebdbb2"
+text = "#282828"
+cursor = "#d5c4a1"
 
 [colors.selection]
 text = "CellForeground"
-background = "#665c54"
+background = "#423e3c"
 
 [colors.normal]
-black   = "#1d2021"
-red     = "#cc241d"
-green   = "#98971a"
-yellow  = "#d79921"
-blue    = "#458588"
-magenta = "#b16286"
-cyan    = "#689d6a"
-white   = "#a89984"
-
-[colors.bright]
-black   = "#928374"
+black   = "#3c3836"
 red     = "#fb4934"
 green   = "#b8bb26"
 yellow  = "#fabd2f"
 blue    = "#83a598"
 magenta = "#d3869b"
 cyan    = "#8ec07c"
-white   = "#ebdbb2"
+white   = "#d5c4a1"
+
+[colors.bright]
+black   = "#484442"
+red     = "#fb4934"
+green   = "#b8bb26"
+yellow  = "#fabd2f"
+blue    = "#83a598"
+magenta = "#d3869b"
+cyan    = "#8ec07c"
+white   = "#fbf1c7"
 
 # Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
 [colors.search]
-matches = { foreground = "CellForeground", background = "#4c3a16" }
-focused_match = { foreground = "#1d2021", background = "#fe8019" }
+matches = { foreground = "CellForeground", background = "#5f3e29" }
+focused_match = { foreground = "#3c3836", background = "#fe8019" }
 
 [colors.hints]
-start = { foreground = "#1d2021", background = "#fabd2f" }
-end = { foreground = "#b8bb26", background = "#3c3836" }
+start = { foreground = "#282828", background = "#d79921" }
+end = { foreground = "#b8bb26", background = "#353535" }
 
 [colors.footer_bar]
-foreground = "#ebdbb2"
-background = "#3c3836"
+foreground = "#d5c4a1"
+background = "#353535"

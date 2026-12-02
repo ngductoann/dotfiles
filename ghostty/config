@@ -24,7 +24,7 @@ confirm-close-surface = false
 # Trong suốt: chỉ nền mặc định, ô có màu nền riêng (float nvim, chip) vẫn đục.
 # nvim/tmux để nền "default" khi transparent để lộ ra lớp này.
 # Bật/tắt: scripts/opacity.sh ($mod+o / Ctrl+Shift+O trong sway) sửa dòng dưới, nvim đọc dòng này lúc khởi động.
-background-opacity = 0.9
+background-opacity = 1.0
 
 # --- Cursor ----------------------------------------------------------------
 cursor-style = block
@@ -48,4 +48,4 @@ keybind = ctrl+shift+o=unbind
 
 # --- Màu: ghostty/themes/<tên>, sinh từ palette nvim bởi scripts/themes.lua ---
 # Đổi theme cho mọi app: ~/.config/dotfiles/scripts/link-dotfiles.sh <tên>
-theme = kanagawa-wave
+theme = kanagawa

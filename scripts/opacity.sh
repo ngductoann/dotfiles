@@ -68,11 +68,11 @@ if [ -f "$wb" ]; then
 	printf '%s\n' "$content" >"$wb"
 fi
 
-# nvim đang mở: nạp lại colorscheme với transparent mới
+# nvim đang mở: base46 nạp lại theme với transparency mới (plugins/nvchad.lua)
 for sock in "${XDG_RUNTIME_DIR:-/nonexistent}"/nvim.*.0 /tmp/nvim."$(id -un)"/*/nvim.*.0; do
 	[ -S "$sock" ] || continue
 	timeout 2 nvim --server "$sock" --remote-expr \
-		"luaeval('pcall(function() require(\"theme\").setup({ transparent = $want }) end)')" >/dev/null 2>&1 &
+		"luaeval('pcall(function() require(\"plugins.nvchad\").set_transparency($want) end)')" >/dev/null 2>&1 &
 done
 wait
 

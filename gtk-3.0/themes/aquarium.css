@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "aquarium" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #20202A;
+@define-color t_float #1c1c26;
+@define-color t_raised #2a2a34;
+@define-color t_line #25252f;
+@define-color t_sel_bg #34343e;
+@define-color t_sel_fg #ced4df;
+@define-color t_selection #3D4059;
+@define-color t_fg #bac0cb;
+@define-color t_muted #696a74;
+@define-color t_faint #484852;
+@define-color t_accent #CDDBF9;
+@define-color t_border #2a2a34;
+@define-color t_focus #8890a6;
+@define-color t_error #ebb9b9;
+@define-color t_warn #E6DFB8;

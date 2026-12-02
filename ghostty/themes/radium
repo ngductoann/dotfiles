@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "radium" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #101317
+foreground = #c5c5c6
+cursor-color = #c5c5c6
+cursor-text = #101317
+selection-background = #23262a
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #41281d
+search-selected-foreground = #1a1d21
+search-selected-background = #f0a988
+palette = 0=#1a1d21
+palette = 1=#37d99e
+palette = 2=#e87979
+palette = 3=#e5d487
+palette = 4=#5fb0fc
+palette = 5=#c397d8
+palette = 6=#37d99e
+palette = 7=#c5c5c6
+palette = 8=#2b2e32
+palette = 9=#37d99e
+palette = 10=#e87979
+palette = 11=#e5d487
+palette = 12=#5fb0fc
+palette = 13=#c397d8
+palette = 14=#37d99e
+palette = 15=#d4d4d5

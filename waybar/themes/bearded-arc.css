@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "bearded-arc" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #1c2433;
+@define-color float #19212e;
+@define-color raised #262e3d;
+@define-color fg #c3cfd9;
+@define-color dim #4e5665;
+@define-color muted #656e7c;
+@define-color faint #444c5b;
+@define-color label #9ea9b4;
+@define-color title #ABB7C1;
+@define-color accent #69C3FF;
+@define-color soft_fg #69C3FF;
+@define-color urgent #FF738A;
+@define-color warn #EACD61;
+@define-color ok #3CEC85;
+@define-color mode #EACD61;

@@ -18,7 +18,7 @@
 		"percent": { "type": 3, "color": { "green": "green", "yellow": "yellow", "red": "red" } }
 	},
 	"modules": [
-		{ "type": "custom", "format": "{#90}╭─────────────╮" },
+		{ "type": "custom", "format": "{#90}┌─────────────┐" },
 		{ "type": "title", "key": "│ {#34}{#90}  user     │", "format": "{#1;37}{user-name}{#0;90}@{#1;34}{host-name}" },
 		{ "type": "custom", "format": "{#90}├──── {#34}sys{#90} ────┤" },
 		{ "type": "os", "key": "│ {#34}{#90}  os       │" },
@@ -38,7 +38,7 @@
 		{ "type": "memory", "key": "│ {#34}󰍛{#90}  memory   │" },
 		{ "type": "disk", "key": "│ {#34}󰋊{#90}  disk     │", "folders": "/", "format": "{size-percentage-bar} {size-used} / {size-total}" },
 		{ "type": "battery", "key": "│ {#34}󰁹{#90}  battery  │", "format": "{capacity-bar} {capacity} {status}" },
-		{ "type": "custom", "format": "{#90}╰─────────────╯" },
+		{ "type": "custom", "format": "{#90}└─────────────┘" },
 		"break",
 		{ "type": "custom", "format": "  {#31}●  {#32}●  {#34}●  {#34}●  {#35}●  {#36}●  {#37}●  {#90}●" }
 	]

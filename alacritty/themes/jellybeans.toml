@@ -1,0 +1,45 @@
+# Sinh từ theme base46 "jellybeans" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+[colors.primary]
+background = "#151515"
+foreground = "#d9d9c4"
+
+[colors.cursor]
+text = "#151515"
+cursor = "#d9d9c4"
+
+[colors.selection]
+text = "CellForeground"
+background = "#3a3a3a"
+
+[colors.normal]
+black   = "#2e2e2e"
+red     = "#C6B5DA"
+green   = "#99ad6a"
+yellow  = "#e1b655"
+blue    = "#8fa5cd"
+magenta = "#e18be1"
+cyan    = "#99ad6a"
+white   = "#d9d9c4"
+
+[colors.bright]
+black   = "#424242"
+red     = "#C6B5DA"
+green   = "#99ad6a"
+yellow  = "#e1b655"
+blue    = "#8fa5cd"
+magenta = "#e18be1"
+cyan    = "#99ad6a"
+white   = "#f1f1e5"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#3e2f11" }
+focused_match = { foreground = "#2e2e2e", background = "#c99f4a" }
+
+[colors.hints]
+start = { foreground = "#151515", background = "#fad07a" }
+end = { foreground = "#99ad6a", background = "#252525" }
+
+[colors.footer_bar]
+foreground = "#d9d9c4"
+background = "#252525"

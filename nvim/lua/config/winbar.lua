@@ -1,11 +1,11 @@
--- Winbar ở mọi cửa sổ file thường, kiểu "viên thuốc" như statusline (plugins/mini-statusline.lua):
---   focus:    (<icon> tên file ●)                  (viên nhạt bar_soft chữ màu nhấn = tab tmux)
---   khác:     (<icon> tên file ●)    <E> 2 <W> 1   (viên bg_raised chữ mờ; mép phải = diagnostic của split đó,
---                                                 vì statusline toàn cục chỉ nói về cửa sổ focus)
--- Hai dạng cùng bề rộng phần tên => đổi focus không làm chữ nhảy.
+-- Winbar ở mọi cửa sổ file thường (tabufline NvChad ở trên chỉ cho biết buffer nào đang mở, không cho biết split nào
+-- chứa file nào):
+--   focus:    <icon> tên file ●  › <icon> symbol › <icon> symbol   (tên đậm, breadcrumb)
+--   khác:     <icon> tên file ●                       <E> 2 <W> 1   (chữ mờ; mép phải = diagnostic của split đó,
+--                                                                   vì statusline toàn cục chỉ nói về cửa sổ focus)
 -- Tên file: basename, thêm thư mục cha khi 2 split trong tab trùng tên (thư mục cha rút gọn kiểu pathshorten,
 -- giữ đủ chỗ cần để không trùng: src/f/a.lua · spec/f/a.lua); ● (util.ICONS.modified) khi đã sửa. Split hẹp: tên dài cắt đầu thành …/x.lua.
--- Split focus: sau viên tên là breadcrumb symbol (nvim-navic, plugins/navic.lua):  › <icon> symbol › <icon> symbol
+-- Split focus: sau tên là breadcrumb symbol (nvim-navic, plugins/navic.lua):  › <icon> symbol › <icon> symbol
 --   (symbol trong cùng sáng đậm); hẹp thì %< cắt phần breadcrumb. Xem toàn bộ symbol: picker <leader>ss.
 -- Màu WinBar* ở lua/theme/highlights.lua (split khác: namespace user_inactive).
 -- Chỉ đụng cửa sổ file thường (buftype ""): qf, explorer, dashboard, help... giữ winbar riêng của chúng.
@@ -16,7 +16,7 @@ local util = require("config.util")
 local M = {}
 -- render() luôn mở đầu bằng %#..#: kết quả %{} bị bỏ khoảng trắng ở đầu
 local WINBAR = "%{%v:lua.require'config.winbar'.render()%}"
-local ROUND, ICONS = util.ROUND, util.ICONS
+local ICONS = util.ICONS
 local escape, is_file_buffer = util.stl_escape, util.is_file_buffer
 local strwidth = vim.fn.strdisplaywidth
 
@@ -62,35 +62,16 @@ function M.render()
 	local max = math.max(8, math.floor(api.nvim_win_get_width(0) / 2))
 	local name = escape(truncate(vim.w.user_winbar_name or "", max))
 	local file = vim.fn.expand("%:t")
-	-- Icon cùng màu chữ của khối (icon màu trên nền accent khó đọc); hai dạng cùng bề rộng
+	-- Icon cùng màu chữ; hai dạng cùng bề rộng phần tên => đổi focus không làm chữ nhảy
 	local icon = _G.MiniIcons and file ~= "" and MiniIcons.get("file", file) .. " " or ""
 	-- Trong %{}, cửa sổ hiện tại tạm là cửa sổ đang vẽ; g:actual_curwin là cửa sổ focus thật.
 	if api.nvim_get_current_win() ~= tonumber(vim.g.actual_curwin) then
-		-- Split khác: viên bg_raised (nền quanh viên = bg_inactive ở namespace riêng)
-		local modified = vim.bo.modified and " %#WinBarModified#" .. ICONS.modified .. "%#WinBarNCChip#" or ""
-		return "%#WinBarNCCap#"
-			.. ROUND.left
-			.. "%#WinBarNCChip#"
-			.. icon
-			.. name
-			.. modified
-			.. "%#WinBarNCCap#"
-			.. ROUND.right
-			.. "%#WinBarNC#"
-			.. diagnostics()
+		-- Split khác (nền quanh = bg_inactive ở namespace riêng)
+		local modified = vim.bo.modified and " %#WinBarModified#" .. ICONS.modified .. "%#WinBarNC#" or ""
+		return "%#WinBarNC# " .. icon .. name .. modified .. diagnostics()
 	end
-	local modified = vim.bo.modified and " %#WinBarFileModified#" .. ICONS.modified .. "%#WinBarFile#" or ""
-	return "%#WinBarFileCap#"
-		.. ROUND.left
-		.. "%#WinBarFile#"
-		.. icon
-		.. name
-		.. modified
-		.. "%#WinBarFileCap#"
-		.. ROUND.right
-		.. "%#WinBar#%<"
-		.. breadcrumbs()
-		.. "%#WinBar# "
+	local modified = vim.bo.modified and " %#WinBarModified#" .. ICONS.modified or ""
+	return "%#WinBarFile# " .. icon .. name .. modified .. "%#WinBar#%<" .. breadcrumbs() .. "%#WinBar# "
 end
 
 local function disambiguate(label, path, siblings)

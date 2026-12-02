@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "everblush" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #141b1e;
+@define-color float #10171a;
+@define-color raised #1e2528;
+@define-color fg #dadada;
+@define-color dim #464d50;
+@define-color muted #606769;
+@define-color faint #3c4346;
+@define-color label #aeb0b1;
+@define-color title #dadada;
+@define-color accent #67b0e8;
+@define-color soft_fg #67b0e8;
+@define-color urgent #e57474;
+@define-color warn #e5c76b;
+@define-color ok #8ccf7e;
+@define-color mode #e5c76b;

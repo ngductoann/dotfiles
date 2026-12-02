@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "zenburn" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #383838;
+@define-color t_float #303030;
+@define-color t_raised #464646;
+@define-color t_line #3f3f3f;
+@define-color t_sel_bg #4d4d4d;
+@define-color t_sel_fg #ffffff;
+@define-color t_selection #464646;
+@define-color t_fg #dcdccc;
+@define-color t_muted #81817e;
+@define-color t_faint #5b5b5b;
+@define-color t_accent #7cb8bb;
+@define-color t_border #464646;
+@define-color t_focus #618587;
+@define-color t_error #dca3a3;
+@define-color t_warn #e0cf9f;

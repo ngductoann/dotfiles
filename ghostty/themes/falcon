@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "falcon" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #020222
+foreground = #eeeef5
+cursor-color = #eeeef5
+cursor-text = #020222
+selection-background = #161636
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #212122
+search-selected-foreground = #0b0b2b
+search-selected-background = #B4B4B9
+palette = 0=#0b0b2b
+palette = 1=#BFDAFF
+palette = 2=#C8D0E3
+palette = 3=#FFC552
+palette = 4=#FFC552
+palette = 5=#8BCCBF
+palette = 6=#B4B4B9
+palette = 7=#eeeef5
+palette = 8=#202040
+palette = 9=#BFDAFF
+palette = 10=#C8D0E3
+palette = 11=#FFC552
+palette = 12=#FFC552
+palette = 13=#8BCCBF
+palette = 14=#B4B4B9
+palette = 15=#F8F8FF

@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "penumbra_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #FFF7ED
+foreground = #636363
+cursor-color = #636363
+cursor-text = #FFF7ED
+selection-background = #F2E6D4
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #d4e5ff
+search-selected-foreground = #FFF7ED
+search-selected-background = #5a79c1
+palette = 0=#FFF7ED
+palette = 1=#ca7081
+palette = 2=#3ea57b
+palette = 3=#BA823A
+palette = 4=#4380bc
+palette = 5=#ac78bd
+palette = 6=#22839b
+palette = 7=#636363
+palette = 8=#CECECE
+palette = 9=#ca7081
+palette = 10=#3ea57b
+palette = 11=#BA823A
+palette = 12=#4380bc
+palette = 13=#ac78bd
+palette = 14=#22839b
+palette = 15=#24272B

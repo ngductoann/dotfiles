@@ -1,0 +1,45 @@
+# Sinh từ theme base46 "eldritch" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+[colors.primary]
+background = "#171928"
+foreground = "#ABB4DA"
+
+[colors.cursor]
+text = "#171928"
+cursor = "#ABB4DA"
+
+[colors.selection]
+text = "CellForeground"
+background = "#262b43"
+
+[colors.normal]
+black   = "#21253a"
+red     = "#F16C75"
+green   = "#F1FC79"
+yellow  = "#F7C67F"
+blue    = "#7081D0"
+magenta = "#A48CF2"
+cyan    = "#04D1F9"
+white   = "#ABB4DA"
+
+[colors.bright]
+black   = "#3B4261"
+red     = "#F16C75"
+green   = "#F1FC79"
+yellow  = "#F7C67F"
+blue    = "#7081D0"
+magenta = "#A48CF2"
+cyan    = "#04D1F9"
+white   = "#FFFFFF"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#512b2c" }
+focused_match = { foreground = "#21253a", background = "#F16C75" }
+
+[colors.hints]
+start = { foreground = "#171928", background = "#F1FC79" }
+end = { foreground = "#37F499", background = "#292D48" }
+
+[colors.footer_bar]
+foreground = "#ABB4DA"
+background = "#292D48"

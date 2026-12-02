@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "decay" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #171B20;
+@define-color t_float #111519;
+@define-color t_raised #262a2f;
+@define-color t_line #1e2227;
+@define-color t_sel_bg #2f3338;
+@define-color t_sel_fg #dee1e6;
+@define-color t_selection #242931;
+@define-color t_fg #b6beca;
+@define-color t_muted #62676c;
+@define-color t_faint #41454a;
+@define-color t_accent #86aaec;
+@define-color t_border #262a2f;
+@define-color t_focus #5a719a;
+@define-color t_error #e26c7c;
+@define-color t_warn #ecd3a0;

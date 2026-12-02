@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "github_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #ffffff;
+@define-color t_float #f3f5f7;
+@define-color t_raised #eaecee;
+@define-color t_line #edeff1;
+@define-color t_sel_bg #e1e3e5;
+@define-color t_sel_fg #24292e;
+@define-color t_selection #e1e3e5;
+@define-color t_fg #383d42;
+@define-color t_muted #8c8e91;
+@define-color t_faint #c7c9cb;
+@define-color t_accent #0D7FDD;
+@define-color t_border #eaecee;
+@define-color t_focus #6eb2eb;
+@define-color t_error #DE2C2E;
+@define-color t_warn #dbab09;

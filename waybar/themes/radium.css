@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "radium" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #101317;
+@define-color float #0a0d11;
+@define-color raised #212428;
+@define-color fg #c5c5c6;
+@define-color dim #45484c;
+@define-color muted #5f6165;
+@define-color faint #3e4145;
+@define-color label #9d9ea0;
+@define-color title #d4d4d5;
+@define-color accent #7ab0df;
+@define-color soft_fg #7ab0df;
+@define-color urgent #f87070;
+@define-color warn #ffe59e;
+@define-color ok #37d99e;
+@define-color mode #ffe59e;

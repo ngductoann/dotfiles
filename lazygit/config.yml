@@ -2,22 +2,22 @@
 # scripts/themes.lua ghi đè khối đó theo theme đang dùng (đổi theme: scripts/link-dotfiles.sh <tên>).
 gui:
   nerdFontsVersion: "3"
-  border: rounded # bo góc như float nvim, popup tmux, fuzzel
+  border: single # góc vuông như float nvim, popup tmux, fuzzel
   showBottomLine: false
   # theme:begin
   theme:
-    activeBorderColor: ["#586a92", bold]
-    inactiveBorderColor: ["#2A2A37"]
-    searchingActiveBorderColor: ["#E6C384", bold]
-    optionsTextColor: ["#7E9CD8"]
-    selectedLineBgColor: ["#2D4F67"]
-    inactiveViewSelectedLineBgColor: ["#363646"]
-    cherryPickedCommitFgColor: ["#7E9CD8"]
-    cherryPickedCommitBgColor: ["#2A2A37"]
-    markedBaseCommitFgColor: ["#7E9CD8"]
-    markedBaseCommitBgColor: ["#2A2A37"]
-    unstagedChangesColor: ["#C34043"]
-    defaultFgColor: ["#DCD7BA"]
+    activeBorderColor: ["#597889", bold]
+    inactiveBorderColor: ["#272730"]
+    searchingActiveBorderColor: ["#FF9E3B", bold]
+    optionsTextColor: ["#7FB4CA"]
+    selectedLineBgColor: ["#2f2f38"]
+    inactiveViewSelectedLineBgColor: ["#25252e"]
+    cherryPickedCommitFgColor: ["#7FB4CA"]
+    cherryPickedCommitBgColor: ["#272730"]
+    markedBaseCommitFgColor: ["#7FB4CA"]
+    markedBaseCommitBgColor: ["#272730"]
+    unstagedChangesColor: ["#d8616b"]
+    defaultFgColor: ["#c8c3a6"]
   # theme:end
 git:
   paging:

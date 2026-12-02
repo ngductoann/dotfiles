@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "monochrome" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #101010;
+@define-color float #1a1a1a;
+@define-color raised #242424;
+@define-color fg #bfc5d0;
+@define-color dim #4c4c4c;
+@define-color muted #677777;
+@define-color faint #424242;
+@define-color label #999da6;
+@define-color title #D8DEE9;
+@define-color accent #8abae1;
+@define-color soft_fg #8abae1;
+@define-color urgent #ec8989;
+@define-color warn #ffe6b5;
+@define-color ok #c9d36a;
+@define-color mode #ffe6b5;

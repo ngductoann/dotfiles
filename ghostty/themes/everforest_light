@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "everforest_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #fff9e8
+foreground = #495157
+cursor-color = #495157
+cursor-text = #fff9e8
+selection-background = #ede7d6
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #fadce9
+search-selected-foreground = #f6f0df
+search-selected-background = #b67996
+palette = 0=#f6f0df
+palette = 1=#5f9b93
+palette = 2=#d59600
+palette = 3=#8da101
+palette = 4=#87a060
+palette = 5=#c85552
+palette = 6=#ef615e
+palette = 7=#495157
+palette = 8=#e5dfce
+palette = 9=#5f9b93
+palette = 10=#d59600
+palette = 11=#8da101
+palette = 12=#87a060
+palette = 13=#c85552
+palette = 14=#ef615e
+palette = 15=#272f35

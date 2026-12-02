@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "vesper" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #101010;
+@define-color float #0a0a0a;
+@define-color raised #232323;
+@define-color fg #FFFFFF;
+@define-color dim #595959;
+@define-color muted #7E7E7E;
+@define-color faint #505050;
+@define-color label #cacaca;
+@define-color title #FFFFFF;
+@define-color accent #FFC799;
+@define-color soft_fg #FFC799;
+@define-color urgent #FF8080;
+@define-color warn #FFC799;
+@define-color ok #99FFE4;
+@define-color mode #FFC799;

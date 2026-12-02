@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "scaryforest" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #121f1d
+foreground = #dde5e0
+cursor-color = #dde5e0
+cursor-text = #121f1d
+selection-background = #263632
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #413828
+search-selected-foreground = #1d2b28
+search-selected-background = #c2a97d
+palette = 0=#1d2b28
+palette = 1=#9d6d6d
+palette = 2=#83aa7c
+palette = 3=#c0b283
+palette = 4=#77beb4
+palette = 5=#8c9f87
+palette = 6=#7ebdae
+palette = 7=#dde5e0
+palette = 8=#2e403b
+palette = 9=#9d6d6d
+palette = 10=#83aa7c
+palette = 11=#c0b283
+palette = 12=#77beb4
+palette = 13=#8c9f87
+palette = 14=#7ebdae
+palette = 15=#ecf4ef

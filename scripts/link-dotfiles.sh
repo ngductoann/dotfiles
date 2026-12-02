@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Một nguồn duy nhất: mọi config nằm trong repo dotfiles, ~/.config (và vài file ở ~) trỏ symlink về đây.
-#   1. Sinh theme mọi app từ palette nvim (scripts/themes.lua)
+#   1. Sinh theme mọi app từ theme base46 của nvim (scripts/themes.lua)
 #   2. nvim/ => symlink cả thư mục ~/.config/nvim (vim.pack ghi nvim-pack-lock.json vào đây).
 #      Mỗi file trong <dir>/ còn lại => ~/.config/<dir>/<cùng đường dẫn> (bin/, applications/ => ~/.local/...).
 #      Thêm file mới không cần sửa script. home_links: file lẻ => ~/<tên> (zsh/zprofile => ~/.zprofile)
@@ -9,7 +9,7 @@
 #   -p, --pc      (mặc định) link mọi config: desktop sway + terminal + tmux + nvim + yazi…
 #   -s, --server  chỉ nvim, tmux, yazi (máy không có GUI)
 #   Mode được nhớ ở ~/.local/state/dotfiles/mode => lần sau (vd đổi theme) không cần gõ lại -s/-p.
-#   vd: scripts/link-dotfiles.sh -s kanagawa-wave · theme có sẵn = tên file trong nvim/lua/theme/palettes/
+#   vd: scripts/link-dotfiles.sh -s kanagawa-wave · theme có sẵn = theme base46 (tên file trong ghostty/themes/)
 # File cũ khác nội dung => backup *.bak.<timestamp>; symlink hỏng trỏ vào repo => xoá.
 set -euo pipefail
 
@@ -21,7 +21,7 @@ dry=0
 theme=""
 mode=""
 
-themes() { find "$repo/nvim/lua/theme/palettes" -name '*.lua' -printf '%f\n' | sed 's/\.lua$//' | sort | paste -sd' '; }
+themes() { find "$repo/ghostty/themes" -type f -printf '%f\n' | sort | paste -sd' '; }
 usage() {
 	echo "Dùng: $0 [-n] [-s|--server | -p|--pc] [<theme>]   theme: $(themes)"
 	exit "${1:-0}"
@@ -36,7 +36,7 @@ for a in "$@"; do
 	*) theme="$a" ;;
 	esac
 done
-if [[ -n "$theme" && ! -f "$repo/nvim/lua/theme/palettes/$theme.lua" ]]; then
+if [[ -n "$theme" && ! -f "$repo/ghostty/themes/$theme" ]]; then
 	echo "Không có theme \"$theme\"" >&2
 	usage 1 >&2
 fi
@@ -95,7 +95,7 @@ if ((! dry)); then
 	echo "$mode" >"$mode_file"
 fi
 
-# 1. Sinh theme trước khi link: palette mới => file theme mới cũng được link luôn
+# 1. Sinh theme trước khi link: theme base46 mới => file theme mới cũng được link luôn
 ((dry)) || gen || true
 
 # 2. Link

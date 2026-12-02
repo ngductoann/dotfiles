@@ -1,3 +1,5 @@
+-- blink.cmp: giao diện theo NvChad/ui (nvchad.blink: cột menu, icon lspkind, màu BlinkCmp* của base46 integration
+-- "blink"), kiểu menu chọn ở lua/chadrc.lua (ui.cmp.style). Phần riêng: phím, nguồn, cửa sổ doc/signature.
 vim.pack.add({
 	"https://github.com/rafamadriz/friendly-snippets",
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
@@ -20,6 +22,34 @@ local function visible_buffers()
 	return buffers
 end
 
+-- Menu NvChad (nvchad.blink.menu: cột, viền, padding theo ui.cmp.style) + vài chỉnh riêng:
+--   icon = ctx.kind_icon (lspkind ở appearance, ô màu tailwind/LSP color giữ nguyên) thay vì tra lspkind lần nữa
+--   cột nhãn thêm label_description (đường dẫn import, chữ ký) như menu VSCode
+local cmp_ui = require("nvconfig").ui.cmp
+local atom = cmp_ui.style == "atom" or cmp_ui.style == "atom_colored"
+local nv_menu = vim.tbl_deep_extend("force", vim.deepcopy(require("nvchad.blink").menu), {
+	min_width = 24,
+	max_height = 10,
+	draw = {
+		gap = 1,
+		snippet_indicator = "",
+		components = {
+			kind_icon = {
+				text = function(ctx) return atom and " " .. ctx.kind_icon .. " " or ctx.kind_icon .. ctx.icon_gap end,
+			},
+			label = { width = { min = 16, max = cmp_ui.abbr_maxwidth } },
+			label_description = { width = { max = 24 } },
+		},
+	},
+})
+for _, col in ipairs(nv_menu.draw.columns) do
+	if col[1] == "label" then
+		col[2], col.gap = "label_description", 1
+	end
+end
+-- Doc / signature: như nvchad.blink.config (atom*: khối đặc không viền, BlinkCmpDocBorder trùng nền)
+local doc_border = atom and "none" or "single"
+
 require("blink.cmp").setup({
 	-- blink tự chặn buffer prompt và vim.b.completion = false; thêm bigfile
 	enabled = function() return vim.bo.filetype ~= "bigfile" end,
@@ -41,45 +71,15 @@ require("blink.cmp").setup({
 	},
 	appearance = {
 		nerd_font_variant = "normal", -- font Nerd Font thường (không Mono): icon cần thêm 1 ô
-		-- Codicons (nf-cod-*) theo đúng bảng kind -> icon của VSCode (dùng chung với snacks picker)
-		kind_icons = util.KIND_ICONS,
+		kind_icons = util.kind_icons(), -- lspkind của NvChad (chung với snacks picker, navic)
 	},
 	completion = {
-		menu = {
-			border = "none", -- không viền: popup tách khỏi nền bằng màu nền riêng (BlinkCmpMenu)
-			min_width = 24,
-			max_height = 10,
-			scrollbar = false,
-			draw = {
-				-- Mỗi dòng 3 khối:  icon nhãn  mô tả ······ Kind
-				--   icon trơn màu theo nhóm kind kiểu VSCode (BlinkCmpIcon*), nhãn/khớp/mô tả theo BlinkCmp* của theme gốc,
-				--   tên kind mờ cột phải
-				padding = { 1, 1 },
-				gap = 1,
-				snippet_indicator = "",
-				columns = {
-					{ "kind_icon" },
-					{ "label", "label_description", gap = 1 },
-					{ "kind" },
-				},
-				components = {
-					kind_icon = {
-						highlight = function(ctx)
-							local hl = "BlinkCmpIcon" .. ctx.kind
-							return vim.fn.hlexists(hl) == 1 and hl or "BlinkCmpIconUnknown"
-						end,
-					},
-					label = { width = { min = 16, max = 48 } },
-					label_description = { width = { max = 24 } },
-					kind = { highlight = "BlinkCmpKindName" },
-				},
-			},
-		},
+		menu = nv_menu,
 		documentation = {
 			auto_show = true,
 			auto_show_delay_ms = 300,
 			window = {
-				border = "none",
+				border = doc_border,
 				desired_min_width = 40,
 				max_width = util.FLOAT.max_width,
 				max_height = util.FLOAT.max_height,
@@ -121,7 +121,7 @@ require("blink.cmp").setup({
 	signature = {
 		enabled = true,
 		window = {
-			border = "none",
+			border = doc_border,
 			max_width = util.FLOAT.max_width,
 			max_height = util.FLOAT.max_height,
 			scrollbar = false,

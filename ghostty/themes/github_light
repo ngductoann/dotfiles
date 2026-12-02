@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "github_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #ffffff
+foreground = #383d42
+cursor-color = #383d42
+cursor-text = #ffffff
+selection-background = #e1e3e5
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #ffdcf2
+search-selected-foreground = #edeff1
+search-selected-background = #b93a86
+palette = 0=#edeff1
+palette = 1=#5a32a3
+palette = 2=#4c2889
+palette = 3=#b08800
+palette = 4=#005cc5
+palette = 5=#DE2C2E
+palette = 6=#8263EB
+palette = 7=#383d42
+palette = 8=#d7d9db
+palette = 9=#5a32a3
+palette = 10=#4c2889
+palette = 11=#b08800
+palette = 12=#005cc5
+palette = 13=#DE2C2E
+palette = 14=#8263EB
+palette = 15=#24292e

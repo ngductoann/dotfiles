@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "eldritch" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #171928
+foreground = #ABB4DA
+cursor-color = #ABB4DA
+cursor-text = #171928
+selection-background = #262b43
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #512b2c
+search-selected-foreground = #21253a
+search-selected-background = #F16C75
+palette = 0=#21253a
+palette = 1=#F16C75
+palette = 2=#F1FC79
+palette = 3=#F7C67F
+palette = 4=#7081D0
+palette = 5=#A48CF2
+palette = 6=#04D1F9
+palette = 7=#ABB4DA
+palette = 8=#3B4261
+palette = 9=#F16C75
+palette = 10=#F1FC79
+palette = 11=#F7C67F
+palette = 12=#7081D0
+palette = 13=#A48CF2
+palette = 14=#04D1F9
+palette = 15=#FFFFFF

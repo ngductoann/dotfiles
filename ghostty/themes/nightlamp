@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "nightlamp" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #18191f
+foreground = #b8af9e
+cursor-color = #b8af9e
+cursor-text = #18191f
+selection-background = #2c2d33
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #463225
+search-selected-foreground = #222329
+search-selected-background = #cd9672
+palette = 0=#222329
+palette = 1=#b8aad9
+palette = 2=#8aa387
+palette = 3=#ccb89c
+palette = 4=#b58385
+palette = 5=#8e9cb4
+palette = 6=#7aacaa
+palette = 7=#b8af9e
+palette = 8=#3c3d43
+palette = 9=#b8aad9
+palette = 10=#8aa387
+palette = 11=#ccb89c
+palette = 12=#b58385
+palette = 13=#8e9cb4
+palette = 14=#7aacaa
+palette = 15=#e0d6bd

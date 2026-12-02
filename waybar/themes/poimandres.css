@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "poimandres" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #1b1e28;
+@define-color float #171922;
+@define-color raised #2b3040;
+@define-color fg #A6ACCD;
+@define-color dim #515977;
+@define-color muted #657096;
+@define-color faint #48506a;
+@define-color label #878da9;
+@define-color title #E4F0FB;
+@define-color accent #89DDFF;
+@define-color soft_fg #89DDFF;
+@define-color urgent #D0679D;
+@define-color warn #FFFAC2;
+@define-color ok #5FB3A1;
+@define-color mode #FFFAC2;

@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "vscode_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #FFFFFF;
+@define-color float #efefef;
+@define-color raised #e7e7e7;
+@define-color fg #343434;
+@define-color dim #c7c7c7;
+@define-color muted #8a8a8a;
+@define-color faint #cfcfcf;
+@define-color label #616161;
+@define-color title #343434;
+@define-color accent #007ACC;
+@define-color soft_fg #0d68a6;
+@define-color urgent #FF0000;
+@define-color warn #795E26;
+@define-color ok #008000;
+@define-color mode #795E26;

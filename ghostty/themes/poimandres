@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "poimandres" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #1b1e28
+foreground = #A6ACCD
+cursor-color = #A6ACCD
+cursor-text = #1b1e28
+selection-background = #32384a
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #532f41
+search-selected-foreground = #2b3040
+search-selected-background = #D0679D
+palette = 0=#2b3040
+palette = 1=#A6ACCD
+palette = 2=#5DE4C7
+palette = 3=#5DE4C7
+palette = 4=#ADD7FF
+palette = 5=#91B4D5
+palette = 6=#89DDFF
+palette = 7=#A6ACCD
+palette = 8=#3b4258
+palette = 9=#A6ACCD
+palette = 10=#5DE4C7
+palette = 11=#5DE4C7
+palette = 12=#ADD7FF
+palette = 13=#91B4D5
+palette = 14=#89DDFF
+palette = 15=#ffffff

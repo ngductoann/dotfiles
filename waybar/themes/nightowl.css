@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "nightowl" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #011627;
+@define-color float #010f20;
+@define-color raised #112637;
+@define-color fg #ced6e3;
+@define-color dim #34495a;
+@define-color muted #506575;
+@define-color faint #2c4152;
+@define-color label #a1acba;
+@define-color title #d6deeb;
+@define-color accent #82aaff;
+@define-color soft_fg #82aaff;
+@define-color urgent #f78c6c;
+@define-color warn #ffcb8b;
+@define-color ok #29E68E;
+@define-color mode #ffcb8b;

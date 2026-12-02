@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "falcon" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color t_bg #020222;
+@define-color t_float #0c0c2d;
+@define-color t_raised #161636;
+@define-color t_line #1A1A3A;
+@define-color t_sel_bg #202040;
+@define-color t_sel_fg #F8F8FF;
+@define-color t_selection #161636;
+@define-color t_fg #eeeef5;
+@define-color t_muted #5d5d7c;
+@define-color t_faint #393959;
+@define-color t_accent #6699cc;
+@define-color t_border #161636;
+@define-color t_focus #3e5d88;
+@define-color t_error #FF761A;
+@define-color t_warn #FFC552;

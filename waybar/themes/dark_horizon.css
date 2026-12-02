@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "dark_horizon" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #0e0e0e;
+@define-color float #080808;
+@define-color raised #1c1c1c;
+@define-color fg #c9c7be;
+@define-color dim #404040;
+@define-color muted #5f5f5e;
+@define-color faint #363636;
+@define-color label #a09e97;
+@define-color title #FFFFFF;
+@define-color accent #25B0BC;
+@define-color soft_fg #25B0BC;
+@define-color urgent #db627e;
+@define-color warn #fdb830;
+@define-color ok #AAD84C;
+@define-color mode #fdb830;

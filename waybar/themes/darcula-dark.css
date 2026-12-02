@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "darcula-dark" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #2B2B2B;
+@define-color float #252525;
+@define-color raised #393939;
+@define-color fg #abb2bf;
+@define-color dim #646464;
+@define-color muted #737474;
+@define-color faint #555555;
+@define-color label #8f949e;
+@define-color title #eeeeee;
+@define-color accent #6FAFBD;
+@define-color soft_fg #80b8c4;
+@define-color urgent #f43753;
+@define-color warn #ffc24b;
+@define-color ok #6A8759;
+@define-color mode #ffc24b;

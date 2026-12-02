@@ -1,0 +1,45 @@
+# Sinh từ theme base46 "ayu_light" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+[colors.primary]
+background = "#fafafa"
+foreground = "#5C6166"
+
+[colors.cursor]
+text = "#fafafa"
+cursor = "#5C6166"
+
+[colors.selection]
+text = "CellForeground"
+background = "#eeeeee"
+
+[colors.normal]
+black   = "#f0f0f0"
+red     = "#F07171"
+green   = "#86B300"
+yellow  = "#399EE6"
+blue    = "#55B4D4"
+magenta = "#FA8D3E"
+cyan    = "#4CBF99"
+white   = "#5C6166"
+
+[colors.bright]
+black   = "#dfdfdf"
+red     = "#F07171"
+green   = "#86B300"
+yellow  = "#399EE6"
+blue    = "#55B4D4"
+magenta = "#FA8D3E"
+cyan    = "#4CBF99"
+white   = "#484d52"
+
+# Tìm kiếm / hint / footer: cùng kiểu với nvim (Search, CurSearch) và tmux-thumbs
+[colors.search]
+matches = { foreground = "CellForeground", background = "#efddff" }
+focused_match = { foreground = "#f0f0f0", background = "#A37ACC" }
+
+[colors.hints]
+start = { foreground = "#fafafa", background = "#E6BA7E" }
+end = { foreground = "#6CBF43", background = "#ebebeb" }
+
+[colors.footer_bar]
+foreground = "#5C6166"
+background = "#ebebeb"

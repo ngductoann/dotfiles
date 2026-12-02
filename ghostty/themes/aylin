@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "aylin" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #24262E
+foreground = #ebefff
+cursor-color = #ebefff
+cursor-text = #24262E
+selection-background = #30343e
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #51422e
+search-selected-foreground = #2a2d36
+search-selected-background = #ecc48d
+palette = 0=#2a2d36
+palette = 1=#FD98B9
+palette = 2=#ecc48d
+palette = 3=#acafb9
+palette = 4=#7fdbca
+palette = 5=#9fd4ff
+palette = 6=#9fd4ff
+palette = 7=#ebefff
+palette = 8=#363b46
+palette = 9=#FD98B9
+palette = 10=#ecc48d
+palette = 11=#acafb9
+palette = 12=#7fdbca
+palette = 13=#9fd4ff
+palette = 14=#9fd4ff
+palette = 15=#abbbff

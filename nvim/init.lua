@@ -9,13 +9,13 @@
 --   vim.pack (*)                   mọi plugins/*.lua    (0.12+)
 -- Kiểm tra nhanh sau khi update: scripts/check.sh
 -- queries/{ecma,typescript}/injections.scm: bỏ pattern của các parser chưa cài để giảm thời gian compile.
-vim.g.user_start_ns = vim.uv.hrtime() -- footer dashboard (config/dashboard.lua)
+vim.g.user_start_ns = vim.uv.hrtime() -- footer nvdash (lua/chadrc.lua)
 vim.loader.enable() -- cache bytecode Lua, giảm thời gian require
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
--- Tắt plugin runtime không dùng (thư mục do snacks explorer lo)
+-- Tắt plugin runtime không dùng (thư mục do nvim-tree lo)
 for _, p in ipairs({
 	"gzip",
 	"tarPlugin",
@@ -47,38 +47,26 @@ if vim.fn.has("nvim-0.12") == 0 then
 	return
 end
 
--- Colorscheme (port tĩnh từ theme gốc, lua/theme/): `:colorscheme <tên>`, danh sách ở colors/ (gruvbox, kanagawa-*,
---   everforest-*, catppuccin-*, tokyonight-*, *fox).
---   require("theme").setup({ colors = { accent = "#e5c07b" }, highlights = { Comment = { fg = "#7f848e" } } })
--- transparent: nền trong suốt theo Ghostty => đọc background-opacity ở ghostty/config (< 1 là trong suốt).
---   Bật/tắt cho cả Ghostty + nvim đang mở: $mod+o trong sway (scripts/opacity.sh)
-local function ghostty_transparent()
-	local f = io.open(vim.fn.expand("~/.config/ghostty/config"))
-	if not f then
-		return false
-	end
-	local opacity = f:read("a"):match("\nbackground%-opacity%s*=%s*([%d.]+)")
-	f:close()
-	return (tonumber(opacity) or 1) < 1
-end
-require("theme").setup({ transparent = ghostty_transparent() })
-vim.cmd.colorscheme("kanagawa-wave")
+-- Theme: base46 của NvChad (plugins/nvchad.lua, cấu hình lua/chadrc.lua), nạp ngay sau mini-icons, trước snacks:
+--   highlight base46 có sẵn trước mọi plugin, icon kind lspkind của NvChad/ui có cho snacks picker (util.kind_icons).
+--   <leader>th chọn theme => đổi luôn cho terminal, tmux, sway, waybar… (scripts/themes.lua). Nền trong suốt theo
+--   background-opacity của Ghostty: $mod+o trong sway (scripts/opacity.sh).
 
 -- Mỗi file lua/plugins/<tên>.lua cấu hình một plugin hoặc module mini.nvim / snacks.nvim.
--- Nạp mini.icons và snacks (notifier) trước để các plugin sau dùng được.
+-- Nạp mini.icons, NvChad (theme) và snacks (notifier) trước để các plugin sau dùng được.
 -- Thêm plugin mới: tạo file rồi thêm tên vào đây.
 local plugins = {
-	-- UI: icon, notify / dashboard / indent / picker / explorer (snacks.nvim), statusline + which-key thu gọn (mini.nvim)
+	-- UI: icon, theme + statusline + tabufline + nvdash (NvChad/ui), notify / indent / picker (snacks.nvim), which-key thu gọn (mini.clue), nvim-tree
 	"mini-icons",
+	"nvchad",
 	"snacks",
-	"mini-statusline",
 	"mini-clue",
+	"nvim-tree",
 	-- Editor
 	"mini-pairs",
 	"mini-surround",
 	"mini-ai",
 	"mini-splitjoin",
-	"mini-hipatterns",
 	"todo-comments",
 	"snacks-picker",
 	"mini-sessions",
@@ -95,7 +83,7 @@ local plugins = {
 	"neotest",
 }
 -- LSP / completion / format / lint: chỉ cần khi có file => nạp ở file đầu tiên, hoặc khi vào
--- buffer thường (:enew) sau startup. Mở nvim trống / dashboard nhanh gấp đôi (~18ms thay vì ~38ms).
+-- buffer thường (:enew) sau startup. Mở nvim trống / nvdash nhanh gấp đôi (~18ms thay vì ~38ms).
 -- BufReadPre: kịp FileType của buffer đó. Không dùng InsertEnter: blink nạp giữa event thì
 -- lượt gõ đầu không có gợi ý. (Indent guide: snacks tự nạp ở BufReadPost đầu tiên.)
 local file_plugins = { "mason", "lazydev", "blink", "navic", "lspconfig", "copilot", "conform" }

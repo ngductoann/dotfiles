@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "neofusion" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #06101E;
+@define-color float #071426;
+@define-color raised #0c2242;
+@define-color fg #e8e5b5;
+@define-color dim #164080;
+@define-color muted #3f648f;
+@define-color faint #123466;
+@define-color label #b6b694;
+@define-color title #66def9;
+@define-color accent #35b5ff;
+@define-color soft_fg #35b5ff;
+@define-color urgent #fc9487;
+@define-color warn #fd5e3a;
+@define-color ok #01eca7;
+@define-color mode #fd5e3a;

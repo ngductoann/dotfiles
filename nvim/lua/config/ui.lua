@@ -1,4 +1,4 @@
--- Chi tiết giao diện nhỏ, không plugin. Màu: theme gốc (lua/theme/groups/), UserFoldCount ở lua/theme/highlights.lua.
+-- Chi tiết giao diện nhỏ, không plugin. Màu: base46, UserFoldCount ở lua/theme/highlights.lua.
 --   foldtext     dòng fold: dòng đầu giữ màu Tree-sitter + chip "⋯ 24 lines"
 --   hlsearch     tự tắt khi con trỏ rời kết quả tìm, bật lại khi / ? n N * #
 --   nền terminal (padding quanh nvim) đổi theo nền colorscheme khi hai màu lệch

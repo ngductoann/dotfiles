@@ -47,32 +47,31 @@ release của nerd-fonts vào `~/.local/share/fonts`. Node (Copilot, LSP) cài r
 
 ## Theme
 
-Theme có sẵn, port tĩnh (không cài plugin):
+Một nguồn màu cho cả nvim và rice: theme [base46](https://github.com/NvChad/base46) của
+[NvChad/ui](https://github.com/NvChad/ui) (~98 theme: catppuccin, gruvbox, tokyonight, everforest, kanagawa, nightfox,
+rosepine, onedark…), chọn ở `nvim/lua/chadrc.lua` (`base46.theme`).
 
-- `gruvbox`, `gruvbox-light` ([gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim))
-- `kanagawa-wave`, `kanagawa-dragon`, `kanagawa-lotus` ([kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim))
-- `everforest-dark`, `everforest-light` ([everforest](https://github.com/sainnhe/everforest), độ tương phản `hard`;
-  bản gốc là Vimscript nên `groups/everforest.lua` được dịch máy từng dòng, đổi hard/soft ở `contrast` trong palette)
-- `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha` ([catppuccin/nvim](https://github.com/catppuccin/nvim))
-- `tokyonight-storm`, `tokyonight-night`, `tokyonight-moon`, `tokyonight-day` ([tokyonight.nvim](https://github.com/folke/tokyonight.nvim))
-- `nightfox`, `dayfox`, `dawnfox`, `duskfox`, `nordfox`, `terafox`, `carbonfox` ([nightfox.nvim](https://github.com/EdenEast/nightfox.nvim))
+- nvim: NvChad/ui cấp highlight (base46 + integration cho blink, gitsigns, nvim-tree, snacks, dap, neotest…),
+  statusline, tabufline, nvdash (màn hình khởi động), theme picker (`<leader>th`), colorify (ô màu hex / LSP).
+  Cấu hình ở `nvim/lua/chadrc.lua`, nạp ở `nvim/lua/plugins/nvchad.lua`.
+- `nvim/lua/theme/init.lua`: base_30/base_16 của theme base46 => "Tên chung" (bg, fg, red, ansi0–15…) + vai trò màu
+  (`M.roles`: `bar_accent`, `bar_soft`, `mode_*`…) dùng chung cho group riêng của config và mọi app.
+- `nvim/lua/theme/highlights.lua`: group riêng của config (chip diagnostic/notify, icon blink, số dòng theo mode,
+  winbar) đặt lên trên base46 mỗi lần nạp theme.
+- Theme riêng: `nvim/lua/themes/<tên>.lua` theo đúng định dạng base46 (`base_30`, `base_16`, `type`, `polish_hl`).
 
-Cách port:
+Mọi app (terminal, tmux, sway, swaylock, waybar, fuzzel, dunst, btop, lazygit, fzf, yazi, GTK3) lấy màu qua
+`scripts/themes.lua`: sinh sẵn `<app>/themes/<tên>.*` cho mọi theme base46. File sinh ra có dòng "đừng sửa tay".
 
-- `nvim/lua/theme/palettes/<tên>.lua`: bảng màu gốc chép nguyên văn (đúng cấu trúc của plugin) + phần "Tên chung" cho app khác.
-- `nvim/lua/theme/groups/`: highlight gốc của plugin (chép nguyên văn) => cú pháp nvim giống hệt bản gốc;
-  `nvim/lua/theme/highlights.lua` chỉ thêm group riêng của config (statusline, winbar, picker…).
-
-Mọi app (terminal, tmux, sway, swaylock, waybar, fuzzel, dunst, btop, lazygit, fzf, yazi, GTK3) lấy màu từ palette qua `scripts/themes.lua`. File theme sinh ra có dòng "đừng sửa tay".
-
-Giao diện chung (statusline/winbar nvim, tmux, waybar, yazi): kiểu "viên thuốc" bo tròn, 3 cấp nhấn — viên đặc màu mode
-(mode, session, host, vị trí, REC/SYNC), viên nhạt màu nhấn cho mục đang chọn (tab tmux, workspace, file winbar, tab yazi),
-còn lại chữ trung tính thẳng trên nền. Waybar = 3 "đảo" nổi bo góc 12 (như fuzzel, dunst), sway luôn có gaps 8 để lộ ảnh nền.
-Vai trò màu (`bar_accent`, `bar_soft`, `bar_label`…) ở `M.roles` trong `nvim/lua/theme/init.lua`: đổi một chỗ, mọi app theo.
+Giao diện chung (tmux, waybar, yazi): kiểu "viên thuốc" bo tròn, 3 cấp nhấn — viên đặc màu mode
+(session, host, REC/SYNC; màu mode = `St_*Mode` của statusline NvChad), viên nhạt màu nhấn cho mục đang chọn
+(tab tmux, workspace, tab yazi), còn lại chữ trung tính thẳng trên nền. Waybar = 3 "đảo" nổi bo góc 12 (như fuzzel,
+dunst), sway luôn có gaps 8 để lộ ảnh nền.
 
 ```sh
-scripts/link-dotfiles.sh <tên>   # sinh + link + đổi theme cho mọi app, kể cả nvim đang mở
-scripts/opacity.sh               # bật/tắt nền trong suốt (sway $mod+o)
+scripts/link-dotfiles.sh <tên>   # đổi theme cho mọi app, kể cả nvim đang mở (= chọn ở <leader>th trong nvim)
+nvim -l scripts/themes.lua       # sinh lại file theme cho mọi theme (sau khi update base46 / sửa template)
+scripts/opacity.sh               # bật/tắt nền trong suốt (sway $mod+o; nvim dùng transparency của base46)
 ```
 
 ## Kiểm tra

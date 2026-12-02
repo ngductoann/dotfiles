@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "pastelDark" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #131a21;
+@define-color float #10171e;
+@define-color raised #1e252c;
+@define-color fg #ced4df;
+@define-color dim #4e555c;
+@define-color muted #5f666d;
+@define-color faint #363d44;
+@define-color label #a5abb5;
+@define-color title #b5bcc9;
+@define-color accent #99aee5;
+@define-color soft_fg #99aee5;
+@define-color urgent #ef8891;
+@define-color warn #fbdf90;
+@define-color ok #9fe8c3;
+@define-color mode #fbdf90;

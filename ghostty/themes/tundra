@@ -1,0 +1,27 @@
+# Sinh từ theme base46 "tundra" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
+background = #111827
+foreground = #F3F4F6
+cursor-color = #F3F4F6
+cursor-text = #111827
+selection-background = #282f3e
+selection-foreground = cell-foreground
+search-foreground = cell-foreground
+search-background = #3b3428
+search-selected-foreground = #1e2534
+search-selected-background = #E8D4B0
+palette = 0=#1e2534
+palette = 1=#DDD6FE
+palette = 2=#B5E8B0
+palette = 3=#FBC19D
+palette = 4=#BAE6FD
+palette = 5=#FCA5A5
+palette = 6=#BAE6FD
+palette = 7=#F3F4F6
+palette = 8=#323948
+palette = 9=#DDD6FE
+palette = 10=#B5E8B0
+palette = 11=#FBC19D
+palette = 12=#BAE6FD
+palette = 13=#FCA5A5
+palette = 14=#BAE6FD
+palette = 15=#D1D5DB

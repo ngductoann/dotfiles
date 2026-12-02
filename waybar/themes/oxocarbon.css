@@ -1,0 +1,16 @@
+/* Sinh từ theme base46 "oxocarbon" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại. */
+@define-color bg #161616;
+@define-color float #0f0f0f;
+@define-color raised #2a2a2a;
+@define-color fg #f2f4f8;
+@define-color dim #4c4c4c;
+@define-color muted #626363;
+@define-color faint #464646;
+@define-color label #c2c3c6;
+@define-color title #f2f4f8;
+@define-color accent #33b1ff;
+@define-color soft_fg #33b1ff;
+@define-color urgent #ee5396;
+@define-color warn #FAE3B0;
+@define-color ok #42be65;
+@define-color mode #FAE3B0;

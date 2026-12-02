@@ -1,4 +1,4 @@
-# Sinh từ nvim/lua/theme/palettes/carbonfox.lua bởi scripts/themes.lua: đừng sửa tay, sửa palette rồi chạy lại.
+# Sinh từ theme base46 "carbonfox" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
 background = #161616
 foreground = #f2f4f8
 cursor-color = #f2f4f8
@@ -6,22 +6,22 @@ cursor-text = #161616
 selection-background = #2a2a2a
 selection-foreground = cell-foreground
 search-foreground = cell-foreground
-search-background = #525253
-search-selected-foreground = #161616
-search-selected-background = #3ddbd9
+search-background = #013b3a
+search-selected-foreground = #282828
+search-selected-background = #08BDBA
 palette = 0=#282828
-palette = 1=#ee5396
+palette = 1=#78A9FF
 palette = 2=#25be6a
-palette = 3=#08bdba
-palette = 4=#78a9ff
-palette = 5=#be95ff
-palette = 6=#33b1ff
-palette = 7=#dfdfe0
-palette = 8=#484848
-palette = 9=#f16da6
-palette = 10=#46c880
-palette = 11=#2dc7c4
-palette = 12=#8cb6ff
-palette = 13=#c8a5ff
-palette = 14=#52bdff
-palette = 15=#e4e4e5
+palette = 3=#3DDBD9
+palette = 4=#FF7EB6
+palette = 5=#BE95FF
+palette = 6=#33B1FF
+palette = 7=#f2f4f8
+palette = 8=#3b3b3b
+palette = 9=#78A9FF
+palette = 10=#25be6a
+palette = 11=#3DDBD9
+palette = 12=#FF7EB6
+palette = 13=#BE95FF
+palette = 14=#33B1FF
+palette = 15=#ffffff

@@ -1,6 +1,6 @@
 -- Markdown: render-markdown.nvim vẽ heading/code/bảng/checkbox/callout ngay trong buffer (extmark, không mở trình duyệt).
 -- Chỉ nạp khi mở file markdown đầu tiên. Dòng có con trỏ hiện lại markdown gốc (anti_conceal) để sửa;
--- insert mode = markdown thô. <leader>um bật/tắt. Icon: mini.icons. Màu: RenderMarkdown* của theme gốc / mặc định plugin, RenderMarkdownTodo ở lua/theme/highlights.lua
+-- insert mode = markdown thô. <leader>um bật/tắt. Icon: mini.icons. Màu: RenderMarkdown* của base46 / mặc định plugin, RenderMarkdownTodo ở lua/theme/highlights.lua
 vim.pack.add({ "https://github.com/MeanderingProgrammer/render-markdown.nvim" }, { load = function() end })
 
 local setup = require("config.util").once(function()
@@ -34,7 +34,7 @@ local setup = require("config.util").once(function()
 			checked = { icon = "󰄵 ", scope_highlight = "@markup.strikethrough" },
 			custom = { todo = { raw = "[-]", rendered = "󰥔 ", highlight = "RenderMarkdownTodo" } },
 		},
-		pipe_table = { preset = "round", cell = "padded" },
+		pipe_table = { preset = "none", cell = "padded" },
 		link = { enabled = true },
 		sign = { enabled = false },
 		latex = { enabled = false }, -- cần latex2text/utftex, không dùng
