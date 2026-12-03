@@ -1,0 +1,138 @@
+{
+  "record": {
+    "prefix": "record",
+    "description": "record",
+    "body": [
+      "public record ${1:Name}(${2:String name}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "iface": {
+    "prefix": "iface",
+    "description": "interface",
+    "body": [
+      "public interface ${1:Name} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "enum": {
+    "prefix": "enum",
+    "description": "enum",
+    "body": [
+      "public enum ${1:Name} {",
+      "\t${0:A, B}",
+      "}"
+    ]
+  },
+  "sout": {
+    "prefix": "sout",
+    "description": "System.out.println",
+    "body": [
+      "System.out.println(${1});"
+    ]
+  },
+  "log": {
+    "prefix": "log",
+    "description": "SLF4J logger",
+    "body": [
+      "private static final Logger log = LoggerFactory.getLogger(${1:${TM_FILENAME_BASE}}.class);"
+    ]
+  },
+  "opt": {
+    "prefix": "opt",
+    "description": "Optional.ofNullable",
+    "body": [
+      "Optional.ofNullable(${1:value})"
+    ]
+  },
+  "stream": {
+    "prefix": "stream",
+    "description": "stream().map().toList()",
+    "body": [
+      "${1:list}.stream()",
+      "\t.${2:map}(${3:x -> x})",
+      "\t.toList();"
+    ]
+  },
+  "lam": {
+    "prefix": "lam",
+    "description": "lambda",
+    "body": [
+      "(${1:x}) -> ${0}"
+    ]
+  },
+  "ovr": {
+    "prefix": "ovr",
+    "description": "@Override method",
+    "body": [
+      "@Override",
+      "public ${1:String} ${2:toString}(${3}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "test": {
+    "prefix": "test",
+    "description": "JUnit5 @Test",
+    "body": [
+      "@Test",
+      "void ${1:should_do_something}() {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "ptest": {
+    "prefix": "ptest",
+    "description": "JUnit5 @ParameterizedTest",
+    "body": [
+      "@ParameterizedTest",
+      "@ValueSource(${1:strings} = { ${2} })",
+      "void ${3:name}(${4:String} ${5:value}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "bfe": {
+    "prefix": "bfe",
+    "description": "@BeforeEach",
+    "body": [
+      "@BeforeEach",
+      "void setUp() {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "ae": {
+    "prefix": "ae",
+    "description": "assertEquals",
+    "body": [
+      "assertEquals(${1:expected}, ${2:actual});"
+    ]
+  },
+  "athrows": {
+    "prefix": "athrows",
+    "description": "assertThrows",
+    "body": [
+      "assertThrows(${1:IllegalArgumentException}.class, () -> ${0});"
+    ]
+  },
+  "tclass": {
+    "prefix": "tclass",
+    "description": "JUnit5 test class",
+    "body": [
+      "import static org.junit.jupiter.api.Assertions.*;",
+      "",
+      "import org.junit.jupiter.api.Test;",
+      "",
+      "class ${1:${TM_FILENAME_BASE}} {",
+      "",
+      "\t@Test",
+      "\tvoid ${2:works}() {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phím hệ thống của sway (sway/config, waybar): âm lượng, mic, độ sáng, chụp màn hình — kèm thông báo OSD qua dunst.
 # Chụp màn hình: grim chụp, slurp chọn vùng, wl-copy chép clipboard. idle: swayidle gọi (sway/config), chỉ chạy khi dùng pin.
-# Dùng: system.sh vol up|down|mute · mic mute · bright up|down · media play-pause|next|previous|stop · shot region|region-save|full|window · idle screen-off|suspend · notify status|toggle
+# Dùng: system.sh vol up|down|mute · mic mute · bright up|down · media play-pause|next|previous|stop · shot region|region-save|full|window · idle screen-off|suspend
 set -u
 
 step=5
@@ -102,31 +102,6 @@ shot() {
 	dunstify -a screenshot -t 4000 -I "$file" "󰄀 Đã lưu ảnh chụp" "${file/#$HOME/\~} (đã chép vào clipboard)"
 }
 
-# Nút thông báo của waybar (custom/notification): status in JSON cho waybar, toggle bật/tắt "không làm phiền".
-#   alt on/paused => icon (format-icons) · class paused/waiting => màu (waybar/style.css) · text = số thông báo đang chờ
-#   (đang không làm phiền thì dunst giữ lại, bật lại mới hiện). dunst chưa chạy => không in gì (module ẩn).
-notify() {
-	case "$1" in
-	status)
-		local paused waiting
-		paused=$(dunstctl is-paused 2>/dev/null) || return 0
-		waiting=$(dunstctl count waiting 2>/dev/null || echo 0)
-		if [[ "$paused" == true ]]; then
-			local text="" class=paused
-			((waiting > 0)) && text=" $waiting" class=waiting
-			printf '{"text":"%s","alt":"paused","class":"%s","tooltip":"Không làm phiền · %s đang chờ"}\n' "$text" "$class" "$waiting"
-		else
-			printf '{"text":"","alt":"on","class":"on","tooltip":"Thông báo: bật"}\n'
-		fi
-		;;
-	toggle)
-		dunstctl set-paused toggle
-		pkill -RTMIN+8 -x waybar || true
-		;;
-	*) exit 1 ;;
-	esac
-}
-
 # Cắm sạc => không làm gì (màn hình luôn sáng, không suspend). Không thấy adapter (máy bàn) => coi như cắm sạc.
 idle() {
 	local ac
@@ -144,9 +119,9 @@ idle() {
 cmd="${1:-}"
 shift || true
 case "$cmd" in
-vol | mic | bright | media | shot | idle | notify) "$cmd" "${1:-}" ;;
+vol | mic | bright | media | shot | idle) "$cmd" "${1:-}" ;;
 *)
-	echo "Dùng: $0 vol up|down|mute · mic mute · bright up|down · media play-pause|next|previous|stop · shot region|region-save|full|window · idle screen-off|suspend · notify status|toggle" >&2
+	echo "Dùng: $0 vol up|down|mute · mic mute · bright up|down · media play-pause|next|previous|stop · shot region|region-save|full|window · idle screen-off|suspend" >&2
 	exit 1
 	;;
 esac

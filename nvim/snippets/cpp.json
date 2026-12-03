@@ -1,0 +1,79 @@
+{
+  "mu": {
+    "prefix": "mu",
+    "description": "std::make_unique",
+    "body": [
+      "auto ${1:p} = std::make_unique<${2:T}>(${3});"
+    ]
+  },
+  "ms": {
+    "prefix": "ms",
+    "description": "std::make_shared",
+    "body": [
+      "auto ${1:p} = std::make_shared<${2:T}>(${3});"
+    ]
+  },
+  "lam": {
+    "prefix": "lam",
+    "description": "lambda",
+    "body": [
+      "auto ${1:f} = [${2:&}](${3}) {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "rfor": {
+    "prefix": "rfor",
+    "description": "range-for",
+    "body": [
+      "for (${1:const auto&} ${2:x} : ${3:xs}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "all": {
+    "prefix": "all",
+    "description": "begin/end",
+    "body": [
+      "${1:v}.begin(), $1.end()"
+    ]
+  },
+  "ns": {
+    "prefix": "ns",
+    "description": "namespace",
+    "body": [
+      "namespace ${1:name} {",
+      "",
+      "$0",
+      "",
+      "}  // namespace $1"
+    ]
+  },
+  "r5": {
+    "prefix": "r5",
+    "description": "rule of five",
+    "body": [
+      "${1:T}(const $1&) = ${2|default,delete|};",
+      "$1& operator=(const $1&) = $2;",
+      "$1($1&&) noexcept = ${3|default,delete|};",
+      "$1& operator=($1&&) noexcept = $3;",
+      "~$1() = default;"
+    ]
+  },
+  "gtest": {
+    "prefix": "gtest",
+    "description": "GoogleTest TEST",
+    "body": [
+      "TEST(${1:Suite}, ${2:Name}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "expeq": {
+    "prefix": "expeq",
+    "description": "EXPECT_EQ",
+    "body": [
+      "EXPECT_EQ(${1:actual}, ${2:expected});"
+    ]
+  }
+}

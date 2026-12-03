@@ -1,54 +1,52 @@
--- Danh sách công cụ: MỘT chỗ duy nhất, chỉ là dữ liệu (không side effect).
---   plugins/mason.lua: cài mọi package bên dưới (giá trị của `servers` + `packages`)
---   config/lsp.lua:    vim.lsp.enable các key của `servers` (cấu hình: lspconfig lsp/<tên>.lua + after/lsp/<tên>.lua)
+-- Danh sách công cụ: MỘT chỗ, chỉ là dữ liệu.
+--   plugins/mason.lua: :MasonInstallAll cài mọi package (giá trị của servers + packages)
+--   config/lsp.lua:    vim.lsp.enable các key của servers (cấu hình: lspconfig lsp/<tên>.lua + after/lsp/<tên>.lua)
+-- Server chưa cài => native bỏ qua (:checkhealth vim.lsp báo "not executable").
 local M = {}
 
--- LSP server: tên config nvim-lspconfig = tên package mason (false = không cài qua mason)
+-- tên config nvim-lspconfig = tên package mason (false = không cài qua mason, bản trên PATH)
 M.servers = {
-	lua_ls = "lua-language-server",
-	vtsls = "vtsls",
+	-- C / C++ (compile_commands.json) · CMakeLists.txt
+	clangd = "clangd",
+	neocmake = "neocmakelsp",
+	-- Go: golangci-lint chỉ chạy khi project có .golangci.* (after/lsp/golangci_lint_ls.lua)
+	gopls = "gopls",
+	golangci_lint_ls = "golangci-lint-langserver",
+	-- Rust: bản của rustup
+	rust_analyzer = false,
+	-- Python: basedpyright (kiểu) + ruff (lint, imports)
 	basedpyright = "basedpyright",
 	ruff = "ruff",
-	gopls = "gopls",
-	-- golangci-lint: chỉ chạy khi project có .golangci.* (after/lsp/golangci_lint_ls.lua)
-	golangci_lint_ls = "golangci-lint-langserver",
-	clangd = "clangd",
-	jsonls = "json-lsp",
-	yamlls = "yaml-language-server",
-	bashls = "bash-language-server", -- tự dùng shellcheck để báo lỗi
-	taplo = "taplo",
-	dockerls = "dockerfile-language-server",
-	tailwindcss = "tailwindcss-language-server",
-	-- Web: html (linkedEditingRange => sửa thẻ mở/đóng cùng lúc), css/scss/less, emmet (div.foo>li*3)
-	html = "html-lsp",
-	cssls = "css-lsp",
-	emmet_language_server = "emmet-language-server",
-	-- Lint JS/TS: mỗi server chỉ khởi động khi project có config của nó. Fix all: <leader>cx
+	-- Java (after/lsp/jdtls.lua)
+	jdtls = "jdtls",
+	-- Web: eslint / oxlint chỉ chạy khi project có config của nó. Fix all: <leader>cx
+	vtsls = "vtsls",
 	eslint = "eslint-lsp",
 	oxlint = "oxlint",
-	-- Markdown: đi theo link [[...]] / [](file.md#heading), đổi tên heading, symbol
+	html = "html-lsp",
+	cssls = "css-lsp",
+	-- Config / script / docs
+	lua_ls = "lua-language-server",
+	bashls = "bash-language-server", -- tự dùng shellcheck
+	jsonls = "json-lsp",
+	yamlls = "yaml-language-server",
+	taplo = "taplo",
+	dockerls = "dockerfile-language-server",
 	marksman = "marksman",
-	rust_analyzer = false, -- bản của rustup trên PATH
 }
 
--- Package mason khác (không bật qua vim.lsp.enable)
-M.packages = {
-	"jdtls", -- client do nvim-jdtls quản lý (plugins/jdtls.lua)
-	"copilot-language-server", -- bật/tắt bằng <leader>ue (plugins/copilot.lua)
-	-- DAP adapter (plugins/dap.lua)
-	"delve",
-	"debugpy",
-	"js-debug-adapter",
-	"codelldb",
-	"java-debug-adapter", -- bundle của jdtls (plugins/jdtls.lua)
-	"java-test",
-	-- Lint / format
-	"golangci-lint", -- binary cho golangci_lint_ls
-	"shellcheck",
-	"stylua",
-	"shfmt",
-	"prettier",
-	"goimports",
-}
+-- Formatter / linter (conform, bashls, golangci_lint_ls)
+M.packages = { "golangci-lint", "shellcheck", "stylua", "shfmt", "prettier", "goimports" }
+
+function M.mason()
+	local list = vim.list_extend({}, M.packages)
+	for _, pkg in pairs(M.servers) do
+		if pkg then
+			list[#list + 1] = pkg
+		end
+	end
+	table.sort(list)
+	return list
+end
 
 return M

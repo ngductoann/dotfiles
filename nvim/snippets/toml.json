@@ -1,0 +1,42 @@
+{
+  "pyproject": {
+    "prefix": "pyproject",
+    "description": "pyproject.toml (uv)",
+    "body": [
+      "[project]",
+      "name = \"${1:name}\"",
+      "version = \"0.1.0\"",
+      "requires-python = \">=${2:3.12}\"",
+      "dependencies = []",
+      "",
+      "[dependency-groups]",
+      "dev = [\"pytest\", \"ruff\"]",
+      "",
+      "[tool.ruff]",
+      "line-length = ${3:100}",
+      "",
+      "[tool.ruff.lint]",
+      "select = [\"E\", \"F\", \"I\", \"UP\", \"B\"]"
+    ]
+  },
+  "cargo": {
+    "prefix": "cargo",
+    "description": "Cargo.toml",
+    "body": [
+      "[package]",
+      "name = \"${1:name}\"",
+      "version = \"0.1.0\"",
+      "edition = \"${2:2024}\"",
+      "",
+      "[dependencies]",
+      "$0"
+    ]
+  },
+  "dep": {
+    "prefix": "dep",
+    "description": "dependency { version, features }",
+    "body": [
+      "${1:name} = { version = \"${2:1}\", features = [${3:\"derive\"}] }"
+    ]
+  }
+}

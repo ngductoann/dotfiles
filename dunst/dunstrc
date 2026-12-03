@@ -1,8 +1,6 @@
 # dunst (thông báo + OSD âm lượng/độ sáng của sway/system.sh) · dunst >= 1.9
-# Kiểu NvChad như thông báo snacks của nvim / picker telescope: khối darker_black không viền, góc vuông, tiêu đề = chip
-# tên app (chữ black đậm trên màu mức: thường green, low grey, khẩn red + khung red) rồi summary đậm, nội dung dưới.
-# Chỉ bố cục ở đây. Màu + format (cần màu theme): dunstrc.d/colors.conf sinh bởi scripts/themes.lua theo theme đang dùng
-# (drop-in trong dunstrc.d/ được nạp sau và đè lên file này).
+# Như popup tmux: nền black, viền grey 1px (khẩn: viền red), tiêu đề đậm, nội dung dưới.
+# Màu: dunstrc.d/colors.conf sinh bởi scripts/themes.lua (drop-in trong dunstrc.d/ được nạp sau, đè lên file này).
 
 [global]
 monitor = 0
@@ -17,7 +15,7 @@ gap_size = 8 # = gaps inner của sway
 padding = 10
 horizontal_padding = 12
 text_icon_padding = 12
-frame_width = 2 # khung cùng màu nền (= không viền nét), chỉ thông báo khẩn mới có khung đỏ
+frame_width = 1
 corner_radius = 0
 separator_height = 0
 sort = urgency_descending
@@ -25,7 +23,7 @@ idle_threshold = 120
 
 font = Maple Mono NF, DejaVu Sans Mono 10
 markup = full
-# format (chip tên app + tiêu đề + nội dung): ở dunstrc.d/colors.conf vì chip cần màu của theme
+format = "<b>%s</b>\n%b"
 alignment = left
 vertical_alignment = center
 ellipsize = middle

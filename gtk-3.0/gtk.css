@@ -1,6 +1,6 @@
-/* GTK3 (Thunar…): đè màu Adwaita-dark bằng theme base46 (như nvim). Chỉ rule ở đây, màu (@define-color) ở
-   theme.css (~/.config/gtk-3.0/, ngoài repo) sinh bởi scripts/themes.lua (đổi theme: scripts/theme.sh <tên>). Theo màu NvChad:
-   nền = Normal, sidebar/menu = NormalFloat (darker_black), dòng chọn one_bg2, viền focus = FloatBorder (blue). */
+/* GTK3 (Thunar…): đè màu Adwaita-dark bằng palette của nvim. Chỉ rule ở đây, màu (@define-color) ở theme.css
+   (~/.config/gtk-3.0/, ngoài repo) sinh bởi scripts/themes.lua: nền + thanh (header, toolbar, statusbar) black, sidebar/menu black2, dòng chọn one_bg3,
+   viền focus blue. Chữ: t_fg trên t_bg, t_float_fg trên t_float, t_raised_fg trên t_raised, t_on_* trên khối màu. */
 @import url("theme.css");
 
 /* Nền + chữ chung */
@@ -25,7 +25,7 @@ flowbox flowboxchild:selected, row:selected {
 }
 .view text selection, entry selection, label selection, textview text selection {
     background-color: @t_selection;
-    color: @t_fg;
+    color: @t_raised_fg;
 }
 treeview.view header button {
     background: @t_bg;
@@ -36,19 +36,19 @@ treeview.view header button {
 treeview.view.separator { color: @t_border; }
 .rubberband, rubberband { background-color: alpha(@t_accent, 0.2); border: 1px solid @t_accent; }
 
-/* Sidebar (shortcuts/tree) + statusbar = float nvim */
-.sidebar, .sidebar .view, placessidebar, placessidebar list, .thunar .sidebar treeview,
-statusbar, .statusbar {
+/* Sidebar (shortcuts/tree) */
+.sidebar, .sidebar .view, placessidebar, placessidebar list, .thunar .sidebar treeview {
     background-color: @t_float;
-    color: @t_fg;
+    color: @t_float_fg;
 }
 .sidebar .view:selected, placessidebar row:selected { background-color: @t_sel_bg; color: @t_sel_fg; }
-statusbar, .statusbar { color: @t_muted; border-top: 1px solid @t_border; }
+/* Statusbar: nền chung như thanh tmux, ngăn bằng đường viền */
+statusbar, .statusbar { background-color: @t_bg; color: @t_muted; border-top: 1px solid @t_border; }
 paned > separator { background: @t_border; min-width: 1px; min-height: 1px; }
 
-/* Thanh tiêu đề / toolbar / menubar */
+/* Thanh tiêu đề / toolbar / menubar: nền chung như thanh tmux (không nổi khối) */
 headerbar, .titlebar, toolbar, .toolbar, menubar, .primary-toolbar {
-    background: @t_float;
+    background: @t_bg;
     color: @t_fg;
     border-color: @t_border;
     box-shadow: none;
@@ -58,7 +58,7 @@ menubar > menuitem:hover { background: @t_sel_bg; color: @t_sel_fg; }
 /* Nút (gồm pathbar) */
 button {
     background: @t_raised;
-    color: @t_fg;
+    color: @t_raised_fg;
     border: 1px solid @t_border;
     border-radius: 0;
     box-shadow: none;
@@ -66,36 +66,36 @@ button {
     -gtk-icon-shadow: none;
 }
 button:hover { background: @t_sel_bg; color: @t_sel_fg; }
-button:active, button:checked { background: @t_accent; color: @t_bg; border-color: @t_accent; }
+button:active, button:checked { background: @t_accent; color: @t_on_accent; border-color: @t_accent; }
 button.flat, toolbar button, headerbar button.flat { background: transparent; border-color: transparent; }
 button.flat:hover, toolbar button:hover { background: @t_raised; }
-button:disabled { background: @t_float; color: @t_faint; }
+button:disabled { background: @t_float; color: @t_faint_float; }
 
 /* Ô nhập (location bar, tìm, đổi tên) */
 entry, spinbutton {
     background: @t_raised;
-    color: @t_fg;
+    color: @t_raised_fg;
     border: 1px solid @t_border;
     border-radius: 0;
     box-shadow: none;
-    caret-color: @t_fg;
+    caret-color: @t_raised_fg;
 }
 entry:focus, spinbutton:focus { border-color: @t_focus; }
 entry image { color: @t_muted; }
 
-/* Menu chuột phải / popover / tooltip = float nvim */
+/* Menu chuột phải / popover / tooltip */
 menu, .menu, .context-menu, popover, popover.background, .csd menu, tooltip, tooltip.background {
     background-color: @t_float;
-    color: @t_fg;
+    color: @t_float_fg;
     border: 1px solid @t_border;
     border-radius: 0;
     box-shadow: none;
 }
-menu menuitem, popover modelbutton { color: @t_fg; }
+menu menuitem, popover modelbutton { color: @t_float_fg; }
 menu menuitem:hover, popover modelbutton:hover { background-color: @t_sel_bg; color: @t_sel_fg; }
 menu menuitem accelerator { color: @t_muted; }
 menu separator, popover separator, separator { background-color: @t_border; color: @t_border; }
-tooltip * { background: transparent; color: @t_fg; }
+tooltip * { background: transparent; color: @t_float_fg; }
 
 /* Tab, scrollbar, thanh tiến trình (copy file), check/radio */
 notebook > header { border-color: @t_border; }
@@ -106,10 +106,10 @@ scrollbar slider { background: @t_raised; border-radius: 0; min-width: 6px; min-
 scrollbar slider:hover { background: @t_faint; }
 progressbar trough, scale trough, levelbar trough { background: @t_raised; border: none; border-radius: 0; }
 progressbar progress, scale highlight, levelbar block.filled { background: @t_accent; border: none; border-radius: 0; }
-check, radio { background: @t_raised; color: @t_bg; border: 1px solid @t_border; box-shadow: none; }
+check, radio { background: @t_raised; color: @t_on_accent; border: 1px solid @t_border; box-shadow: none; }
 check:checked, radio:checked { background: @t_accent; border-color: @t_accent; }
 switch { background: @t_raised; border-color: @t_border; border-radius: 0; }
 switch:checked { background: @t_accent; }
 switch slider { background: @t_fg; border-radius: 0; box-shadow: none; }
-infobar.error, infobar.error > revealer > box { background: @t_error; color: @t_bg; }
-infobar.warning, infobar.warning > revealer > box { background: @t_warn; color: @t_bg; }
+infobar.error, infobar.error > revealer > box { background: @t_error; color: @t_on_error; }
+infobar.warning, infobar.warning > revealer > box { background: @t_warn; color: @t_on_warn; }

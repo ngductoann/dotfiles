@@ -1,235 +1,84 @@
-/* Waybar (GTK CSS) · bố cục ở config.jsonc · màu: theme.css (~/.config/waybar/, ngoài repo) sinh từ theme base46 bởi scripts/themes.lua
-   (đổi theme: <leader>th trong nvim / $mod+Shift+t / scripts/theme.sh <tên>). Tên màu = tên base_30 của base46.
-   = statusline "default" của NvChad (base46/integrations/statusline/default.lua), separator "block" (góc vuông):
-     thanh nền statusline_bg trải hết bề ngang · khối mode St_NormalMode (chữ black đậm trên nord_blue) + khe grey
-     (St_EmptySpace) · workspace = tab tabufline (TbFill black2, tab hiện tại TbBufOn: nền black chữ white) · cửa sổ
-     focus = ô St_file (nền lightbg chữ white) · giữa = St_LspMsg (green) · thông tin = St_gitIcons (stl_info đậm),
-     âm lượng = St_Lsp (nord_blue) · ô giờ = St_pos_icon/text (green) ·
-     nút cuối = TbThemeToggleBtn (one_bg3) + TbCloseAllBufsBtn (red). Tooltip = NormalFloat (darker_black).
-   Mọi khối cao hết thanh (không margin) như ô của statusline nvim; rê chuột lên mục bấm được => sáng hơn một bậc. */
+/* Waybar · bố cục ở config.jsonc · màu: theme.css (~/.config/waybar/, ngoài repo) sinh bởi scripts/themes.lua.
+   Giống thanh tmux: nền base00 chữ base04, workspace đang dùng base02 chữ base07, giờ = khối base00 trên base04.
+   Chữ trên nền = @X_on_Y (ô X, sát nền Y quá thì đẩy ra xa vừa đủ; theme.css chỉ có những cặp file này dùng). */
 @import url("theme.css");
-/* @bar_bg = nền thanh: @statusline_bg hoặc alpha(@statusline_bg, 0.9) khi trong suốt (= glassy của base46).
-   opacity.css (ngoài repo) do scripts/opacity.sh ghi. */
-@import url("opacity.css");
 
 * {
 	font-family: "Maple Mono NF", "DejaVu Sans Mono", monospace;
 	font-size: 11pt;
 	min-height: 0;
-	min-width: 0;
 	border: none;
 	border-radius: 0;
 	box-shadow: none;
-	text-shadow: none;
-	background-image: none;
 }
 
 window#waybar {
-	background-color: @bar_bg;
-	color: @fg;
+	background-color: @base00;
+	color: @base04_on_base00;
 }
 
 tooltip {
-	background-color: @darker_black;
+	background-color: @base00;
+	border: 1px solid @base03;
 }
 tooltip label {
-	color: @fg;
-	padding: 6px 10px;
+	color: @base05_on_base00;
 }
 
-/* Mọi module có chữ: ô cao hết thanh, lề chữ 8px (= 1 ô của statusline) */
-#custom-launcher,
-#mode,
+#workspaces button {
+	padding: 0 8px;
+	color: @base04_on_base00;
+	background: transparent;
+}
+#workspaces button.empty {
+	color: @base03_on_base00;
+}
+#workspaces button:hover {
+	background-color: @base02;
+}
+#workspaces button.focused {
+	color: @base07_on_base02;
+	background-color: @base02;
+	font-weight: bold;
+}
+#workspaces button.urgent {
+	color: @base09_on_base00;
+}
+
+#mode {
+	padding: 0 8px;
+	color: @base00_on_base09;
+	background-color: @base09;
+	font-weight: bold;
+}
+
 #window,
-#mpris,
 #tray,
 #pulseaudio,
 #network,
-#cpu,
-#temperature,
-#memory,
 #battery,
-#clock,
-#custom-clock-icon,
-#custom-notification,
-#custom-power {
+#clock {
 	padding: 0 8px;
-	color: @stl_info;
-	font-weight: bold;
-	transition: background-color 150ms ease, color 150ms ease;
 }
 
-/* ── Trái: khối mode + khe · tab workspace · ô cửa sổ ─────────────────────────────────────────── */
-/* Logo Debian = khối St_NormalMode, khe grey 8px (St_EmptySpace) ngay sau */
-#custom-launcher {
-	padding: 0 12px 0 11px;
-	color: @black;
-	background-color: @mode_normal;
-	border-right: 8px solid @grey;
-	font-size: 13pt;
-}
-#custom-launcher:hover {
-	background-color: shade(@mode_normal, 1.12);
-}
-/* Mode resize/gaps của sway = khối St_ReplaceMode */
-#mode {
-	color: @black;
-	background-color: @mode_replace;
-}
-
-/* Workspace = tabufline: dải TbFill (black2), hiện tại = TbBufOn (nền black = nền editor, chữ white), khác = TbBufOff
-   (light_grey), trống (1–5 luôn hiện) = grey, ở màn hình khác = white, urgent = khối red như TbCloseAllBufsBtn */
-#workspaces {
-	background-color: @black2;
-}
-#workspaces button {
-	padding: 0 10px;
-	color: @light_grey;
-	background-color: transparent;
-	transition: background-color 150ms ease, color 150ms ease;
-}
-#workspaces button label {
-	font-weight: bold;
-}
-#workspaces button.empty {
-	color: @grey;
-}
-#workspaces button.visible {
-	color: @white;
-}
-#workspaces button:hover {
-	color: @white;
-	background-color: @one_bg;
-}
-#workspaces button.focused {
-	padding: 0 14px;
-	color: @white;
-	background-color: @black;
-}
-#workspaces button.urgent {
-	color: @black;
-	background-color: @red;
-}
-
-/* Cửa sổ focus = ô St_file (nền lightbg, chữ white, icon app ở trước). Không có cửa sổ => module ẩn */
-#window {
-	padding: 0 10px;
-	color: @white;
-	background-color: @lightbg;
-}
-window#waybar.empty #window {
-	background-color: transparent;
-}
-
-/* ── Giữa: bài đang phát = St_LspMsg (green) ───────────────────────────────────────────────────── */
-#mpris {
-	color: @green;
-}
-#mpris.paused {
-	color: @light_grey;
-}
-
-/* ── Phải: ngăn kéo tray/tài nguyên · thông tin · ô giờ · nút ─────────────────────────────────────────────── */
-#tray {
-	padding: 0 10px;
-}
-/* Mũi tên mở tray: mờ như chữ phụ (St_EmptySpace), rê chuột => sáng lên */
-#custom-tray-toggle {
-	color: @grey_fg;
-	font-size: 9pt;
-}
-#custom-tray-toggle:hover {
-	color: @white;
-}
-/* Ngăn kéo tài nguyên đang mở: nền one_bg như mục được rê chuột */
-#tray:hover {
-	background-color: @one_bg;
-}
-
-/* Khối: mỗi nhóm có nền riêng, cách nhau khe 6px nền thanh => tách hẳn ra như ô statusline.
-   Thông tin (tài nguyên · âm lượng · mạng · pin) = một khối one_bg2 liền nhau */
-#window,
-#stats,
-#custom-clock-icon,
-#end {
-	margin-left: 6px;
-}
-#stats,
-#pulseaudio,
-#network,
-#battery {
-	background-color: @one_bg2;
-}
-#tray > .needs-attention {
-	background-color: @red;
-}
-
-/* Âm lượng = St_Lsp (nord_blue) · còn lại St_gitIcons (stl_info đậm) */
-#pulseaudio {
-	color: @nord_blue;
-}
 #pulseaudio.muted,
 #network.disconnected,
 #network.disabled {
-	color: @grey_fg;
+	color: @base03_on_base00;
 }
 #battery.charging,
-#battery.plugged,
-#battery.full {
-	color: @green;
+#battery.plugged {
+	color: @base0B_on_base00;
 }
-/* Quá ngưỡng = màu diagnostics: cảnh báo yellow, nguy red */
-#cpu.warning,
-#memory.warning {
-	color: @yellow;
-}
-#temperature.critical,
 #battery.critical:not(.charging) {
-	color: @red;
+	color: @base08_on_base00;
 }
-#mpris:hover {
-	background-color: @one_bg;
-}
-#stats:hover,
-#pulseaudio:hover,
-#network:hover,
-#battery:hover {
-	background-color: @one_bg3;
+#tray > .needs-attention {
+	background-color: @base08;
 }
 
-/* Ô giờ = St_pos_icon (icon black trên green) + St_pos_text (chữ green trên lightbg) */
-#custom-clock-icon {
-	color: @black;
-	background-color: @green;
-}
 #clock {
-	color: @green;
-	background-color: @lightbg;
-}
-#clock:hover {
-	background-color: @one_bg3;
-}
-
-/* Nút cuối như tabufline: thông báo = TbThemeToggleBtn (white trên one_bg3), nguồn = TbCloseAllBufsBtn (black trên red) */
-#custom-notification {
-	padding: 0 10px;
-	color: @white;
-	background-color: @one_bg3;
-}
-#custom-notification.paused {
-	color: @grey_fg;
-}
-#custom-notification.waiting {
-	color: @yellow;
-}
-#custom-notification:hover {
-	background-color: shade(@one_bg3, 1.15);
-}
-#custom-power {
-	padding: 0 11px 0 10px;
-	color: @black;
-	background-color: @red;
-}
-#custom-power:hover {
-	background-color: shade(@red, 1.12);
+	color: @base00_on_base04;
+	background-color: @base04;
+	font-weight: bold;
 }

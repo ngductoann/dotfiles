@@ -1,0 +1,167 @@
+{
+  "iferr": {
+    "prefix": "iferr",
+    "description": "if err != nil return wrapped",
+    "body": [
+      "if err != nil {",
+      "\treturn ${1:nil, }fmt.Errorf(\"${2:doing thing}: %w\", err)",
+      "}"
+    ]
+  },
+  "errw": {
+    "prefix": "errw",
+    "description": "fmt.Errorf %w",
+    "body": [
+      "fmt.Errorf(\"${1:context}: %w\", ${2:err})"
+    ]
+  },
+  "errv": {
+    "prefix": "errv",
+    "description": "sentinel error",
+    "body": [
+      "var Err${1:NotFound} = errors.New(\"${2:not found}\")"
+    ]
+  },
+  "erras": {
+    "prefix": "erras",
+    "description": "errors.As",
+    "body": [
+      "var ${1:target} *${2:MyError}",
+      "if errors.As(err, &$1) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "erris": {
+    "prefix": "erris",
+    "description": "errors.Is",
+    "body": [
+      "if errors.Is(err, ${1:ErrNotFound}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "ctxf": {
+    "prefix": "ctxf",
+    "description": "func với context",
+    "body": [
+      "func ${1:name}(ctx context.Context${2}) ${3:error} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "ctxt": {
+    "prefix": "ctxt",
+    "description": "context.WithTimeout",
+    "body": [
+      "ctx, cancel := context.WithTimeout(${1:ctx}, ${2:5*time.Second})",
+      "defer cancel()"
+    ]
+  },
+  "slog": {
+    "prefix": "slog",
+    "description": "slog.Info",
+    "body": [
+      "slog.${1|Info,Debug,Warn,Error|}(\"${2:msg}\", \"${3:key}\", ${4:value})"
+    ]
+  },
+  "wg": {
+    "prefix": "wg",
+    "description": "WaitGroup goroutines",
+    "body": [
+      "var wg sync.WaitGroup",
+      "for _, ${1:v} := range ${2:items} {",
+      "\twg.Add(1)",
+      "\tgo func() {",
+      "\t\tdefer wg.Done()",
+      "\t\t$0",
+      "\t}()",
+      "}",
+      "wg.Wait()"
+    ]
+  },
+  "eg": {
+    "prefix": "eg",
+    "description": "errgroup",
+    "body": [
+      "g, ctx := errgroup.WithContext(${1:ctx})",
+      "g.Go(func() error {",
+      "\t$0",
+      "\treturn nil",
+      "})",
+      "if err := g.Wait(); err != nil {",
+      "\treturn err",
+      "}"
+    ]
+  },
+  "mu": {
+    "prefix": "mu",
+    "description": "mutex lock/unlock",
+    "body": [
+      "${1:s}.mu.Lock()",
+      "defer $1.mu.Unlock()"
+    ]
+  },
+  "ctor": {
+    "prefix": "ctor",
+    "description": "New constructor",
+    "body": [
+      "func New${1:Type}(${2}) *$1 {",
+      "\treturn &$1{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ]
+  },
+  "stringer": {
+    "prefix": "stringer",
+    "description": "String() method",
+    "body": [
+      "func (${1:t} ${2:Type}) String() string {",
+      "\treturn ${0:\"\"}",
+      "}"
+    ]
+  },
+  "ttest": {
+    "prefix": "ttest",
+    "description": "table-driven test (t.Run)",
+    "body": [
+      "func Test${1:Name}(t *testing.T) {",
+      "\ttests := []struct {",
+      "\t\tname string",
+      "\t\t${2:in   string}",
+      "\t\twant ${3:string}",
+      "\t}{",
+      "\t\t{name: \"${4:case}\"},",
+      "\t}",
+      "\tfor _, tt := range tests {",
+      "\t\tt.Run(tt.name, func(t *testing.T) {",
+      "\t\t\tgot := ${5:$1}(tt.${6:in})",
+      "\t\t\tif got != tt.want {",
+      "\t\t\t\tt.Errorf(\"got %v, want %v\", got, tt.want)",
+      "\t\t\t}",
+      "\t\t})",
+      "\t}",
+      "}"
+    ]
+  },
+  "thelper": {
+    "prefix": "thelper",
+    "description": "t.Helper func",
+    "body": [
+      "func ${1:helper}(t *testing.T${2}) {",
+      "\tt.Helper()",
+      "\t$0",
+      "}"
+    ]
+  },
+  "handler": {
+    "prefix": "handler",
+    "description": "http.HandlerFunc",
+    "body": [
+      "func ${1:handle}(w http.ResponseWriter, r *http.Request) {",
+      "\t$0",
+      "}"
+    ]
+  }
+}

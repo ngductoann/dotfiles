@@ -1,0 +1,137 @@
+{
+  "mod": {
+    "prefix": "mod",
+    "description": "Module: local M = {} ... return M",
+    "body": [
+      "local M = {}",
+      "",
+      "$0",
+      "",
+      "return M"
+    ]
+  },
+  "map": {
+    "prefix": "map",
+    "description": "vim.keymap.set",
+    "body": [
+      "vim.keymap.set(${1:\"n\"}, \"${2:lhs}\", ${3:function() $0 end}, { desc = \"${4:desc}\" })"
+    ]
+  },
+  "au": {
+    "prefix": "au",
+    "description": "nvim_create_autocmd",
+    "body": [
+      "vim.api.nvim_create_autocmd(\"${1:BufEnter}\", {",
+      "\tgroup = vim.api.nvim_create_augroup(\"${2:user_group}\", { clear = true }),",
+      "\tcallback = function(ev)",
+      "\t\t$0",
+      "\tend,",
+      "})"
+    ]
+  },
+  "aug": {
+    "prefix": "aug",
+    "description": "nvim_create_augroup",
+    "body": [
+      "local ${1:group} = vim.api.nvim_create_augroup(\"${2:name}\", { clear = true })"
+    ]
+  },
+  "ucmd": {
+    "prefix": "ucmd",
+    "description": "nvim_create_user_command",
+    "body": [
+      "vim.api.nvim_create_user_command(\"${1:Name}\", function(opts)",
+      "\t$0",
+      "end, { nargs = ${2:0}, desc = \"${3:desc}\" })"
+    ]
+  },
+  "pack": {
+    "prefix": "pack",
+    "description": "Plugin file: vim.pack.add + setup",
+    "body": [
+      "vim.pack.add({",
+      "\t\"https://github.com/${1:owner}/${2:repo}\",",
+      "})",
+      "",
+      "require(\"${3:$2}\").setup({",
+      "\t$0",
+      "})"
+    ]
+  },
+  "lspcfg": {
+    "prefix": "lspcfg",
+    "description": "after/lsp/<server>.lua",
+    "body": [
+      "---@type vim.lsp.Config",
+      "return {",
+      "\tsettings = {",
+      "\t\t$0",
+      "\t},",
+      "}"
+    ]
+  },
+  "notify": {
+    "prefix": "notify",
+    "description": "vim.notify",
+    "body": [
+      "vim.notify(${1:\"msg\"}, vim.log.levels.${2|INFO,WARN,ERROR,DEBUG|})"
+    ]
+  },
+  "pr": {
+    "prefix": "pr",
+    "description": "vim.print",
+    "body": [
+      "vim.print(${1:value})"
+    ]
+  },
+  "sched": {
+    "prefix": "sched",
+    "description": "vim.schedule",
+    "body": [
+      "vim.schedule(function()",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "defer": {
+    "prefix": "defer",
+    "description": "vim.defer_fn",
+    "body": [
+      "vim.defer_fn(function()",
+      "\t$0",
+      "end, ${1:100})"
+    ]
+  },
+  "sys": {
+    "prefix": "sys",
+    "description": "vim.system (async)",
+    "body": [
+      "vim.system({ ${1:\"cmd\"} }, { text = true }, function(res)",
+      "\tif res.code ~= 0 then",
+      "\t\treturn",
+      "\tend",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "ok": {
+    "prefix": "ok",
+    "description": "pcall require",
+    "body": [
+      "local ok, ${1:mod} = pcall(require, \"${2:$1}\")",
+      "if not ok then",
+      "\treturn",
+      "end"
+    ]
+  },
+  "fn": {
+    "prefix": "fn",
+    "description": "---@param annotated function",
+    "body": [
+      "---@param ${2:arg} ${3:any}",
+      "local function ${1:name}($2)",
+      "\t$0",
+      "end"
+    ]
+  }
+}

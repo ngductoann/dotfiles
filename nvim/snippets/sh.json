@@ -1,0 +1,124 @@
+{
+  "bash": {
+    "prefix": "bash",
+    "description": "shebang + strict mode",
+    "body": [
+      "#!/usr/bin/env bash",
+      "set -euo pipefail",
+      "",
+      "$0"
+    ]
+  },
+  "sdir": {
+    "prefix": "sdir",
+    "description": "thư mục chứa script",
+    "body": [
+      "SCRIPT_DIR=\"$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\""
+    ]
+  },
+  "die": {
+    "prefix": "die",
+    "description": "die()",
+    "body": [
+      "die() {",
+      "\tprintf \"%s\\n\" \"$*\" >&2",
+      "\texit 1",
+      "}"
+    ]
+  },
+  "has": {
+    "prefix": "has",
+    "description": "command exists",
+    "body": [
+      "if command -v ${1:cmd} >/dev/null 2>&1; then",
+      "\t$0",
+      "fi"
+    ]
+  },
+  "fn": {
+    "prefix": "fn",
+    "description": "function",
+    "body": [
+      "${1:name}() {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "ift": {
+    "prefix": "ift",
+    "description": "if [[ ]]",
+    "body": [
+      "if [[ ${1:-n \"\\$var\"} ]]; then",
+      "\t$0",
+      "fi"
+    ]
+  },
+  "args": {
+    "prefix": "args",
+    "description": "while/case parse args",
+    "body": [
+      "while [[ $# -gt 0 ]]; do",
+      "\tcase \"\\$1\" in",
+      "\t-h | --help)",
+      "\t\t${1:usage}",
+      "\t\texit 0",
+      "\t\t;;",
+      "\t-${2:v} | --${3:verbose})",
+      "\t\t$0",
+      "\t\tshift",
+      "\t\t;;",
+      "\t*)",
+      "\t\tbreak",
+      "\t\t;;",
+      "\tesac",
+      "done"
+    ]
+  },
+  "usage": {
+    "prefix": "usage",
+    "description": "usage heredoc",
+    "body": [
+      "usage() {",
+      "\tcat <<EOF",
+      "Usage: \\$(basename \"\\$0\") ${1:[options]}",
+      "",
+      "${2:Description}",
+      "EOF",
+      "}"
+    ]
+  },
+  "trap": {
+    "prefix": "trap",
+    "description": "trap cleanup EXIT",
+    "body": [
+      "tmp=\"$(mktemp -d)\"",
+      "cleanup() { rm -rf \"\\$tmp\"; }",
+      "trap cleanup EXIT"
+    ]
+  },
+  "rl": {
+    "prefix": "rl",
+    "description": "đọc từng dòng",
+    "body": [
+      "while IFS= read -r ${1:line}; do",
+      "\t$0",
+      "done < ${2:\"\\$file\"}"
+    ]
+  },
+  "arr": {
+    "prefix": "arr",
+    "description": "mapfile từ lệnh",
+    "body": [
+      "mapfile -t ${1:items} < <(${2:cmd})"
+    ]
+  },
+  "forin": {
+    "prefix": "forin",
+    "description": "for x in \"${arr[@]}\"",
+    "body": [
+      "for ${1:x} in \"\\${${2:arr}[@]}\"; do",
+      "\t$0",
+      "done"
+    ]
+  }
+}

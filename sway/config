@@ -1,5 +1,5 @@
 # sway config · https://github.com/swaywm/sway/wiki · man 5 sway
-# Màu (client.*, nền desktop): ~/.config/sway/theme.conf (ngoài repo) sinh bởi scripts/themes.lua (đổi theme: scripts/theme.sh <tên>).
+# Màu (client.*, nền desktop): ~/.config/sway/theme.conf (ngoài repo) sinh bởi scripts/themes.lua (màu ở nvim/lua/theme).
 # Màn hình khoá: ~/.config/swaylock/config (cũng sinh theo theme) + sway/lock.sh (ảnh nền mờ).
 include ~/.config/sway/theme.conf
 # Debian: 50-systemd-user.conf đẩy WAYLAND_DISPLAY/SWAYSOCK… vào systemd/D-Bus (portal, dunst, app mở qua D-Bus cần)
@@ -37,10 +37,7 @@ input type:touchpad {
 seat seat0 hide_cursor when-typing enable
 
 # ── Giao diện ────────────────────────────────────────────────────────────────
-# Kiểu NvChad chung với waybar/tmux/yazi (màu: client.* trong theme): phẳng, góc vuông, viền mảnh chỉ để biết cửa sổ
-# focus = FloatBorder (blue), cửa sổ khác = WinSeparator (line); tiêu đề (tab/stacked, floating) như buffer của
-# tabufline: focus = nền editor chữ white, khác = nền black2 chữ light_grey => chỉ có glyph app + tên, không ngoặc.
-# Gaps luôn bật (cả khi chỉ 1 cửa sổ) => lộ ảnh nền quanh cửa sổ; waybar = statusline trải hết đáy màn hình.
+# Phẳng, góc vuông, viền 2px (focus blue như pane tmux); tiêu đề (tabbed/stacked, floating) như tab tmux.
 default_border pixel 2
 default_floating_border normal 2
 hide_edge_borders smart
@@ -50,17 +47,6 @@ smart_gaps off
 title_align left
 titlebar_padding 10 4
 titlebar_border_thickness 0
-# sway không vẽ icon app trên tiêu đề (không có title_window_icon) => glyph Nerd Font theo loại app (font ở trên).
-# Thấy ở layout tabbed/stacked và cửa sổ floating. Rule sau đè rule trước => [all] = mặc định.
-for_window [all] title_format "   %title"
-for_window [app_id="(?i)alacritty|foot|kitty|ghostty|floating_term"] title_format "   %title"
-for_window [app_id="(?i)firefox|chromium|google-chrome|brave"] title_format " 󰈹  %title"
-for_window [app_id="(?i)thunar|nautilus|pcmanfm|nemo"] title_format " 󰝰  %title"
-for_window [app_id="(?i)pavucontrol"] title_format " 󰕾  %title"
-for_window [app_id="(?i)nm-connection-editor|blueman-manager"] title_format " 󰌗  %title"
-for_window [app_id="(?i)mpv|vlc|celluloid"] title_format " 󰐋  %title"
-for_window [app_id="(?i)imv|feh|eog|loupe|org\.gnome\.Loupe"] title_format " 󰥶  %title"
-for_window [app_id="(?i)code|codium|code-oss"] title_format " 󰨞  %title"
 
 # ── Hành vi ──────────────────────────────────────────────────────────────────
 focus_follows_mouse no
@@ -128,11 +114,7 @@ bindsym $mod+Shift+d exec $menu --list-executables-in-path --prompt="󰞷 run �
 bindsym $mod+Tab exec ~/.config/sway/windows.sh
 # Ghostty: --class phải là GTK app id hợp lệ (có dấu chấm) => app_id "ghostty.floating_term"
 bindsym $mod+Shift+Return exec $term --class=ghostty.floating_term
-# Bật/tắt nền trong suốt (Ghostty + nvim + waybar). Ghostty không cho keybind chạy lệnh => bắt ở sway
-bindsym $mod+o exec ~/.config/dotfiles/scripts/opacity.sh
-# Ctrl+Shift+O như Alacritty: chỉ toggle khi đang ở Ghostty/Alacritty, app khác nhận lại phím qua wtype (opacity.sh key)
-bindsym ctrl+shift+o exec ~/.config/dotfiles/scripts/opacity.sh key
-# Đổi theme toàn bộ rice: chọn bằng fuzzel (scripts/theme.sh)
+# Đổi scheme màu toàn bộ rice: chọn bằng fuzzel (scripts/theme.sh)
 bindsym $mod+Shift+t exec ~/.config/dotfiles/scripts/theme.sh
 bindsym $mod+Shift+w exec firefox
 bindsym $mod+Shift+v exec pavucontrol

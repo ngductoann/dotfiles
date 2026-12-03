@@ -47,9 +47,8 @@ desktop=(
 	alacritty fontconfig fonts-dejavu
 	# sway (sway/, waybar/)
 	sway xwayland swaybg swaylock swayidle waybar grim slurp wl-clipboard xdg-desktop-portal-wlr xdg-desktop-portal-gtk
-	# dùng chung: launcher, thông báo, phím hệ thống (sway/system.sh), autostart, tiling kiểu dwindle, polkit agent,
-	# gõ phím giả (scripts/opacity.sh key: trả Ctrl+Shift+O về app không phải terminal)
-	fuzzel dunst brightnessctl playerctl dex autotiling lxpolkit wtype
+	# dùng chung: launcher, thông báo, phím hệ thống (sway/system.sh), autostart, tiling kiểu dwindle, polkit agent
+	fuzzel dunst brightnessctl playerctl dex autotiling lxpolkit
 	pipewire-pulse wireplumber pavucontrol network-manager-gnome
 	# bộ gõ tiếng Việt
 	fcitx5 fcitx5-unikey fcitx5-frontend-gtk3 fcitx5-frontend-gtk4 fcitx5-frontend-qt5 im-config

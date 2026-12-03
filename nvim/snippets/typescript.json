@@ -1,0 +1,167 @@
+{
+  "type": {
+    "prefix": "type",
+    "description": "type alias",
+    "body": [
+      "type ${1:Name} = {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "etype": {
+    "prefix": "etype",
+    "description": "export type",
+    "body": [
+      "export type ${1:Name} = {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "eiface": {
+    "prefix": "eiface",
+    "description": "export interface",
+    "body": [
+      "export interface ${1:Name} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "enum": {
+    "prefix": "enum",
+    "description": "const object thay enum",
+    "body": [
+      "export const ${1:Name} = {",
+      "\t${2:A}: \"${3:a}\",",
+      "} as const;",
+      "export type $1 = (typeof $1)[keyof typeof $1];"
+    ]
+  },
+  "efn": {
+    "prefix": "efn",
+    "description": "export function",
+    "body": [
+      "export function ${1:name}(${2}): ${3:void} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "eafn": {
+    "prefix": "eafn",
+    "description": "export async function",
+    "body": [
+      "export async function ${1:name}(${2}): Promise<${3:void}> {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "ac": {
+    "prefix": "ac",
+    "description": "const async arrow",
+    "body": [
+      "const ${1:name} = async (${2}) => {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "tca": {
+    "prefix": "tca",
+    "description": "try/catch await",
+    "body": [
+      "try {",
+      "\tconst ${1:res} = await ${2:promise};",
+      "\t$0",
+      "} catch (err) {",
+      "\tconsole.error(err);",
+      "}"
+    ]
+  },
+  "imp": {
+    "prefix": "imp",
+    "description": "import { } from",
+    "body": [
+      "import { ${2} } from \"${1:module}\";"
+    ]
+  },
+  "impt": {
+    "prefix": "impt",
+    "description": "import type",
+    "body": [
+      "import type { ${2} } from \"${1:module}\";"
+    ]
+  },
+  "ed": {
+    "prefix": "ed",
+    "description": "export default",
+    "body": [
+      "export default ${0};"
+    ]
+  },
+  "assn": {
+    "prefix": "assn",
+    "description": "assertNever",
+    "body": [
+      "function assertNever(x: never): never {",
+      "\tthrow new Error(`Unexpected: ${x}`);",
+      "}"
+    ]
+  },
+  "desc": {
+    "prefix": "desc",
+    "description": "describe",
+    "body": [
+      "describe(\"${1:subject}\", () => {",
+      "\t$0",
+      "});"
+    ]
+  },
+  "it": {
+    "prefix": "it",
+    "description": "it",
+    "body": [
+      "it(\"${1:does something}\", ${2:async }() => {",
+      "\t$0",
+      "});"
+    ]
+  },
+  "test": {
+    "prefix": "test",
+    "description": "test",
+    "body": [
+      "test(\"${1:does something}\", ${2:async }() => {",
+      "\t$0",
+      "});"
+    ]
+  },
+  "bfe": {
+    "prefix": "bfe",
+    "description": "beforeEach",
+    "body": [
+      "beforeEach(() => {",
+      "\t$0",
+      "});"
+    ]
+  },
+  "afe": {
+    "prefix": "afe",
+    "description": "afterEach",
+    "body": [
+      "afterEach(() => {",
+      "\t$0",
+      "});"
+    ]
+  },
+  "exp": {
+    "prefix": "exp",
+    "description": "expect().toBe",
+    "body": [
+      "expect(${1:actual}).${2|toBe,toEqual,toStrictEqual,toMatchObject,toContain,toThrow|}(${3:expected});"
+    ]
+  },
+  "vimp": {
+    "prefix": "vimp",
+    "description": "import vitest",
+    "body": [
+      "import { describe, it, expect${1:, vi} } from \"vitest\";"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "gha": {
+    "prefix": "gha",
+    "description": "GitHub Actions workflow",
+    "body": [
+      "name: ${1:CI}",
+      "",
+      "on:",
+      "  push:",
+      "    branches: [${2:main}]",
+      "  pull_request:",
+      "",
+      "jobs:",
+      "  ${3:build}:",
+      "    runs-on: ${4:ubuntu-latest}",
+      "    steps:",
+      "      - uses: actions/checkout@v4",
+      "      $0"
+    ]
+  },
+  "ghjob": {
+    "prefix": "ghjob",
+    "description": "GHA job",
+    "body": [
+      "${1:job}:",
+      "  runs-on: ${2:ubuntu-latest}",
+      "  steps:",
+      "    - uses: actions/checkout@v4",
+      "    $0"
+    ]
+  },
+  "ghrun": {
+    "prefix": "ghrun",
+    "description": "GHA run step",
+    "body": [
+      "- name: ${1:Step}",
+      "  run: ${0}"
+    ]
+  },
+  "ghuses": {
+    "prefix": "ghuses",
+    "description": "GHA uses step",
+    "body": [
+      "- uses: ${1:owner/action}@${2:v4}",
+      "  with:",
+      "    ${0}"
+    ]
+  },
+  "ghmatrix": {
+    "prefix": "ghmatrix",
+    "description": "GHA matrix",
+    "body": [
+      "strategy:",
+      "  fail-fast: false",
+      "  matrix:",
+      "    ${1:os}: [${2:ubuntu-latest, macos-latest}]"
+    ]
+  },
+  "ghgo": {
+    "prefix": "ghgo",
+    "description": "setup-go",
+    "body": [
+      "- uses: actions/setup-go@v5",
+      "  with:",
+      "    go-version-file: go.mod"
+    ]
+  },
+  "ghnode": {
+    "prefix": "ghnode",
+    "description": "setup-node",
+    "body": [
+      "- uses: actions/setup-node@v4",
+      "  with:",
+      "    node-version: ${1:22}",
+      "    cache: ${2|npm,pnpm,yarn|}"
+    ]
+  },
+  "ghpy": {
+    "prefix": "ghpy",
+    "description": "setup-uv/python",
+    "body": [
+      "- uses: astral-sh/setup-uv@v6",
+      "- run: uv sync",
+      "- run: uv run ${1:pytest}"
+    ]
+  }
+}

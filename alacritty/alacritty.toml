@@ -1,6 +1,6 @@
 [general]
-# Màu + độ đục: file sinh ngoài repo (scripts/themes.lua => theme.toml, scripts/opacity.sh => opacity.toml)
-import = ["~/.config/alacritty/theme.toml", "~/.config/alacritty/opacity.toml"]
+# Màu: ~/.config/alacritty/theme.toml (ngoài repo), sinh từ scheme tinted-theming bởi scripts/themes.lua
+import = ["~/.config/alacritty/theme.toml"]
 
 [env]
 # Giữ xterm-256color: ssh thẳng vào máy không có terminfo "alacritty" vẫn chạy.
@@ -8,11 +8,8 @@ import = ["~/.config/alacritty/theme.toml", "~/.config/alacritty/opacity.toml"]
 TERM = "xterm-256color"
 
 [window]
-padding = { x = 4, y = 4 } # nền padding = nền nvim (config/ui.lua đồng bộ qua OSC 11)
+padding = { x = 4, y = 4 }
 dynamic_padding = false    # lưới chữ bám góc trên-trái, phần dư dồn xuống đáy; chọn font.size sao cho chiều cao ô chia hết chiều cao cửa sổ thì không còn hở
-# Trong suốt (sway tự hỗ trợ): chỉ ô nền mặc định trong suốt, ô có màu nền riêng (float nvim, chip) vẫn đục.
-# nvim/tmux để nền "default" khi transparent (nvim/init.lua, scripts/themes.lua) để lộ ra lớp này.
-# Bật/tắt: scripts/opacity.sh ($mod+o trong sway) => opacity.toml (import ở trên; đặt opacity ở đây sẽ đè mất).
 decorations = "full"
 
 [scrolling]
@@ -69,11 +66,3 @@ action = "ToggleFullscreen"
 key = "N"
 mods = "Control|Shift"
 action = "CreateNewWindow"
-
-[[keyboard.bindings]]
-key = "O"
-mods = "Control|Shift"
-command = { program = "sh", args = [
-  "-c",
-  "$HOME/.config/dotfiles/scripts/opacity.sh",
-] }

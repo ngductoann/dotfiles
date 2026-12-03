@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Smoke test config: mở nvim headless (kèm 1 file lua để kích FileType/LSP/treesitter),
-# kiểm tra Blink với chuỗi gõ đầu tiên, phím <leader> che nhau (tiền tố) và báo lỗi từ :messages hoặc notify.
-# Dùng tool Mason đã cài sẵn (mason không tự cài, :MasonInstallAll), bỏ qua tự cài parser để smoke test không chờ mạng.
+# kiểm tra Blink với chuỗi gõ đầu tiên, phím <leader> che nhau (tiền tố), màu chìm (theme/audit.lua: scheme đang
+# dùng + mọi scheme) và báo lỗi từ :messages hoặc notify.
+# Dùng tool Mason đã cài sẵn (:MasonInstallAll), bỏ qua tự cài parser để smoke test không chờ mạng.
 # Thêm: stylua, shellcheck, shfmt (nếu có), cú pháp shell script, sway -C.
 # Dùng: scripts/check.sh   (exit 1 nếu có lỗi) — nên chạy sau khi sửa config / update nvim.
 set -euo pipefail
@@ -16,6 +17,9 @@ local lua_file_loaded = vim.bo.filetype == "lua" and vim.treesitter.highlighter.
 local lua_treesitter_fold = vim.wo.foldmethod == "expr" and vim.wo.foldexpr == "v:lua.vim.treesitter.foldexpr()"
 local word = "alphabetical_fixture"
 vim.schedule(function()
+	-- blink setup sau lần vẽ đầu (lazy, config/lazy.lua) rồi chờ kiểm tra binary (bất đồng bộ) mới nghe phím:
+	-- chờ tới lúc đó (người gõ không nhanh tới vậy), vẫn là lượt gõ đầu tiên
+	vim.wait(2000, function() return package.loaded["blink.cmp.completion.trigger"] ~= nil end, 10)
 	local buf = vim.api.nvim_create_buf(false, false)
 	vim.api.nvim_buf_set_lines(buf, 0, -1, false, { word, "" })
 	vim.api.nvim_set_current_buf(buf)
@@ -25,7 +29,8 @@ end)
 
 vim.defer_fn(function()
 	local messages = vim.api.nvim_exec2("messages", { output = true }).output
-	local failed = vim.v.errmsg ~= ""
+	-- mini.files gỡ autocmd nvim.dir bằng silent! (vẫn ghi v:errmsg) => bỏ qua E216
+	local failed = vim.v.errmsg ~= "" and not vim.v.errmsg:find("^E216")
 	if not lua_file_loaded or not lua_treesitter_fold then
 		io.stderr:write("Tree-sitter không bật highlight và fold cho file Lua\n")
 		failed = true
@@ -53,14 +58,14 @@ vim.defer_fn(function()
 			end
 		end
 	end
+	-- Highlight chìm (chữ sát nền, dòng chọn / con trỏ menu sát Normal) ở scheme đang dùng, kể cả nhóm plugin tự tạo;
+	-- menu blink đang mở (gõ "alp" ở trên) => nhóm của nó đã có
+	for _, e in ipairs(require("theme.audit").runtime()) do
+		io.stderr:write("Màu chìm: " .. e .. "\n")
+		failed = true
+	end
 	for line in messages:gmatch("[^\n]+") do
 		if line:find("Lỗi load", 1, true) or line:find("^E%d+:") or line:find("Error detected", 1, true) then
-			failed = true
-		end
-	end
-	if package.loaded["snacks.notifier"] then
-		for _, n in ipairs(Snacks.notifier.get_history({ filter = "error" })) do
-			io.stderr:write(n.msg, "\n")
 			failed = true
 		end
 	end
@@ -88,6 +93,31 @@ if ((status != 0)) || [[ "$output" != *"✓ Config load không lỗi"* ]]; then
 	exit 1
 fi
 echo "✓ Config load không lỗi"
+
+# Màu: mọi scheme tinted-theming × highlight của nvim/lua/theme (đổi scheme không làm chìm chữ / dòng chọn)
+nvim -l - "$nvim_dir" >"$tmp/theme" 2>&1 <<'LUA' || {
+vim.opt.runtimepath:prepend(arg[1])
+local bad = require("theme.audit").static()
+for id, errs in vim.spairs(bad) do
+	print(id)
+	for _, e in ipairs(errs) do print("  " .. e) end
+end
+os.exit(next(bad) and 1 or 0)
+LUA
+	echo "✗ Highlight chìm vào nền (nvim/lua/theme/audit.lua):" >&2
+	cat "$tmp/theme" >&2
+	exit 1
+}
+echo "✓ Màu đủ tương phản ở mọi scheme"
+
+# Rice: mọi scheme điền được mọi template của scripts/themes.lua, chữ ${X_on_Y} không chìm vào nền (kể cả bản chỉ số
+# màu của yazi), mọi @tên waybar/style.css · gtk-3.0/gtk.css dùng đều được định nghĩa. Không ghi file nào.
+nvim -l scripts/themes.lua --check >"$tmp/rice" 2>&1 || {
+	echo "✗ Màu rice (scripts/themes.lua --check):" >&2
+	cat "$tmp/rice" >&2
+	exit 1
+}
+echo "✓ Màu rice đủ tương phản ở mọi scheme"
 
 # Formatter / linter: bản trong PATH, không có thì bản Mason cài (plugins/mason.lua); thiếu cả hai => bỏ qua bước đó
 tool() { command -v "$1" || echo "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/mason/bin/$1"; }

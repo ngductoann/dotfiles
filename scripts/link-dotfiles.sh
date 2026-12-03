@@ -3,14 +3,11 @@
 #   1. nvim/ => symlink cả thư mục ~/.config/nvim (vim.pack ghi nvim-pack-lock.json vào đây).
 #      Mỗi file trong <dir>/ còn lại => ~/.config/<dir>/<cùng đường dẫn> (bin/, applications/ => ~/.local/...).
 #      Thêm file mới không cần sửa script. home_links: file lẻ => ~/<tên> (zsh/zprofile => ~/.zprofile)
-#   2. Sinh file màu của theme đang dùng (scripts/themes.lua) + độ đục (scripts/opacity.sh sync) vào ~/.config/<app>/
-#      (file thường, NGOÀI repo; theme / độ đục đang dùng = state ở ~/.local/state/dotfiles/). Có <theme>: đổi theme
-#      cho mọi app (áp luôn cho tmux, sway, dunst, Thunar + nvim đang mở)
-# Dùng: scripts/link-dotfiles.sh [-n] [-s | -p] [<theme>]   (-n: chỉ in, không đổi gì)
+#   2. Sinh file màu (scripts/themes.lua) vào ~/.config/<app>/ (file thường, NGOÀI repo)
+# Dùng: scripts/link-dotfiles.sh [-n] [-s | -p]   (-n: chỉ in, không đổi gì)
 #   -p, --pc      (mặc định) link mọi config: desktop sway + terminal + tmux + nvim + yazi…
 #   -s, --server  chỉ nvim, tmux, yazi (máy không có GUI)
-#   Mode được nhớ ở ~/.local/state/dotfiles/mode => lần sau (vd đổi theme) không cần gõ lại -s/-p.
-#   vd: scripts/link-dotfiles.sh -s kanagawa · theme có sẵn: nvim -l scripts/themes.lua --list
+#   Mode được nhớ ở ~/.local/state/dotfiles/mode => lần sau không cần gõ lại -s/-p.
 # File cũ khác nội dung => backup *.bak.<timestamp>; symlink hỏng trỏ vào repo => xoá.
 set -euo pipefail
 
@@ -19,11 +16,10 @@ cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
 mode_file="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/mode"
 ts=$(date +%Y%m%d%H%M%S)
 dry=0
-theme=""
 mode=""
 
 usage() {
-	echo "Dùng: $0 [-n] [-s|--server | -p|--pc] [<theme>]   theme: nvim -l scripts/themes.lua --list"
+	echo "Dùng: $0 [-n] [-s|--server | -p|--pc]"
 	exit "${1:-0}"
 }
 for a in "$@"; do
@@ -32,8 +28,7 @@ for a in "$@"; do
 	-s | --server) mode=server ;;
 	-p | --pc) mode=pc ;;
 	-h | --help) usage ;;
-	-*) usage 1 >&2 ;;
-	*) theme="$a" ;;
+	*) usage 1 >&2 ;;
 	esac
 done
 
@@ -62,8 +57,8 @@ echo "mode: $mode"
 run() { ((dry)) || "$@"; }
 
 # nvim cũ / chưa cài: bỏ qua bước sinh (app dùng màu mặc định tới khi chạy lại)
-gen() { # gen [<theme>]
-	if ! nvim -l "$repo/scripts/themes.lua" "$@"; then
+gen() {
+	if ! nvim -l "$repo/scripts/themes.lua"; then
 		echo "! không chạy được scripts/themes.lua (cần nvim >= 0.11)" >&2
 		return 1
 	fi
@@ -130,24 +125,10 @@ for f in "${!home_links[@]}"; do
 	link "$repo/$f" "$HOME/${home_links[$f]}"
 done
 
-if ((dry)); then
-	[[ -n "$theme" ]] && echo "(sẽ đổi theme sang $theme)"
-	exit 0
-fi
+((dry)) && exit 0
 
-# TPM chưa có => cài để tmux.conf load được plugin
-if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
-	git clone --depth 1 https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
-fi
-
-# 2. File màu + độ đục (ngoài repo). Có <theme>: đổi theme (themes.lua tự nạp lại tmux + nvim đang mở), không thì
-# sinh lại theme đang dùng rồi nạp lại tmux
-"$repo/scripts/opacity.sh" sync
-if [[ -n "$theme" ]]; then
-	gen "$theme"
-else
-	gen || true
-	if [[ -n "${TMUX:-}" ]]; then
-		tmux source-file "$cfg/tmux/tmux.conf" && echo "tmux reloaded"
-	fi
+# 2. File màu (ngoài repo), rồi nạp lại tmux
+gen || true
+if [[ -n "${TMUX:-}" ]]; then
+	tmux source-file "$cfg/tmux/tmux.conf" && echo "tmux reloaded"
 fi

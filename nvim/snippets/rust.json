@@ -1,0 +1,114 @@
+{
+  "impl": {
+    "prefix": "impl",
+    "description": "impl block",
+    "body": [
+      "impl ${1:Type} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "implf": {
+    "prefix": "implf",
+    "description": "impl Trait for Type",
+    "body": [
+      "impl ${1:Trait} for ${2:Type} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "new": {
+    "prefix": "new",
+    "description": "fn new",
+    "body": [
+      "pub fn new(${1}) -> Self {",
+      "\tSelf { ${2} }",
+      "}"
+    ]
+  },
+  "fnr": {
+    "prefix": "fnr",
+    "description": "fn -> Result",
+    "body": [
+      "fn ${1:name}(${2}) -> ${3:anyhow::}Result<${4:()}> {",
+      "\t$0",
+      "\tOk(())",
+      "}"
+    ]
+  },
+  "disp": {
+    "prefix": "disp",
+    "description": "impl Display",
+    "body": [
+      "impl std::fmt::Display for ${1:Type} {",
+      "\tfn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {",
+      "\t\twrite!(f, \"${2:{}}\"${3})",
+      "\t}",
+      "}"
+    ]
+  },
+  "from": {
+    "prefix": "from",
+    "description": "impl From",
+    "body": [
+      "impl From<${1:Source}> for ${2:Target} {",
+      "\tfn from(${3:value}: $1) -> Self {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ]
+  },
+  "ds": {
+    "prefix": "ds",
+    "description": "derive Debug, Clone (+serde)",
+    "body": [
+      "#[derive(Debug, Clone${1:, serde::Serialize, serde::Deserialize})]"
+    ]
+  },
+  "errenum": {
+    "prefix": "errenum",
+    "description": "thiserror enum",
+    "body": [
+      "#[derive(Debug, thiserror::Error)]",
+      "pub enum ${1:Error} {",
+      "\t#[error(\"${2:io error}\")]",
+      "\t${3:Io}(#[from] ${4:std::io::Error}),",
+      "}"
+    ]
+  },
+  "tmain": {
+    "prefix": "tmain",
+    "description": "#[tokio::main]",
+    "body": [
+      "#[tokio::main]",
+      "async fn main() -> anyhow::Result<()> {",
+      "\t$0",
+      "\tOk(())",
+      "}"
+    ]
+  },
+  "tests": {
+    "prefix": "tests",
+    "description": "#[cfg(test)] mod tests",
+    "body": [
+      "#[cfg(test)]",
+      "mod tests {",
+      "\tuse super::*;",
+      "",
+      "\t#[test]",
+      "\tfn ${1:works}() {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ]
+  },
+  "letelse": {
+    "prefix": "letelse",
+    "description": "let-else",
+    "body": [
+      "let ${1:Some(x)} = ${2:expr} else {",
+      "\t${0:return};",
+      "};"
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "fut": {
+    "prefix": "fut",
+    "description": "from __future__ import annotations",
+    "body": [
+      "from __future__ import annotations"
+    ]
+  },
+  "main": {
+    "prefix": "main",
+    "description": "def main + __main__",
+    "body": [
+      "def main() -> None:",
+      "\t${0:pass}",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "\tmain()"
+    ]
+  },
+  "argp": {
+    "prefix": "argp",
+    "description": "argparse main",
+    "body": [
+      "import argparse",
+      "",
+      "",
+      "def main() -> None:",
+      "\tparser = argparse.ArgumentParser(description=\"${1:desc}\")",
+      "\tparser.add_argument(\"${2:path}\")",
+      "\targs = parser.parse_args()",
+      "\t$0",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "\tmain()"
+    ]
+  },
+  "logger": {
+    "prefix": "logger",
+    "description": "logging.getLogger",
+    "body": [
+      "import logging",
+      "",
+      "logger = logging.getLogger(__name__)"
+    ]
+  },
+  "dcls": {
+    "prefix": "dcls",
+    "description": "@dataclass",
+    "body": [
+      "from dataclasses import dataclass",
+      "",
+      "",
+      "@dataclass${1:(frozen=True, slots=True)}",
+      "class ${2:Name}:",
+      "\t${3:field}: ${4:str}"
+    ]
+  },
+  "enum": {
+    "prefix": "enum",
+    "description": "Enum / StrEnum",
+    "body": [
+      "class ${1:Name}(${2|StrEnum,IntEnum,Enum|}):",
+      "\t${3:A} = ${4:\"a\"}"
+    ]
+  },
+  "proto": {
+    "prefix": "proto",
+    "description": "Protocol",
+    "body": [
+      "class ${1:Name}(Protocol):",
+      "\tdef ${2:method}(self${3}) -> ${4:None}: ..."
+    ]
+  },
+  "tdict": {
+    "prefix": "tdict",
+    "description": "TypedDict",
+    "body": [
+      "class ${1:Name}(TypedDict):",
+      "\t${2:key}: ${3:str}"
+    ]
+  },
+  "cm": {
+    "prefix": "cm",
+    "description": "@contextmanager",
+    "body": [
+      "@contextmanager",
+      "def ${1:name}(${2}) -> Iterator[${3:None}]:",
+      "\t${4:# setup}",
+      "\ttry:",
+      "\t\tyield",
+      "\tfinally:",
+      "\t\t${0:# teardown}"
+    ]
+  },
+  "prop": {
+    "prefix": "prop",
+    "description": "@property",
+    "body": [
+      "@property",
+      "def ${1:name}(self) -> ${2:str}:",
+      "\treturn self._$1"
+    ]
+  },
+  "pt": {
+    "prefix": "pt",
+    "description": "pytest test function",
+    "body": [
+      "def test_${1:name}(${2}) -> None:",
+      "\t$0"
+    ]
+  },
+  "ptc": {
+    "prefix": "ptc",
+    "description": "pytest test class",
+    "body": [
+      "class Test${1:Name}:",
+      "\tdef test_${2:name}(self) -> None:",
+      "\t\t$0"
+    ]
+  },
+  "fix": {
+    "prefix": "fix",
+    "description": "@pytest.fixture",
+    "body": [
+      "@pytest.fixture",
+      "def ${1:name}(${2}) -> ${3:object}:",
+      "\t${0:return}"
+    ]
+  },
+  "fixy": {
+    "prefix": "fixy",
+    "description": "@pytest.fixture yield",
+    "body": [
+      "@pytest.fixture",
+      "def ${1:name}(${2}) -> Iterator[${3:object}]:",
+      "\t${4:value} = $5",
+      "\tyield $4",
+      "\t$0"
+    ]
+  },
+  "param": {
+    "prefix": "param",
+    "description": "@pytest.mark.parametrize",
+    "body": [
+      "@pytest.mark.parametrize(",
+      "\t(\"${1:arg}\", \"${2:expected}\"),",
+      "\t[",
+      "\t\t(${3}, ${4}),",
+      "\t],",
+      ")"
+    ]
+  },
+  "raises": {
+    "prefix": "raises",
+    "description": "pytest.raises",
+    "body": [
+      "with pytest.raises(${1:ValueError}${2:, match=\"$3\"}):",
+      "\t$0"
+    ]
+  }
+}
