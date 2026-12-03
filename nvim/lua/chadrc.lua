@@ -11,7 +11,7 @@ M.base46 = {
 	transparency = state.transparent(),
 	-- Integration ngoài danh sách mặc định của base46 (blink, defaults, devicons, git, lsp, mason,
 	-- statusline, syntax, treesitter, tbline…): plugin đang dùng
-	integrations = { "navic", "neotest", "render-markdown", "semantic_tokens", "snacks", "todo", "trouble" },
+	integrations = { "dap", "navic", "neotest", "render-markdown", "semantic_tokens", "snacks", "todo", "trouble" },
 	-- Không dùng: telescope, nvim-cmp, indent-blankline, which-key, nvim-tree (thay bằng oil)
 	excluded = { "telescope", "cmp", "blankline", "whichkey", "nvimtree" },
 	-- Ghi đè / thêm group: tên màu base_30 ("blue"), { "blue", 10 } = sáng hơn 10, { "red", "black", 30 } = pha

@@ -13,6 +13,33 @@ local root_markers = {
 	{ "pom.xml", "build.gradle", "build.gradle.kts" },
 }
 
+-- Bundle debug/test (mason: java-debug-adapter, java-test). Thiếu thì jdtls vẫn chạy, chỉ không debug.
+local function bundles()
+	local mason_pkg = (vim.env.MASON or (vim.fn.stdpath("data") .. "/mason")) .. "/packages"
+	local out = vim.fn.glob(mason_pkg .. "/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar", true, true)
+	-- 2 jar này không phải plugin của jdtls (README nvim-jdtls)
+	local skip = { ["com.microsoft.java.test.runner-jar-with-dependencies.jar"] = true, ["jacocoagent.jar"] = true }
+	for _, jar in ipairs(vim.fn.glob(mason_pkg .. "/java-test/extension/server/*.jar", true, true)) do
+		if not skip[vim.fn.fnamemodify(jar, ":t")] then
+			out[#out + 1] = jar
+		end
+	end
+	return out
+end
+
+-- Debug (như LazyVim lang.java): adapter "java" + config main class tự dò (<leader>dc), test qua jdtls.
+-- Test Java chạy qua nvim-dap nên breakpoint luôn có hiệu lực => <leader>td = <leader>tt.
+local function on_attach(_, buf)
+	require("plugins.dap")() -- nạp nvim-dap + dap-ui trước setup_dap
+	local jdtls = require("jdtls")
+	jdtls.setup_dap({ hotcodereplace = "auto" })
+	local function m(lhs, fn, desc) vim.keymap.set("n", lhs, fn, { buffer = buf, desc = desc }) end
+	m("<leader>tt", function() require("jdtls.dap").test_nearest_method() end, "Run nearest test (jdtls)")
+	m("<leader>td", function() require("jdtls.dap").test_nearest_method() end, "Debug nearest test (jdtls)")
+	m("<leader>tf", function() require("jdtls.dap").test_class() end, "Run test class (jdtls)")
+	m("<leader>tT", function() require("jdtls.dap").pick_test() end, "Pick test (jdtls)")
+end
+
 -- vim.uri_from_fname: deprecated từ 0.13 (đổi tên thành vim.uri.from_fname), 0.12 chưa có tên mới.
 -- Tra lúc gọi: chạm vim.uri lúc khởi động sẽ nạp module dù chưa mở file Java.
 local function from_fname(path) return (vim.uri and vim.uri.from_fname or vim.uri_from_fname)(path) end
@@ -70,6 +97,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		-- Style format của project (Eclipse formatter XML) nếu có; .settings/org.eclipse.jdt.core.prefs
 		-- thì jdtls tự đọc. Autoformat khi lưu chỉ bật khi có 1 trong 2 (plugins/conform.lua)
 		local fmt = root .. "/eclipse-formatter.xml"
+		local b = bundles()
 		local settings = vim.uv.fs_stat(fmt) and { java = { format = { settings = { url = from_fname(fmt) } } } } or nil
 		require("jdtls").start_or_attach({
 			cmd = { "jdtls", "-data", workspace },
@@ -78,6 +106,8 @@ vim.api.nvim_create_autocmd("FileType", {
 			-- start_or_attach không đọc vim.lsp.config("*") => tự lấy capabilities của blink
 			capabilities = require("blink.cmp").get_lsp_capabilities(),
 			handlers = { ["language/status"] = status_handler },
+			init_options = { bundles = b },
+			on_attach = #b > 0 and on_attach or nil,
 		})
 	end,
 })

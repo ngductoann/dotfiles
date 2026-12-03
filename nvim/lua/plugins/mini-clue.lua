@@ -30,7 +30,7 @@ require("config.lazy").very_lazy(function()
 			{ mode = "n", keys = "<Leader>u", desc = "+toggle" },
 			{ mode = "n", keys = "<Leader>p", desc = "+plugins" },
 			{ mode = "n", keys = "<Leader>q", desc = "+quit/session" },
-			{ mode = "n", keys = "<Leader>d", desc = "+dev" },
+			{ mode = "n", keys = "<Leader>d", desc = "+debug" },
 			{ mode = "n", keys = "<Leader>dp", desc = "+profiler" },
 			{ mode = "n", keys = "<Leader><Tab>", desc = "+tabs" },
 			{ mode = "n", keys = "<Leader>t", desc = "+test" },

@@ -45,8 +45,14 @@ end
 ---@return fun(): any load
 function M.add(plugins, spec)
 	spec = spec or {}
+	-- Tên lấy từ spec, không từ callback load: plugin đã add ở file khác (vd nvim-nio của neotest) thì
+	-- vim.pack không gọi load lần nữa => thiếu packadd
 	local names = {}
-	vim.pack.add(plugins, { load = function(p) names[#names + 1] = p.spec.name end })
+	for _, p in ipairs(plugins) do
+		local s = type(p) == "string" and { src = p } or p
+		names[#names + 1] = s.name or s.src:gsub("%.git$", ""):match("[^/]+$")
+	end
+	vim.pack.add(plugins, { load = function() end })
 
 	local group = vim.api.nvim_create_augroup("lazy_" .. table.concat(names, "_"), { clear = true })
 	local cmds, keys = list(spec.cmd), list(spec.keys)

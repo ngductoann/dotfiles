@@ -35,6 +35,13 @@ M.servers = {
 M.packages = {
 	"jdtls", -- client do nvim-jdtls quản lý (plugins/jdtls.lua)
 	"copilot-language-server", -- bật/tắt bằng <leader>ue (plugins/copilot.lua)
+	-- DAP adapter (plugins/dap.lua)
+	"delve",
+	"debugpy",
+	"js-debug-adapter",
+	"codelldb",
+	"java-debug-adapter", -- bundle của jdtls (plugins/jdtls.lua)
+	"java-test",
 	-- Lint / format
 	"golangci-lint", -- binary cho golangci_lint_ls
 	"shellcheck",

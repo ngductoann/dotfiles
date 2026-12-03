@@ -72,6 +72,7 @@ local plugins = {
 	"mini-splitjoin",
 	"todo-comments",
 	"trouble",
+	"harpoon",
 	"snacks-picker",
 	"project",
 	"mini-sessions",
@@ -85,6 +86,8 @@ local plugins = {
 	-- Ngôn ngữ riêng / test (chỉ keymap + autocmd FileType, nạp thật khi dùng)
 	"jdtls",
 	"neotest",
+	-- Debug (nvim-dap + dap-ui, nạp khi bấm <leader>d…)
+	"dap",
 	-- Task runner (build / run / test theo ngôn ngữ, nạp khi bấm <leader>o…)
 	"overseer",
 	-- Mason: chỉ thêm bin vào PATH, nạp thật khi gõ :Mason / :MasonInstallAll / :MasonUpdateAll

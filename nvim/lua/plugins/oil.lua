@@ -2,6 +2,7 @@
 -- Mở thư mục (nvim ., :e dir) => oil (default_file_explorer, netrw tắt ở init.lua).
 --   -          mở oil float ở thư mục file đang mở (con trỏ trên file đó)
 --   <leader>e  oil float ở root (LSP root > .git > cwd)
+-- Float luôn mở kèm preview bên phải (tự cập nhật khi di con trỏ, <C-p> tắt / bật lại).
 --   <leader>E  oil ở cửa sổ hiện tại (không float), thư mục file đang mở
 -- Trong oil: g? xem mọi phím. <CR> mở, - lên thư mục cha, _ về cwd, g. file ẩn, gd bật cột chi tiết, <C-p> preview,
 -- <C-v>/<C-x> mở split, q / <Esc> đóng.
@@ -118,8 +119,9 @@ local function setup()
 		},
 		float = {
 			padding = 2,
-			max_width = 0.5,
-			max_height = 0.6,
+			max_width = 0.8, -- chia đôi với preview
+			max_height = 0.7,
+			preview_split = "right",
 			border = util.BORDER,
 			win_options = { winblend = 0, winhighlight = float_hl },
 			-- Tiêu đề chip: thêm khoảng trắng hai bên, đường dẫn rút gọn ~
@@ -163,6 +165,6 @@ vim.api.nvim_create_autocmd({ "BufEnter", "BufNewFile" }, {
 })
 
 local map = vim.keymap.set
-map("n", "-", function() oil().open_float() end, { desc = "Oil (file dir)" })
-map("n", "<leader>e", function() oil().open_float(util.root()) end, { desc = "Explorer (root)" })
+map("n", "-", function() oil().open_float(nil, { preview = {} }) end, { desc = "Oil (file dir)" })
+map("n", "<leader>e", function() oil().open_float(util.root(), { preview = {} }) end, { desc = "Explorer (root)" })
 map("n", "<leader>E", function() oil().open() end, { desc = "Explorer (file dir, window)" })
