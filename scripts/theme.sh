@@ -11,7 +11,7 @@
 # (cũng ngoài repo), rồi nạp lại app đang chạy:
 #   nvim (mọi instance, qua socket) · tmux · sway + waybar · dunst · ghostty (SIGUSR2) · btop (SIGUSR2)
 #   lazygit: tự nạp lại config khi terminal được focus lại; pane tmux đang chạy lazygit được gửi focus-in luôn
-#   alacritty: tự theo dõi file import · yazi: dùng màu theo chỉ số bảng màu terminal => đổi theo ghostty/alacritty
+#   yazi: dùng màu theo chỉ số bảng màu terminal => đổi theo ghostty
 #   app GTK (Thunar…): mở lại.
 set -euo pipefail
 

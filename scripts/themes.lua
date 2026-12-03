@@ -1,9 +1,9 @@
--- Sinh file màu cho rice (sway, swaylock, waybar, fuzzel, gtk, dunst, btop, lazygit, fzf, yazi, tmux, ghostty,
--- alacritty) từ scheme tinted-theming đang chọn ở nvim/lua/theme (theme.scheme). Ghi thẳng vào ~/.config/<app>/
+-- Sinh file màu cho rice (sway, swaylock, waybar, fuzzel, gtk, dunst, btop, lazygit, fzf, yazi, tmux,
+-- ghostty) từ scheme tinted-theming đang chọn ở nvim/lua/theme (theme.scheme). Ghi thẳng vào ~/.config/<app>/
 -- (file thường, KHÔNG nằm trong repo); config trong repo include đường dẫn cố định:
 --   sway/theme.conf · waybar/theme.css · fuzzel/theme.ini · gtk-3.0/theme.css · btop/themes/dotfiles.theme
 --   dunst/dunstrc.d/colors.conf · swaylock/config · fzf/fzfrc · yazi/theme.toml · lazygit/theme.yml
---   tmux/theme.conf · ghostty/theme · alacritty/theme.toml
+--   tmux/theme.conf · ghostty/theme
 -- Mode server (~/.local/state/dotfiles/mode) => chỉ yazi + tmux.
 -- Dùng: nvim -l scripts/themes.lua     (sau khi sửa template; đổi scheme + nạp lại app: scripts/theme.sh)
 --
@@ -12,7 +12,7 @@
 -- (dưới ngưỡng audit.MIN.fg) thì đẩy ra xa vừa đủ, không thì giữ nguyên X => scheme nào chữ cũng không chìm vào nền.
 -- Chữ nào nằm trên nền nào thì ghi rõ bằng ${X_on_Y}, ${X} trần chỉ cho nền, viền, thanh đồ thị.
 -- Kiểm tra mọi scheme: nvim -l scripts/themes.lua --check (scripts/check.sh gọi).
--- Terminal (ghostty, alacritty) đặt thêm ô 16–21 = base09 0F 01 02 04 06 như template terminal của tinted-theming =>
+-- Terminal (ghostty) đặt thêm ô 16–21 = base09 0F 01 02 04 06 như template terminal của tinted-theming =>
 -- mọi ô base16 đều có một chỉ số màu (INDEX). yazi dùng chỉ số đó thay hex => đổi màu ngay theo terminal (yazi không
 -- tự nạp lại theme.toml); riêng mode server (terminal là máy khác, chưa chắc có ô 16–21) yazi vẫn dùng hex.
 -- Quy ước chung (giống tmux): thanh nền base00 (như nền terminal / buffer) chữ base04, mục đang chọn base02 chữ base07 đậm, khối giờ base00 trên
@@ -435,69 +435,6 @@ palette = 20=${base04}
 palette = 21=${base06}
 ]==]
 
--- alacritty: ~/.config/alacritty/theme.toml (general.import trong alacritty.toml)
-local alacritty = [==[
-[colors.primary]
-background = "${base00}"
-foreground = "${base05}"
-
-[colors.cursor]
-text = "${base00}"
-cursor = "${base05}"
-
-[colors.selection]
-text = "CellForeground"
-background = "${base02}"
-
-[colors.search]
-matches = { foreground = "${base01_on_base0A}", background = "${base0A}" }
-focused_match = { foreground = "${base01_on_base09}", background = "${base09}" }
-
-[colors.normal]
-black   = "${ansi0}"
-red     = "${ansi1}"
-green   = "${ansi2}"
-yellow  = "${ansi3}"
-blue    = "${ansi4}"
-magenta = "${ansi5}"
-cyan    = "${ansi6}"
-white   = "${ansi7}"
-
-[colors.bright]
-black   = "${ansi8}"
-red     = "${ansi9}"
-green   = "${ansi10}"
-yellow  = "${ansi11}"
-blue    = "${ansi12}"
-magenta = "${ansi13}"
-cyan    = "${ansi14}"
-white   = "${ansi15}"
-
-[[colors.indexed_colors]]
-index = 16
-color = "${base09}"
-
-[[colors.indexed_colors]]
-index = 17
-color = "${base0F}"
-
-[[colors.indexed_colors]]
-index = 18
-color = "${base01}"
-
-[[colors.indexed_colors]]
-index = 19
-color = "${base02}"
-
-[[colors.indexed_colors]]
-index = 20
-color = "${base04}"
-
-[[colors.indexed_colors]]
-index = 21
-color = "${base06}"
-]==]
-
 local cfg = vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config")
 local mode_file = (vim.env.XDG_STATE_HOME or vim.fn.expand("~/.local/state")) .. "/dotfiles/mode"
 local server = vim.uv.fs_stat(mode_file) and read(mode_file):match("server") ~= nil
@@ -515,7 +452,7 @@ end
 local color, audit, scheme = require("theme.color"), require("theme.audit"), require("theme.scheme")
 local MIN = audit.MIN.fg
 
--- Ô base16 => chỉ số màu terminal: ANSI (theme.ansi()) + ô 16–21 đặt ở ghostty / alacritty
+-- Ô base16 => chỉ số màu terminal: ANSI (theme.ansi()) + ô 16–21 đặt ở ghostty
 -- stylua: ignore
 local INDEX = {
 	base00 = 0, base01 = 18, base02 = 19, base03 = 8, base04 = 20, base05 = 7, base06 = 21, base07 = 15,
@@ -601,7 +538,7 @@ waybar = waybar:gsub("%${on_pairs}", function() return table.concat(on_pairs) en
 -- stylua: ignore
 local TEMPLATES = {
 	sway = sway, swaylock = swaylock, waybar = waybar, fuzzel = fuzzel, dunst = dunst, btop = btop, lazygit = lazygit,
-	fzf = fzf, yazi = yazi, gtk = gtk, tmux = tmux, ghostty = ghostty, alacritty = alacritty,
+	fzf = fzf, yazi = yazi, gtk = gtk, tmux = tmux, ghostty = ghostty,
 }
 
 -- Kiểm tra (không ghi file): mọi scheme điền được mọi template, mọi ${X_on_Y} đủ tương phản (cả bản chỉ số của yazi),
@@ -677,7 +614,6 @@ local outputs = {
 	{ "lazygit/theme.yml", h .. render("lazygit") },
 	{ "tmux/theme.conf", h .. render("tmux"), true },
 	{ "ghostty/theme", h .. render("ghostty") },
-	{ "alacritty/theme.toml", h .. render("alacritty") },
 }
 if vim.fn.executable("btop") == 1 then
 	outputs[#outputs + 1] = { "btop/themes/dotfiles.theme", h .. render("btop") }

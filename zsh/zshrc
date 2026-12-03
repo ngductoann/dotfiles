@@ -1,0 +1,46 @@
+# ~/.zshrc (link từ dotfiles/zsh/zshrc). oh-my-zsh + powerlevel10k + plugin: scripts/install-packages.sh cài
+# (~/.oh-my-zsh, plugin/theme ngoài bộ có sẵn clone vào ~/.oh-my-zsh/custom). Prompt: ~/.p10k.zsh (zsh/p10k.zsh),
+# chạy `p10k configure` để làm lại rồi chép đè zsh/p10k.zsh.
+
+# Instant prompt của powerlevel10k: giữ ở đầu file. Thứ gì cần nhập từ bàn phím (hỏi mật khẩu, [y/n]…) đặt TRÊN khối này
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+	source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+plugins=(git zsh-autosuggestions fast-syntax-highlighting) # fast-syntax-highlighting thay zsh-syntax-highlighting, không dùng chung
+
+# Màu của ls / completion theo theme (sinh ngoài repo); đặt trước oh-my-zsh để completion dùng luôn
+[[ -r ~/.config/dircolors/dircolors ]] && eval "$(dircolors -b ~/.config/dircolors/dircolors)"
+source "$ZSH/oh-my-zsh.sh"
+
+alias ls='ls --color=tty --group-directories-first -h'
+alias v="nvim"
+alias vi="nvim"
+alias python="python3"
+alias py="python3"
+
+# PATH: ~/.local/bin (fd của Debian, tree-sitter…), cargo (rustup), go (/usr/local/go của Debian, GOPATH/bin)
+path=("$HOME/.local/bin" "$HOME/.cargo/bin" $path)
+[[ -d /usr/local/go/bin ]] && path+=(/usr/local/go/bin)
+path+=("${GOPATH:-$HOME/go}/bin")
+typeset -U path # bỏ trùng
+
+# nvm (node: Copilot, LSP qua Mason)
+export NVM_DIR="$HOME/.nvm"
+[[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+[[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+
+export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/fzfrc"
+
+# y: mở yazi, thoát thì cd tới thư mục đang đứng trong yazi
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd <"$tmp"
+	[[ -n "$cwd" && "$cwd" != "$PWD" ]] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}
+
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

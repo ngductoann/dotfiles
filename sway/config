@@ -2,8 +2,8 @@
 # Màu (client.*, nền desktop): ~/.config/sway/theme.conf (ngoài repo) sinh bởi scripts/themes.lua (màu ở nvim/lua/theme).
 # Màn hình khoá: ~/.config/swaylock/config (cũng sinh theo theme) + sway/lock.sh (ảnh nền mờ).
 include ~/.config/sway/theme.conf
-# Debian: 50-systemd-user.conf đẩy WAYLAND_DISPLAY/SWAYSOCK… vào systemd/D-Bus (portal, dunst, app mở qua D-Bus cần)
-include /etc/sway/config.d/*
+# Không include /etc/sway/config.d/*: mỗi distro để thứ khác nhau ở đó (Debian: 50-systemd-user.conf, Fedora Sway
+# Spin: bar, phím, rule của sway-config-fedora) => tự làm phần cần thiết (đẩy env, ở mục Khởi động)
 
 set $mod Mod4
 set $term ghostty
@@ -76,18 +76,22 @@ for_window [all] inhibit_idle fullscreen
 bar {
 	swaybar_command waybar
 }
-# dex chạy /etc/xdg/autostart: keyring, at-spi, xdg-user-dirs…
+# WAYLAND_DISPLAY/SWAYSOCK… chỉ có sau khi sway chạy => đẩy vào systemd/D-Bus (portal, dunst, app mở qua D-Bus cần).
+# Biến còn lại sway/env.sh đã đẩy trước khi sway chạy
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK XDG_CURRENT_DESKTOP
+# dex chạy /etc/xdg/autostart: keyring, at-spi, xdg-user-dirs… (Fedora đổi tên lệnh thành dex-autostart)
 # nm-applet, xwaylandvideobridge bị tắt bằng file đè ở ~/.config/autostart (autostart/): nm-applet phải chạy với
 # --indicator thì tray của waybar (StatusNotifierItem) mới thấy, xwaylandvideobridge chỉ dùng cho KDE
-exec dex --autostart --environment sway
+exec sh -c 'd=$(command -v dex || command -v dex-autostart) && exec "$d" --autostart --environment sway'
 exec nm-applet --indicator
 # Env cho app mở qua D-Bus/systemd: sway/env.sh tự đẩy (chỉ khai báo ở đó)
-# fcitx5: im-launch (autostart) thấy GTK_IM_MODULE đã đặt sẵn (sway/env.sh) nên bỏ qua, không chạy daemon => tự chạy
+# fcitx5: im-launch của Debian (autostart) thấy GTK_IM_MODULE đã đặt sẵn (sway/env.sh) nên bỏ qua, Fedora không có
+# im-launch => tự chạy (--replace: thay bản autostart nếu có)
 exec fcitx5 -d --replace
-# Polkit agent (hộp thoại nhập mật khẩu khi mount ổ, sửa mạng…): bản trong /etc/xdg/autostart chỉ chạy trên KDE/UKUI
-# => chạy bản đầu tiên có trên máy
-exec sh -c 'for a in /usr/bin/lxpolkit /usr/libexec/polkit-mate-authentication-agent-1 /usr/lib/x86_64-linux-gnu/ukui-polkit/polkit-ukui-authentication-agent-1 /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1; do [ -x "$a" ] && exec "$a"; done'
-# autotiling nói chuyện với sway qua IPC. reload không làm mất IPC nên chỉ cần exec
+# Polkit agent (hộp thoại nhập mật khẩu khi mount ổ, sửa mạng…): bản trong /etc/xdg/autostart chỉ chạy trên KDE/LXQt/UKUI
+# => chạy bản đầu tiên có trên máy (Debian: lxpolkit, Fedora: lxqt-policykit)
+exec sh -c 'for a in /usr/bin/lxpolkit /usr/libexec/lxqt-policykit-agent /usr/libexec/polkit-mate-authentication-agent-1 /usr/lib/x86_64-linux-gnu/ukui-polkit/polkit-ukui-authentication-agent-1 /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1; do [ -x "$a" ] && exec "$a"; done'
+# autotiling nói chuyện với sway qua IPC. reload không làm mất IPC nên chỉ cần exec (Fedora không có gói => bỏ qua)
 exec autotiling
 # GTK trên Wayland đọc theme/font/cursor từ gsettings chứ không phải settings.ini => chép từ settings.ini sang
 # (cả cursor của sway/XWayland: seat xcursor_theme)

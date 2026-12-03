@@ -4,8 +4,10 @@
 # => tự nạp: PATH (nvm, go, ~/.local/bin, cargo), fzf, EDITOR… + biến cho Wayland. Thiếu thì sway, fuzzel và
 # mọi app mở từ fuzzel chỉ có PATH tối giản. Chỉ dùng cú pháp POSIX sh. Đổi xong phải logout/login lại.
 
-# ~/.profile: ~/.local/bin, ~/bin, cargo, EDITOR/VISUAL/TERMINAL
+# ~/.profile (Debian): ~/.local/bin, ~/bin, cargo, EDITOR/VISUAL/TERMINAL
 [ -f "$HOME/.profile" ] && . "$HOME/.profile"
+# Fedora không có ~/.profile (~/.local/bin do ~/.bashrc thêm, zsh không đọc) => tự thêm nếu thiếu
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) PATH="$HOME/.local/bin:$PATH" ;; esac
 
 # nvm: thêm bản node mới nhất đã cài (không source nvm.sh vì chậm và cần bash/zsh)
 export NVM_DIR="$HOME/.nvm"
@@ -14,6 +16,9 @@ if [ -d "$NVM_DIR/versions/node" ]; then
 	[ -d "$node_bin" ] && PATH="$node_bin:$PATH"
 	unset node_bin
 fi
+
+# cargo (rustup cài với --no-modify-path => không ghi ~/.profile)
+case ":$PATH:" in *":$HOME/.cargo/bin:"*) ;; *) [ -d "$HOME/.cargo/bin" ] && PATH="$HOME/.cargo/bin:$PATH" ;; esac
 
 # go
 [ -d /usr/local/go/bin ] && PATH="$PATH:/usr/local/go/bin"
@@ -46,7 +51,8 @@ setenv _JAVA_AWT_WM_NONREPARENTING 1
 # Electron/Chromium: tự chọn Wayland + bộ gõ text-input-v3 (fcitx5)
 setenv ELECTRON_OZONE_PLATFORM_HINT auto
 
-# fcitx5 (bên X do im-config đặt qua Xsession): app GTK/Qt dùng IM module, app X qua XWayland dùng XIM
+# fcitx5 (phiên X của Debian do im-config đặt qua Xsession; Fedora không có im-config => chỉ đặt ở đây):
+# app GTK/Qt dùng IM module, app X qua XWayland dùng XIM
 setenv GTK_IM_MODULE fcitx
 setenv QT_IM_MODULE fcitx
 setenv XMODIFIERS @im=fcitx

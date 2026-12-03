@@ -1,14 +1,14 @@
-# Ghostty — tương đương alacritty/alacritty.toml, thêm ligature.
+# Ghostty: terminal duy nhất của dotfiles ($term của sway/config).
 # Symlink: ~/.config/ghostty/config -> ~/.config/dotfiles/ghostty/config
 
-# Giữ xterm-256color như Alacritty: ssh vào máy không có terminfo "xterm-ghostty" vẫn chạy.
+# Giữ xterm-256color: ssh vào máy không có terminfo "xterm-ghostty" vẫn chạy.
 # tmux bù RGB/undercurl/sync qua terminal-features.
 term = xterm-256color
 
 # --- Font + ligature -------------------------------------------------------
 font-family = Maple Mono NF
 font-size = 12
-# Giãn dòng nhẹ như Alacritty.
+# Giãn dòng nhẹ.
 adjust-cell-height = 10%
 # Ghostty bật sẵn calt/liga; ghi rõ để không phụ thuộc mặc định.
 # Muốn tắt: đổi thành -calt / -liga.
@@ -25,7 +25,7 @@ confirm-close-surface = false
 # --- Cursor ----------------------------------------------------------------
 cursor-style = block
 cursor-style-blink = false
-# shell integration mặc định đổi cursor thành thanh dọc ở prompt; giữ block như Alacritty.
+# shell integration mặc định đổi cursor thành thanh dọc ở prompt; giữ block.
 shell-integration-features = no-cursor
 
 # --- Chuột / clipboard -----------------------------------------------------

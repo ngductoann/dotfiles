@@ -2,11 +2,11 @@
 # Một nguồn duy nhất: mọi config nằm trong repo dotfiles, ~/.config (và vài file ở ~) trỏ symlink về đây.
 #   1. nvim/ => symlink cả thư mục ~/.config/nvim (vim.pack ghi nvim-pack-lock.json vào đây).
 #      Mỗi file trong <dir>/ còn lại => ~/.config/<dir>/<cùng đường dẫn> (bin/, applications/ => ~/.local/...).
-#      Thêm file mới không cần sửa script. home_links: file lẻ => ~/<tên> (zsh/zprofile => ~/.zprofile)
+#      Thêm file mới không cần sửa script. home_links: file lẻ => ~/<tên> (zsh/zshrc => ~/.zshrc…)
 #   2. Sinh file màu (scripts/themes.lua) vào ~/.config/<app>/ (file thường, NGOÀI repo)
 # Dùng: scripts/link-dotfiles.sh [-n] [-s | -p]   (-n: chỉ in, không đổi gì)
 #   -p, --pc      (mặc định) link mọi config: desktop sway + terminal + tmux + nvim + yazi…
-#   -s, --server  chỉ nvim, tmux, yazi (máy không có GUI)
+#   -s, --server  chỉ nvim, tmux, yazi, zsh (máy không có GUI)
 #   Mode được nhớ ở ~/.local/state/dotfiles/mode => lần sau không cần gõ lại -s/-p.
 # File cũ khác nội dung => backup *.bak.<timestamp>; symlink hỏng trỏ vào repo => xoá.
 set -euo pipefail
@@ -39,9 +39,10 @@ done
 dir_links=(nvim) # link nguyên thư mục
 # dirs: thư mục trong repo => thư mục đích, link từng file bên trong
 declare -A dirs=([tmux]=$cfg/tmux [yazi]=$cfg/yazi)
-declare -A home_links=() # file lẻ trong repo => ~/<tên>
+# file lẻ trong repo => ~/<tên>: zsh (oh-my-zsh + p10k, install-packages.sh cài) dùng ở cả server
+declare -A home_links=(["zsh/zshrc"]=.zshrc ["zsh/p10k.zsh"]=.p10k.zsh)
 if [[ "$mode" == pc ]]; then
-	for d in fastfetch alacritty ghostty sway swaylock waybar autostart dunst fuzzel fontconfig btop lazygit fzf dircolors gtk-3.0; do
+	for d in fastfetch ghostty sway swaylock waybar autostart dunst fuzzel fontconfig btop lazygit fzf dircolors gtk-3.0; do
 		dirs[$d]=$cfg/$d
 	done
 	dirs[bin]=$HOME/.local/bin                                           # dmenu => fuzzel

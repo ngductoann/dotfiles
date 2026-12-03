@@ -1,7 +1,7 @@
 -- Màu = một scheme base16 / base24 của tinted-theming (https://github.com/tinted-theming/schemes).
 -- Repo schemes tải bằng vim.pack (load = false: không vào runtimepath, khoá commit trong nvim-pack-lock.json, cập
 -- nhật bằng vim.pack.update()). nvim tô thẳng bằng nvim_set_hl (không dùng colorscheme / plugin màu nào);
--- scripts/themes.lua sinh file màu cho rice (sway, waybar, tmux, ghostty, alacritty, yazi…) từ cùng scheme.
+-- scripts/themes.lua sinh file màu cho rice (sway, waybar, tmux, ghostty, yazi…) từ cùng scheme.
 --
 --   theme/init.lua      API dùng chung (nvim + scripts/themes.lua) + apply()
 --   theme/scheme.lua    scheme đang dùng (file state, DEFAULT), đọc yaml => palette, màu ANSI
@@ -35,7 +35,7 @@ M.load = scheme.load
 
 function M.colors() return M.load().palette end
 
--- 16 màu ANSI (terminal_color_*, ghostty / alacritty…)
+-- 16 màu ANSI (terminal_color_*, ghostty…)
 function M.ansi() return scheme.ansi(M.colors()) end
 
 function M.apply()
