@@ -13,9 +13,46 @@
 -- Giao diện = telescope borderless của NvChad (như snacks picker): khối darker_black, viền "solid" cùng nền, tiêu đề
 -- chip đỏ, dòng chọn black2; preview tiêu đề chip xanh. Màu Oil* ở hl_add của lua/chadrc.lua (base46 không có
 -- integration oil), tên file theo loại = UserFile* như yazi (util.file_kind_hl).
--- Đổi tên file => oil tự báo LSP sửa import (lsp_file_methods, mặc định bật).
+-- Đổi tên / chuyển file => snacks.rename báo LSP sửa import (như <leader>cR ở config/lsp.lua); lsp_file_methods của
+-- oil tắt để LSP không nhận 2 lần (sửa import 2 lần).
+-- Git status (oil-git-status.nvim): 2 ký tự bên phải số dòng như `git status -s` (trái = index, phải = worktree;
+-- M sửa, A thêm, D xoá, R đổi tên, ? chưa track, ! bị ignore). Chạy git nền sau khi oil vẽ xong, tự cập nhật sau :w.
+-- Màu OilGitStatus* ở hl_add của lua/chadrc.lua.
 -- Lazy: nạp ở lần đầu bấm phím / gõ :Oil, hoặc khi vào buffer thư mục (autocmd cuối file).
 local util = require("config.util")
+local M = {}
+
+-- Gutter của cửa sổ oil: số dòng như snacks.statuscolumn (relativenumber, dòng con trỏ = số thật) + git status sát
+-- nhau. Không dùng snacks: nó chỉ vẽ 1 sign mỗi bên => mất 1 trong 2 cột của oil-git-status. Đọc thẳng extmark sign
+-- của plugin; thư mục ngoài repo (không có extmark) => chỉ còn số dòng, không chừa 2 ô trống.
+local git_ns = vim.api.nvim_create_namespace("oil-git-status")
+function M.statuscolumn()
+	if vim.v.virtnum ~= 0 then
+		return ""
+	end
+	local win = vim.g.statusline_winid
+	local buf = vim.api.nvim_win_get_buf(win)
+	local wo = vim.wo[win]
+	local num = ""
+	if wo.number or wo.relativenumber then
+		num = (wo.relativenumber and not (wo.number and vim.v.relnum == 0)) and vim.v.relnum or vim.v.lnum
+	end
+	local ret = "%=" .. num .. " "
+	if #vim.api.nvim_buf_get_extmarks(buf, git_ns, 0, -1, { limit = 1 }) == 0 then
+		return ret
+	end
+	local row = vim.v.lnum - 1
+	local signs = vim.api.nvim_buf_get_extmarks(buf, git_ns, { row, 0 }, { row, -1 }, { details = true })
+	-- index có priority 2, worktree 1
+	table.sort(signs, function(a, b) return (a[4].priority or 0) > (b[4].priority or 0) end)
+	local git = {}
+	for i = 1, 2 do
+		local d = signs[i] and signs[i][4]
+		local text = d and vim.trim(d.sign_text or "") or ""
+		git[i] = text ~= "" and ("%#" .. d.sign_hl_group .. "#" .. text .. "%*") or " "
+	end
+	return ret .. git[1] .. git[2] .. " "
+end
 
 local float_hl = table.concat({
 	"Normal:OilNormal",
@@ -85,7 +122,12 @@ local function setup()
 		skip_confirm_for_simple_edits = true,
 		delete_to_trash = true, -- thùng rác freedesktop (~/.local/share/Trash), g\ xem / khôi phục
 		watch_for_changes = true,
-		win_options = { cursorline = true },
+		lsp_file_methods = { enabled = false }, -- snacks.rename lo (autocmd OilActionsPost bên dưới)
+		win_options = {
+			cursorline = true,
+			signcolumn = "yes:2", -- oil-git-status cảnh báo nếu "no"; gutter thật do statuscolumn vẽ (không có %s)
+			statuscolumn = "%!v:lua.require'plugins.oil'.statuscolumn()",
+		},
 		keymaps = {
 			["<C-h>"] = { desc = "Parent dir (float)", callback = float_or("parent", "TmuxNavigateLeft"), mode = "n" },
 			["<C-l>"] = { desc = "Open (float)", callback = float_or("select", "TmuxNavigateRight"), mode = "n" },
@@ -139,10 +181,40 @@ local function setup()
 		keymaps_help = { border = util.BORDER },
 		ssh = { border = util.BORDER },
 	})
+
+	-- Mọi lần move trong một :w (không chỉ action đầu). URL oil ("oil:///a/b") => path thật, chỉ file local (bỏ qua
+	-- oil-ssh://, oil-trash://): đưa thẳng URL cho snacks thì vim.uri_from_fname giữ nguyên "oil:///..." => LSP không khớp
+	local oil_util, oil_fs, oil_config = require("oil.util"), require("oil.fs"), require("oil.config")
+	local function local_path(url)
+		local scheme, path = oil_util.parse_url(url)
+		local adapter = scheme and oil_config.get_adapter_by_scheme(scheme)
+		return adapter and adapter.name == "files" and path and oil_fs.posix_to_os_path(path) or nil
+	end
+	vim.api.nvim_create_autocmd("User", {
+		group = vim.api.nvim_create_augroup("user_oil_rename", { clear = true }),
+		pattern = "OilActionsPost",
+		callback = function(ev)
+			if ev.data.err then
+				return
+			end
+			for _, action in ipairs(ev.data.actions) do
+				if action.type == "move" then
+					local from, to = local_path(action.src_url), local_path(action.dest_url)
+					if from and to then
+						Snacks.rename.on_rename_file(from, to)
+					end
+				end
+			end
+		end,
+	})
+	require("oil-git-status").setup()
 	return oil
 end
 
-local oil = require("config.lazy").add({ "https://github.com/stevearc/oil.nvim" }, {
+local oil = require("config.lazy").add({
+	"https://github.com/stevearc/oil.nvim",
+	"https://github.com/refractalize/oil-git-status.nvim",
+}, {
 	cmd = "Oil",
 	config = setup,
 })
@@ -168,3 +240,5 @@ local map = vim.keymap.set
 map("n", "-", function() oil().open_float(nil, { preview = {} }) end, { desc = "Oil (file dir)" })
 map("n", "<leader>e", function() oil().open_float(util.root(), { preview = {} }) end, { desc = "Explorer (root)" })
 map("n", "<leader>E", function() oil().open() end, { desc = "Explorer (file dir, window)" })
+
+return M

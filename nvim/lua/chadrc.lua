@@ -66,6 +66,13 @@ M.base46 = {
 		OilPurge = { fg = "red", bold = true },
 		OilTrash = { fg = "red", bold = true },
 		OilTrashSourcePath = { fg = "light_grey" },
+		-- oil-git-status: màu như `git status -s`, đã stage (cột trái) xanh lá, chưa stage / chưa track đỏ, bị ignore
+		-- xám. Các nhóm OilGitStatus{Index,WorkingTree}<Trạng thái> khác plugin tự link về 2 nhóm gốc
+		OilGitStatusIndex = { fg = "green" },
+		OilGitStatusWorkingTree = { fg = "red" },
+		OilGitStatusIndexUntracked = { fg = "red" },
+		OilGitStatusIndexIgnored = { fg = "light_grey" },
+		OilGitStatusWorkingTreeIgnored = { fg = "light_grey" },
 	},
 	-- theme_toggle (nút toggle trên tabufline, đổi bản tối/sáng): plugins/nvchad.lua tự đặt theo theme đang dùng
 }

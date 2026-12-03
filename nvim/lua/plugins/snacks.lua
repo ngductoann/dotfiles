@@ -9,7 +9,7 @@
 --   words      thay autocmd tự viết   tô các chỗ dùng symbol dưới con trỏ (LSP documentHighlight, LspReference*)
 --   zen        thay zen tự viết       <leader>uz: buffer hiện tại căn giữa, rộng textwidth + 4 (không có: 90 cột)
 --   input      thay vim.ui.input      prompt float cạnh con trỏ (LSP rename, code action...), tự gán ở UIEnter
---   rename     thay lsp_file_methods  đổi tên file báo LSP sửa import: <leader>cR (config/lsp.lua)
+--   rename     thay lsp_file_methods  đổi tên file báo LSP sửa import: <leader>cR (config/lsp.lua), đổi tên trong oil
 --   keymap     thay LspAttach map tay keymap theo LSP method / tên client / filetype (config/lsp.lua, jdtls.lua)
 --   statuscolumn  thay gutter tự viết  [mark/sign] số dòng [fold đóng/git] (giống LazyVim, snacks tự gán 'statuscolumn')
 --   toggle     thay map bật/tắt tay   <leader>u*: thông báo Enabled/Disabled (cuối file; plugin khác map ở file riêng)
