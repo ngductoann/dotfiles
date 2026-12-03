@@ -62,7 +62,8 @@ return function(p, u)
 		SpellLocal = curl(p.base09),
 		SpellRare = curl(p.base09),
 		DiffAdd = { bg = blend(p.base0B, p.base00, 0.75) },
-		DiffChange = { bg = p.base01 },
+		-- cùng sắc DiffText nhưng nhạt hơn (dòng sửa / chữ sửa); không dùng base01 => trùng Visual, chọn chữ trong dòng sửa bị vô hình
+		DiffChange = { bg = blend(p.base0D, p.base00, 0.9) },
 		DiffDelete = { fg = u.faint, bg = blend(p.base08, p.base00, 0.9) },
 		DiffText = { bg = blend(p.base0D, p.base00, 0.75) },
 		DiffTextAdd = link("DiffAdd"),
@@ -71,7 +72,7 @@ return function(p, u)
 		Removed = { fg = p.base08 },
 		-- popup menu
 		Pmenu = { fg = p.base05, bg = p.base00 },
-		PmenuSel = { bg = p.base02 }, -- dòng chọn của blink; base02 như mục chọn của mini.pick / rice (tinted-nvim: base01)
+		PmenuSel = { bg = u.sel }, -- dòng chọn của blink, như mục chọn của mini.pick (tinted-nvim: base01)
 		PmenuKind = link("Pmenu"),
 		PmenuKindSel = link("PmenuSel"),
 		PmenuExtra = link("Pmenu"),
@@ -89,13 +90,20 @@ return function(p, u)
 		LineNrAbove = link("LineNr"),
 		LineNrBelow = link("LineNr"),
 		CursorLineNr = link("LineNr"),
-		-- quickfix (qf* dùng ở after/syntax/qf.vim)
-		QuickFixLine = { bg = p.base02 },
-		qfFileName = { fg = p.base0D },
-		qfLineNr = { fg = p.base03 },
-		qfSeparator1 = { fg = p.base02 },
-		qfSeparator2 = { fg = p.base02 },
-		qfText = link("Normal"),
+		-- quickfix kiểu Trouble (extmark của config/quickfix.lua)
+		QuickFixLine = { bg = u.sel, bold = true },
+		qfFileName = { fg = p.base0D, bold = true }, -- tiêu đề nhóm: tên file · thư mục · số mục
+		qfDir = { fg = p.base03 },
+		qfCount = { fg = p.base05, bg = p.base02 },
+		qfIndent = link("LineNr"), -- cây ├╴ └╴ │
+		qfLineNr = { fg = p.base03 }, -- [dòng, cột]
+		qfSource = { fg = p.base03 }, -- nguồn (mã lỗi) của diagnostic
+		qfContext = { fg = p.base03 }, -- output build không khớp errorformat
+		qfTag = { fg = p.base0E }, -- [Function] / [ref]… đầu nội dung (symbols, <leader>cS)
+		QfBarLabel = { fg = p.base00, bg = p.base0D, bold = true },
+		QfBarTitle = { fg = p.base04 },
+		TaskOk = { fg = p.base00, bg = p.base0B, bold = true }, -- winbar terminal run file (config/tasks.lua)
+		TaskFail = { fg = p.base00, bg = p.base08, bold = true },
 		qfError = { fg = p.base08, bold = true },
 		qfWarning = { fg = p.base09, bold = true },
 		qfInfo = { fg = p.base0A, bold = true },

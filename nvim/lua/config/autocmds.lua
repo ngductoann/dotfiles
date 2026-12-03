@@ -7,7 +7,9 @@ end
 -- vim.hl.hl_op: nvim 0.13+ (on_yank deprecated, xoá ở 0.14); bản cũ dùng on_yank
 ---@diagnostic disable-next-line: deprecated
 local hl_op = vim.hl.hl_op or vim.hl.on_yank
-au("TextYankPost", { callback = function() hl_op({ higroup = "Visual" }) end })
+au("TextYankPost", {
+	callback = function() hl_op({ higroup = "Visual" }) end,
+})
 
 -- Nhớ vị trí con trỏ (trừ commit / rebase)
 au("BufReadPost", {
@@ -47,5 +49,7 @@ au("FileType", {
 
 -- ftplugin hay bật lại "o" (o/O trên dòng comment tự thêm ký tự comment)
 -- Kiểu của nvim khai báo remove(string), nhưng ở 0.13 chỉ dạng bảng mới bỏ được từng cờ (string "to" = chuỗi con)
----@diagnostic disable-next-line: param-type-mismatch
-au("FileType", { callback = function() vim.opt_local.formatoptions:remove({ "t", "o" }) end })
+au("FileType", {
+	---@diagnostic disable-next-line: param-type-mismatch
+	callback = function() vim.opt_local.formatoptions:remove({ "t", "o" }) end,
+})

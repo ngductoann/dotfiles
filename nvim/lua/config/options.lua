@@ -40,7 +40,11 @@ o.completeopt = "menu,menuone,noselect,fuzzy"
 o.wildmode = "longest:full,full"
 o.sessionoptions = "buffers,curdir,folds,tabpages,winsize"
 o.exrc = true -- .nvim.lua theo project (nvim hỏi trust lần đầu)
-vim.opt.diffopt:append("algorithm:histogram")
+-- Diff: mặc định 0.12+ (internal,filler,closeoff,indent-heuristic,inline:char) +
+-- histogram (dễ đọc hơn myers) · linematch:60 (ghép dòng sửa trong hunk, mặc định 40 hụt với hunk dài)
+-- · vertical (:diffsplit chia dọc) · hiddenoff (buffer bị ẩn thì tắt diff, không kẹt diff khi :b sang file khác)
+-- gitsigns đọc diffopt => dấu ở statuscolumn cũng dùng histogram + linematch
+o.diffopt = "internal,filler,closeoff,indent-heuristic,inline:char,linematch:60,algorithm:histogram,vertical,hiddenoff"
 
 -- Tìm kiếm
 o.ignorecase = true

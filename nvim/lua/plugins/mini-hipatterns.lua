@@ -8,10 +8,14 @@ local GROUPS = {
 	MiniHipatternsNote = { "NOTE", "INFO" },
 }
 
+-- get_captures: nvim 0.13+ (get_captures_at_pos deprecated, xoá ở 0.15)
+---@diagnostic disable-next-line: deprecated
+local get_captures = vim.treesitter.get_captures or function(buf, pos) return vim.treesitter.get_captures_at_pos(buf, pos[1], pos[2]) end
+
 -- row, col: 0-indexed
 local function in_comment(buf, row, col)
 	if vim.treesitter.highlighter.active[buf] then
-		for _, c in ipairs(vim.treesitter.get_captures_at_pos(buf, row, col)) do
+		for _, c in ipairs(get_captures(buf, { row, col })) do
 			if c.capture:find("^comment") then
 				return true
 			end
@@ -57,3 +61,6 @@ local function jump(flags)
 end
 vim.keymap.set("n", "]t", jump("w"), { desc = "Next Todo Comment" })
 vim.keymap.set("n", "[t", jump("bw"), { desc = "Previous Todo Comment" })
+
+-- Mọi tag: <leader>st của mini-pick tìm theo danh sách này
+return { words = words }

@@ -82,6 +82,16 @@ function M.layers(p)
 	return out
 end
 
+-- Tương phản tối thiểu của chữ phụ (base03) trên nền dòng chọn
+M.SELECTION = 1.8
+
+-- Nền dòng chọn (QuickFixLine, mục chọn của mini.pick / blink, dòng preview): base02, nhưng chữ phụ base03 (số
+-- dòng:cột của quickfix…) phải còn đọc được trên đó. Scheme có base02 sát base03 (one-black: #4f5666 / #545862) =>
+-- dòng chọn che mất chữ => lùi base02 về base01 vừa đủ (không đủ thì dùng base01). p: palette đã qua layers().
+function M.selection(p)
+	return push(p.base02, p.base01, function(c) return M.contrast(p.base03, c) >= M.SELECTION end)
+end
+
 -- Màu comment: base03 nếu tương phản trên nền đã trong [lo, hi]; tối quá thì pha dần về base05, sáng quá thì pha
 -- dần về nền (scheme bright: base03 gần sáng bằng chữ; chalk: base03 gần chìm vào nền)
 function M.dim(p, lo, hi)

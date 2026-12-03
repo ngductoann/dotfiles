@@ -27,6 +27,8 @@ return function(p)
 		comment = color.dim(p, 4, 5.5),
 		-- chữ mờ nhất còn đọc được: NonText / Whitespace (vạch thụt lề, tab, trail), filler của diff
 		faint = color.dim(p, 1.4, 1.6),
+		-- nền dòng chọn: base02, lùi về base01 nếu chữ phụ (base03) chìm trên nó (color.selection)
+		sel = color.selection(p),
 	}
 	function u.link(name) return { link = name } end
 	function u.curl(c) return { undercurl = true, sp = c } end

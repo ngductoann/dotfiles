@@ -2,13 +2,13 @@
 --
 --   lua/config/<chức năng>.lua   phần native, không cần plugin:
 --     options · keymaps · autocmds · indent (vạch thụt lề) · diagnostic · quickfix · statuscolumn · lsp (vim.lsp) · tools (danh sách mason)
---     · tasks (build / test / chạy file → quickfix) · toggle (helper phím <leader>u*) · lazy (lazy-load cho vim.pack) · pack (hook build)
+--     · tasks (build / test / chạy file → quickfix) · toggle (helper phím <leader>u*) · lazy (lazy-load cho vim.pack) · pack (hook build, phím <leader>p*)
 --   lua/plugins/<plugin>.lua     mỗi file một plugin: vim.pack.add + setup + phím của nó
 --                                (lazy: oil khi mở, mason khi :Mason*, blink/LuaSnip/gitsigns/conform sau màn hình đầu)
 --                                (mini.nvim: plugins/mini.lua + mini-<module>.lua cho module có cấu hình riêng)
 --   lua/theme/                   scheme base16/base24 (tinted-theming), dùng chung với rice; groups/ = highlight
 --   after/lsp/<tên>.lua          override cấu hình server của nvim-lspconfig
---   after/syntax/qf.vim          tô loại mục quickfix (E/W/I/N/H)
+--   after/syntax/qf.vim          xoá syntax qf gốc (config/quickfix.lua tô bằng extmark)
 vim.g.start_ns = vim.uv.hrtime() -- footer của starter (thời gian khởi động)
 vim.loader.enable()
 

@@ -43,9 +43,8 @@ map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
 map("n", "<leader><tab>f", "<cmd>tabfirst<cr>", { desc = "First Tab" })
 map("n", "<leader><tab>l", "<cmd>tablast<cr>", { desc = "Last Tab" })
 
--- Diagnostic: [d ]d mặc định, <C-w>d float
+-- Diagnostic: [d ]d mặc định, <C-w>d float; list <leader>xx / xX (config/quickfix.lua)
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
-map("n", "<leader>xq", function() vim.diagnostic.setqflist() end, { desc = "Diagnostics → quickfix" })
 map(
 	"n",
 	"]e",
@@ -70,6 +69,25 @@ for key, dir in pairs({ h = "L", j = "D", k = "U", l = "R" }) do
 		end
 	end, { desc = "Window " .. key })
 end
+-- Báo tmux "pane này có nvim" (@nvim): mở từ yazi / lf… thì nvim chung process group với chúng,
+-- pane_current_command ra "yazi" => tmux không chuyển phím vào nvim nếu chỉ dựa vào tên lệnh.
+if vim.env.TMUX and vim.env.TMUX_PANE then
+	local function flag(on)
+		local args = { "tmux", "set", "-p", "-t", vim.env.TMUX_PANE }
+		vim.list_extend(args, on and { "@nvim", "1" } or { "-u", "@nvim" })
+		return vim.system(args)
+	end
+	flag(true)
+	local group = vim.api.nvim_create_augroup("tmux_nvim_flag", { clear = true })
+	vim.api.nvim_create_autocmd("VimResume", {
+		group = group,
+		callback = function() flag(true) end,
+	})
+	vim.api.nvim_create_autocmd({ "VimSuspend", "VimLeavePre" }, {
+		group = group,
+		callback = function() flag(false):wait(500) end, -- đợi xong trước khi nvim thoát / ngủ
+	})
+end
 
 -- Toggle <leader>u* (option của cửa sổ: :setlocal). Còn lại: uf/uF conform, uh/uc lsp, ug indent + indentscope, up pairs
 local toggle = require("config.toggle")
@@ -83,45 +101,6 @@ toggle("<leader>ul", "Line number", function() return vim.wo.number end, functio
 	vim.wo[0][0].number, vim.wo[0][0].relativenumber = on, on
 end)
 toggle("<leader>ud", "Diagnostics", function() return vim.diagnostic.is_enabled() end, vim.diagnostic.enable)
-
--- Plugin
-map("n", "<leader>pu", function() vim.pack.update() end, { desc = "Update plugins" })
--- Các nhánh git dùng chung thư mục plugin => plugin còn trong nvim-pack-lock.json của nhánh khác (vd main) thì giữ,
--- không thì về nhánh đó phải tải lại
-local function used_by_other_branches()
-	local dir, keep = vim.fn.stdpath("config"), {}
-	local refs = vim.system({ "git", "-C", dir, "for-each-ref", "--format=%(HEAD)%(refname:short)", "refs/heads" }, { text = true }):wait()
-	for line in (refs.stdout or ""):gmatch("[^\n]+") do
-		local branch = line:match("^ (.+)") -- "*" = nhánh hiện tại
-		if branch then
-			local res = vim.system({ "git", "-C", dir, "show", branch .. ":./nvim-pack-lock.json" }, { text = true }):wait()
-			local ok, lock = pcall(vim.json.decode, res.code == 0 and res.stdout or "")
-			for name in pairs(ok and type(lock) == "table" and lock.plugins or {}) do
-				keep[name] = branch
-			end
-		end
-	end
-	return keep
-end
-map("n", "<leader>pc", function()
-	local keep, unused, kept = used_by_other_branches(), {}, 0
-	for _, p in ipairs(vim.pack.get()) do
-		if not p.active then
-			if keep[p.spec.name] then
-				kept = kept + 1
-			else
-				unused[#unused + 1] = p.spec.name
-			end
-		end
-	end
-	local note = kept > 0 and ("\n(giữ %d plugin nhánh khác còn dùng)"):format(kept) or ""
-	if #unused == 0 then
-		return vim.notify("Không có plugin thừa" .. note)
-	end
-	if vim.fn.confirm("Xoá plugin không dùng?\n" .. table.concat(unused, "\n") .. note, "&Yes\n&No", 2) == 1 then
-		vim.pack.del(unused)
-	end
-end, { desc = "Clean unused plugins" })
 
 -- Có sẵn trong nvim, nạp sau khi UI lên
 vim.api.nvim_create_autocmd("UIEnter", {

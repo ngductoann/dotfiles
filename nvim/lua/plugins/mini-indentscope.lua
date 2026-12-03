@@ -5,7 +5,7 @@ require("mini.indentscope").setup({
 	options = { try_as_border = true },
 })
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "help", "ministarter", "oil", "mininotify", "minipick", "qf", "checkhealth", "man", "lazy", "mason" },
+	pattern = { "help", "ministarter", "oil", "mininotify", "minipick", "qf", "checkhealth", "man", "mason", "nvim-pack" },
 	callback = function(ev) vim.b[ev.buf].miniindentscope_disable = true end,
 })
 -- Bật/tắt cả vạch thụt lề mọi cấp (config/indent.lua) lẫn scope

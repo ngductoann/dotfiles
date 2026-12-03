@@ -22,5 +22,7 @@ vim.diagnostic.config({
 			return (src .. code) ~= "" and (" " .. src .. code) or "", "Comment"
 		end,
 	},
-	jump = { on_jump = function(_, buf) vim.diagnostic.open_float({ bufnr = buf, scope = "cursor", focus = false }) end },
+	jump = {
+		on_jump = function(_, buf) vim.diagnostic.open_float({ bufnr = buf, scope = "cursor", focus = false }) end,
+	},
 })
