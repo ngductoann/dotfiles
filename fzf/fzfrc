@@ -1,5 +1,0 @@
-# Sinh từ theme base46 "kanagawa" bởi scripts/themes.lua: đừng sửa tay, sửa template / nvim/lua/theme rồi chạy lại.
---color=fg:#c8c3a6,bg:-1,fg+:#DCD7BA,bg+:#25252e,gutter:-1
---color=hl:#7FB4CA:bold,hl+:#7FB4CA:bold,query:#DCD7BA
---color=info:#4c4c55,prompt:#d8616b,pointer:#d8616b,marker:#98BB6C,spinner:#FF9E3B,header:#4c4c55
---color=border:#363646,label:#5c5c65,separator:#31313a,scrollbar:#363646,preview-border:#363646

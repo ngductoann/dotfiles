@@ -23,8 +23,8 @@ window-decoration = auto
 confirm-close-surface = false
 # Trong suốt: chỉ nền mặc định, ô có màu nền riêng (float nvim, chip) vẫn đục.
 # nvim/tmux để nền "default" khi transparent để lộ ra lớp này.
-# Bật/tắt: scripts/opacity.sh ($mod+o / Ctrl+Shift+O trong sway) sửa dòng dưới, nvim đọc dòng này lúc khởi động.
-background-opacity = 1.0
+# Bật/tắt: scripts/opacity.sh ($mod+o / Ctrl+Shift+O trong sway) => ~/.config/ghostty/opacity (config-file cuối file;
+# đừng đặt background-opacity ở đây).
 
 # --- Cursor ----------------------------------------------------------------
 cursor-style = block
@@ -46,6 +46,8 @@ keybind = ctrl+shift+n=new_window
 # Ctrl+Shift+O (mặc định: split phải) do sway bắt để bật/tắt trong suốt (scripts/opacity.sh key)
 keybind = ctrl+shift+o=unbind
 
-# --- Màu: ghostty/themes/<tên>, sinh từ palette nvim bởi scripts/themes.lua ---
-# Đổi theme cho mọi app: ~/.config/dotfiles/scripts/link-dotfiles.sh <tên>
-theme = kanagawa
+# --- Màu + độ đục: file sinh ngoài repo, cạnh file này ở ~/.config/ghostty/ ---
+# theme: scripts/themes.lua (đổi theme cho mọi app: ~/.config/dotfiles/scripts/theme.sh <tên>) · opacity: scripts/opacity.sh
+# "?" = không có file thì bỏ qua. config-file luôn nạp SAU file này => đè được mọi dòng ở trên.
+config-file = ?theme
+config-file = ?opacity

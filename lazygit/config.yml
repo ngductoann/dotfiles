@@ -1,24 +1,9 @@
-# lazygit => ~/.config/lazygit/config.yml. Sửa tay thoải mái, trừ khối giữa "# theme:begin" và "# theme:end":
-# scripts/themes.lua ghi đè khối đó theo theme đang dùng (đổi theme: scripts/link-dotfiles.sh <tên>).
+# lazygit => ~/.config/lazygit/config.yml. Màu (gui.theme): ~/.config/lazygit/theme.yml (ngoài repo, scripts/themes.lua
+# sinh), nạp sau file này qua LG_CONFIG_FILE (sway/env.sh).
 gui:
   nerdFontsVersion: "3"
   border: single # góc vuông như float nvim, popup tmux, fuzzel
   showBottomLine: false
-  # theme:begin
-  theme:
-    activeBorderColor: ["#7FB4CA", bold]
-    inactiveBorderColor: ["#363646"]
-    searchingActiveBorderColor: ["#FF9E3B", bold]
-    optionsTextColor: ["#7FB4CA"]
-    selectedLineBgColor: ["#25252e"]
-    inactiveViewSelectedLineBgColor: ["#272730"]
-    cherryPickedCommitFgColor: ["#7FB4CA"]
-    cherryPickedCommitBgColor: ["#272730"]
-    markedBaseCommitFgColor: ["#7FB4CA"]
-    markedBaseCommitBgColor: ["#272730"]
-    unstagedChangesColor: ["#d8616b"]
-    defaultFgColor: ["#c8c3a6"]
-  # theme:end
 git:
   paging:
     colorArg: always

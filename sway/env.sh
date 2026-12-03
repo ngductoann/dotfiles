@@ -21,6 +21,8 @@ PATH="$PATH:${GOPATH:-$HOME/go}/bin"
 
 export PATH
 export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/fzfrc"
+# lazygit: config.yml (repo) + theme.yml (màu theo theme, sinh ngoài repo bởi scripts/themes.lua), file sau đè file trước
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml,$HOME/.config/lazygit/theme.yml"
 
 # Biến cho phiên Wayland: setenv = export + ghi tên vào $session_vars, cuối file đẩy hết sang systemd/D-Bus
 # => app mở qua D-Bus/systemd (portal, Thunar, dunst…) cũng có. Đây là nơi DUY NHẤT khai báo, thêm biến chỉ sửa ở đây.

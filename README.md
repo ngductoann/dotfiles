@@ -18,7 +18,7 @@ Ghi chú từng app:
 - sway: gói do `scripts/install-packages.sh` cài; chọn session "Sway" mặc định ở sddm. sddm chạy
   `/etc/sddm/wayland-session` => zsh đọc `~/.zprofile` => nạp `sway/env.sh` (PATH, nvm, go, biến Wayland, fcitx5).
   `sway/system.sh`: âm lượng, độ sáng, chụp màn hình (grim/slurp), nút thông báo của waybar. `sway/power.sh`: menu nguồn ($mod+Shift+e).
-  `sway/lock.sh`: màn hình khoá = swaylock trên ảnh nền làm mờ (ImageMagick, cache ở `~/.cache/sway/lock.png`), vòng tròn theo theme (`swaylock/config`).
+  `sway/lock.sh`: màn hình khoá = swaylock trên ảnh nền làm mờ (ImageMagick, cache ở `~/.cache/sway/lock.png`), vòng tròn theo theme (`~/.config/swaylock/config`, sinh ngoài repo).
   `autostart/` tắt nm-applet bản thường và xwaylandvideobridge.
   App Electron cần `--enable-wayland-ime` (hoặc chạy qua XWayland) để gõ tiếng Việt bằng fcitx5.
 - font (install-packages.sh cài vào `~/.local/share/fonts`): terminal + sway/waybar/fuzzel/dunst = Maple Mono NF (release của subframe7536/maple-font),
@@ -49,7 +49,7 @@ release của nerd-fonts vào `~/.local/share/fonts`. Node (Copilot, LSP) cài r
 
 Một nguồn màu cho cả nvim và rice: theme [base46](https://github.com/NvChad/base46) của
 [NvChad/ui](https://github.com/NvChad/ui) (~98 theme: catppuccin, gruvbox, tokyonight, everforest, kanagawa, nightfox,
-rosepine, onedark…), chọn ở `nvim/lua/chadrc.lua` (`base46.theme`).
+rosepine, onedark…).
 
 - nvim: NvChad/ui cấp highlight (base46 + integration cho blink, gitsigns, snacks, dap, neotest…),
   statusline, tabufline (nút toggle đổi bản tối ↔ sáng của theme, đổi luôn cả rice), nvdash (màn hình khởi động),
@@ -65,7 +65,18 @@ rosepine, onedark…), chọn ở `nvim/lua/chadrc.lua` (`base46.theme`).
 - Theme riêng: `nvim/lua/themes/<tên>.lua` theo đúng định dạng base46 (`base_30`, `base_16`, `type`, `polish_hl`).
 
 Mọi app (terminal, tmux, sway, swaylock, waybar, fuzzel, dunst, btop, lazygit, fzf, yazi, GTK3) lấy màu qua
-`scripts/themes.lua`: sinh sẵn `<app>/themes/<tên>.*` cho mọi theme base46. File sinh ra có dòng "đừng sửa tay".
+`scripts/themes.lua`: sinh file màu của theme đang dùng. File sinh ra có dòng "đừng sửa tay".
+
+Đổi theme / độ đục **không sửa file nào trong repo** (không có git diff):
+
+- lựa chọn hiện tại là state của máy, ngoài repo: `~/.local/state/dotfiles/theme` (tên theme base46),
+  `~/.local/state/dotfiles/opacity` (1.0 = đục), cạnh `mode`. nvim đọc qua `nvim/lua/theme/state.lua`, tmux đọc thẳng.
+- file màu sinh thẳng vào `~/.config/<app>/` (file thường, không phải symlink): `alacritty/theme.toml`, `ghostty/theme`,
+  `tmux/theme.conf`, `sway/theme.conf`, `waybar/theme.css`, `fuzzel/theme.ini`, `gtk-3.0/theme.css`,
+  `btop/themes/dotfiles.theme`, `dunst/dunstrc.d/colors.conf`, `swaylock/config`, `fzf/fzfrc`, `yazi/theme.toml`,
+  `yazi/plugins/palette.yazi/main.lua`, `lazygit/theme.yml`; độ đục: `ghostty/opacity`, `alacritty/opacity.toml`,
+  `waybar/opacity.css`. Config trong repo chỉ include các đường dẫn cố định này.
+- lazygit nạp `theme.yml` qua `LG_CONFIG_FILE` (`sway/env.sh`).
 
 Giao diện chung = giao diện NvChad (góc vuông, separator "block"), mỗi app tô đúng group NvChad tương ứng
 (ghi trong comment template của `scripts/themes.lua`):
@@ -85,8 +96,9 @@ Giao diện chung = giao diện NvChad (góc vuông, separator "block"), mỗi a
 
 ```sh
 scripts/theme.sh [<tên>|next|prev|random]   # đổi theme cho mọi app, kể cả nvim đang mở (= <leader>th trong nvim, $mod+Shift+t)
-scripts/link-dotfiles.sh <tên>   # như trên + link file theme mới (theme mới của base46)
-nvim -l scripts/themes.lua       # sinh lại file theme cho mọi theme (sau khi update base46 / sửa template)
+scripts/link-dotfiles.sh [<tên>]  # link + sinh lại file màu / độ đục (máy mới, hoặc sau khi sửa template)
+nvim -l scripts/themes.lua        # chỉ sinh lại file màu của theme đang dùng (sau khi update base46 / sửa template)
+nvim -l scripts/themes.lua --list # mọi theme có thể dùng
 scripts/opacity.sh               # bật/tắt nền trong suốt (sway $mod+o; nvim dùng transparency của base46)
 ```
 

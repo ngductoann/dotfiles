@@ -1,13 +1,17 @@
 -- Sinh theme cho mọi app từ theme base46 (NvChad/base46, như nvim), một nguồn màu duy nhất: màu base_30/base_16 của
 -- theme (+ "tên chung" ở nvim/lua/theme/init.lua), tô theo đúng chỗ giao diện NvChad dùng (xem đầu phần template).
---   mọi theme base46: <app>/themes/<tên>.* của alacritty, ghostty, tmux, sway, waybar, fuzzel, btop, gtk-3.0
---   theme đang dùng: dunst/dunstrc.d/colors.conf · swaylock/config · fzf/fzfrc · yazi/theme.toml · khối theme của lazygit/config.yml · color_theme của ~/.config/btop/btop.conf
+-- Chỉ sinh theme ĐANG DÙNG, ghi thẳng vào ~/.config/<app>/ (file thường, KHÔNG nằm trong repo); config trong repo
+-- include đường dẫn cố định => đổi theme không sửa file nào của repo (không có git diff):
+--   alacritty/theme.toml · ghostty/theme · tmux/theme.conf · sway/theme.conf · waybar/theme.css · fuzzel/theme.ini
+--   gtk-3.0/theme.css · btop/themes/dotfiles.theme (+ color_theme trong btop.conf) · dunst/dunstrc.d/colors.conf
+--   swaylock/config · fzf/fzfrc · yazi/theme.toml + yazi/plugins/palette.yazi/main.lua · lazygit/theme.yml
+-- Theme đang dùng: ${XDG_STATE_HOME:-~/.local/state}/dotfiles/theme (nvim/lua/theme/state.lua). Mode server
+-- (~/.local/state/dotfiles/mode, scripts/link-dotfiles.sh -s) => chỉ tmux, yazi.
 -- Dùng:
---   nvim -l scripts/themes.lua          sinh lại file cho mọi theme (sau khi update base46 / sửa template), xoá file
---                                       của theme không còn
---   nvim -l scripts/themes.lua <tên>    sinh lại theme đó + đổi theme cho mọi app (lua/chadrc.lua của nvim, nvim
---                                       đang mở nạp lại). Theme picker của nvim (<leader>th) gọi lệnh này.
--- Thường gọi qua scripts/link-dotfiles.sh [<tên>]: sinh + link file theme mới + đổi theme trong một lệnh.
+--   nvim -l scripts/themes.lua          sinh lại file của theme đang dùng (sau khi update base46 / sửa template)
+--   nvim -l scripts/themes.lua <tên>    đổi theme: ghi state, sinh file, nạp lại tmux/sway/waybar/dunst/ghostty + các
+--                                       nvim đang mở. Theme picker của nvim (<leader>th), scripts/theme.sh gọi lệnh này.
+--   nvim -l scripts/themes.lua --list   in mọi theme base46 có thể dùng
 local root = vim.fs.dirname(vim.fs.dirname(vim.fs.abspath(arg[0])))
 vim.opt.rtp:prepend(root .. "/nvim")
 -- base46 + NvChad/ui (nvconfig) do vim.pack cài (nvim/lua/plugins/nvchad.lua)
@@ -116,7 +120,7 @@ search-selected-background = ${cursearch_bg}
 ]==]
 
 -- tmux (status ở trên) = tabufline + đuôi statusline của NvChad. Bố cục, glyph (@i-*, @win-icon) và lệnh dùng @title
--- ở tmux/tmux.conf; đây chỉ có màu + format. @transparent (tmux.conf đọc từ ghostty/config, scripts/opacity.sh đổi)
+-- ở tmux/tmux.conf; đây chỉ có màu + format. @transparent (tmux.conf đọc từ state opacity, scripts/opacity.sh đổi)
 -- => nền thanh = nền terminal như glassy của base46 (TbFill/StatusLine => NONE).
 --   #[bg=..]#[fg=..] tách riêng: dấu phẩy trong #[...] nằm trong #{?...} bị hiểu là dấu phân cách điều kiện
 local tmux = [==[
@@ -214,7 +218,7 @@ client.background       ${black}
 output * bg ${black} solid_color
 ]==]
 
--- swaylock: theme đang dùng (swaylock không có include => sinh thẳng ~/.config/swaylock/config). Ảnh nền mờ do
+-- swaylock: không có include => sinh thẳng ~/.config/swaylock/config. Ảnh nền mờ do
 -- sway/lock.sh thêm. Vòng tròn theo màu mode statusline NvChad: lõi darker_black (float) hơi trong, vành St_NormalMode
 -- (nord_blue); gõ phím = St_InsertMode, xoá = St_ReplaceMode, đang kiểm tra = blue, sai = red, Caps Lock = yellow.
 -- Màu RRGGBB[AA], không có #.
@@ -306,8 +310,8 @@ counter=${grey_fg_hex}ff
 border=${darker_black_hex}ff
 ]==]
 
--- dunst: màu + format (cần màu của theme), bố cục ở dunst/dunstrc. Dunst không có include => chỉ sinh cho theme đang
--- dùng (dunstrc.d/colors.conf, drop-in đè lên dunstrc). Như thông báo snacks của nvim (plugins/snacks.lua): khối
+-- dunst: màu + format (cần màu của theme), bố cục ở dunst/dunstrc. Dunst không có include => drop-in
+-- ~/.config/dunst/dunstrc.d/colors.conf đè lên dunstrc. Như thông báo snacks của nvim (plugins/snacks.lua): khối
 -- darker_black không viền, tiêu đề = chip tên app (chữ black đậm trên màu mức như integration notify của base46:
 -- thường green, low grey, khẩn red + khung red). Thanh tiến trình OSD = blue. Rule OSD [system_osd] của dunstrc
 -- (format "%s") đè format thường (OSD luôn urgency normal).
@@ -336,8 +340,7 @@ msg_urgency = critical
 format = "<span background='${red}' foreground='${black}'><b> %a </b></span>  <b>%s</b>\n%b"
 ]==]
 
--- btop: sinh cho mọi theme (~/.config/btop/themes/<tên>.theme), btop.conf (do btop tự ghi, ngoài repo) trỏ color_theme
--- tới theme đang dùng. Hộp = viền telescope "bordered" (one_bg3), chữ nổi / phím = red (TelescopePromptPrefix), dòng
+-- btop: ~/.config/btop/themes/dotfiles.theme, btop.conf (do btop tự ghi, ngoài repo) trỏ color_theme = "dotfiles". Hộp = viền telescope "bordered" (one_bg3), chữ nổi / phím = red (TelescopePromptPrefix), dòng
 -- chọn = TelescopeSelection (black2), dải màu tải: green → yellow → red như cpu/ram của tmux.
 local btop = [==[
 theme[main_bg]="${bg}"
@@ -384,10 +387,10 @@ theme[process_mid]="${yellow}"
 theme[process_end]="${red}"
 ]==]
 
--- lazygit: chỉ khối theme trong lazygit/config.yml (giữa "# theme:begin" và "# theme:end"), theme đang dùng.
+-- lazygit: ~/.config/lazygit/theme.yml, nạp sau config.yml qua LG_CONFIG_FILE (sway/env.sh) => đè khoá gui.theme.
 -- Viền khung focus = FloatBorder (blue) như pane tmux, khung khác one_bg3, dòng chọn = CursorLine (black2).
 local lazygit = [==[
-  # theme:begin
+gui:
   theme:
     activeBorderColor: ["${blue}", bold]
     inactiveBorderColor: ["${one_bg3}"]
@@ -401,7 +404,6 @@ local lazygit = [==[
     markedBaseCommitBgColor: ["${one_bg}"]
     unstagedChangesColor: ["${red}"]
     defaultFgColor: ["${fg}"]
-  # theme:end
 ]==]
 
 -- fzf: ~/.config/fzf/fzfrc cho theme đang dùng, nạp qua FZF_DEFAULT_OPTS_FILE (fzf >= 0.47). = picker telescope:
@@ -567,150 +569,115 @@ local gtk = [==[
 ]==]
 
 local names = theme.list()
-
--- Biến cho template: màu đã giải + <tên>_hex (màu không có dấu #: swaylock, fuzzel RRGGBBAA). Thiếu tên => lỗi
-local function template_vars(c)
-	return setmetatable({}, {
-		__index = function(_, k)
-			local base = k:match("^(.+)_hex$")
-			return base and c[base]:sub(2) or c[k]
-		end,
-	})
+if arg[1] == "--list" then
+	io.stdout:write(table.concat(names, "\n"), "\n")
+	return
 end
 
+local state = require("theme.state")
 local use = arg[1]
-if use and not vim.tbl_contains(names, use) then
-	io.stderr:write(("Không có theme base46 %q (có: %s)\n"):format(use, table.concat(names, ", ")))
+local active = use or state.theme()
+if not vim.tbl_contains(names, active) then
+	io.stderr:write(("Không có theme base46 %q (có: %s)\n"):format(active, table.concat(names, ", ")))
 	os.exit(1)
 end
 
--- Thư mục theme của từng app => đuôi file
+local cfg = vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config")
+local mode_file = state.dir .. "/mode"
+local server = vim.uv.fs_stat(mode_file) and read(mode_file):match("server") ~= nil
+
+-- Ghi file thường ở ~/.config/<path>. Bản cũ là symlink (vào repo trước khi đổi cách làm) => gỡ link trước, không thì
+-- ghi xuyên vào repo.
+local function emit(path, s)
+	path = cfg .. "/" .. path
+	local st = vim.uv.fs_lstat(path)
+	if st and st.type == "link" then
+		os.remove(path)
+	end
+	write(path, s)
+end
+
+-- Biến cho template: màu đã giải + <tên>_hex (màu không có dấu #: swaylock, fuzzel RRGGBBAA). Thiếu tên => lỗi
+local c = theme.colors(active)
+local vars = setmetatable({}, {
+	__index = function(_, k)
+		local base = k:match("^(.+)_hex$")
+		return base and c[base]:sub(2) or c[k]
+	end,
+})
+local h = header:format(active)
+local css_h = "/* " .. h:sub(3, -2) .. " */\n"
+
+local palette = {}
+for i = 0, 15 do
+	palette[i + 1] = ("palette = %d=%s"):format(i, c["ansi" .. i])
+end
+
+-- { đường dẫn trong ~/.config, nội dung, có ở mode server }
 local outputs = {
-	{ "alacritty/themes", ".toml" },
-	{ "ghostty/themes", "" },
-	{ "tmux/themes", ".conf" },
-	{ "sway/themes", ".conf" },
-	{ "waybar/themes", ".css" },
-	{ "fuzzel/themes", ".ini" },
-	{ "btop/themes", ".theme" },
-	{ "gtk-3.0/themes", ".css" },
+	{ "tmux/theme.conf", h .. fill(tmux, vars), true },
+	{ "yazi/theme.toml", h .. fill(yazi, vars), true }, -- yazi đang mở: thoát rồi mở lại
+	{ "yazi/plugins/palette.yazi/main.lua", h:gsub("^#", "--") .. fill(yazi_palette, vars), true },
+	{ "alacritty/theme.toml", h .. fill(alacritty, vars) },
+	{ "ghostty/theme", h .. fill(ghostty, vars) .. table.concat(palette, "\n") .. "\n" },
+	{ "sway/theme.conf", h .. fill(sway, vars) },
+	{ "waybar/theme.css", css_h .. fill(waybar, vars) },
+	{ "fuzzel/theme.ini", h .. fill(fuzzel, vars) },
+	{ "gtk-3.0/theme.css", css_h .. fill(gtk, vars) },
+	{ "dunst/dunstrc.d/colors.conf", h .. fill(dunst, vars) },
+	{ "fzf/fzfrc", h .. fill(fzf, vars) },
+	{ "swaylock/config", h .. fill(swaylock, vars) },
+	{ "lazygit/theme.yml", h .. fill(lazygit, vars) },
 }
-
--- Có <tên>: chỉ sinh theme đó; không: mọi theme + xoá file của theme không còn (vd palette port tay cũ)
-local targets = use and { use } or names
-if not use then
-	local keep = {}
-	for _, name in ipairs(names) do
-		keep[name] = true
-	end
-	for _, out in ipairs(outputs) do
-		local dir = root .. "/" .. out[1]
-		if vim.uv.fs_stat(dir) then
-			for file in vim.fs.dir(dir) do
-				local name = out[2] == "" and file or file:match("^(.+)" .. vim.pesc(out[2]) .. "$")
-				if name and not keep[name] then
-					os.remove(dir .. "/" .. file)
-				end
-			end
-		end
+if vim.fn.executable("btop") == 1 then -- máy không có btop (vd server) => khỏi tạo ~/.config/btop
+	outputs[#outputs + 1] = { "btop/themes/dotfiles.theme", h .. fill(btop, vars) }
+end
+for _, o in ipairs(outputs) do
+	if o[3] or not server then
+		emit(o[1], o[2])
 	end
 end
 
-for _, name in ipairs(targets) do
-	local c = theme.colors(name)
-	local vars = template_vars(c)
-	local h = header:format(name)
-	write(("%s/alacritty/themes/%s.toml"):format(root, name), h .. fill(alacritty, vars))
-	local palette = {}
-	for i = 0, 15 do
-		palette[i + 1] = ("palette = %d=%s"):format(i, c["ansi" .. i])
-	end
-	write(("%s/ghostty/themes/%s"):format(root, name), h .. fill(ghostty, vars) .. table.concat(palette, "\n") .. "\n")
-	write(("%s/tmux/themes/%s.conf"):format(root, name), h .. fill(tmux, vars))
-	write(("%s/sway/themes/%s.conf"):format(root, name), h .. fill(sway, vars))
-	write(("%s/waybar/themes/%s.css"):format(root, name), "/* " .. h:sub(3, -2) .. " */\n" .. fill(waybar, vars))
-	write(("%s/fuzzel/themes/%s.ini"):format(root, name), h .. fill(fuzzel, vars))
-	write(("%s/btop/themes/%s.theme"):format(root, name), h .. fill(btop, vars))
-	write(("%s/gtk-3.0/themes/%s.css"):format(root, name), "/* " .. h:sub(3, -2) .. " */\n" .. fill(gtk, vars))
-end
-print(("Đã sinh %d theme"):format(#targets))
-
--- dunst: theme đang dùng = <tên> nếu có, không thì theme đang chọn trong sway/config
-local active = use or read(root .. "/sway/config"):match("include ~/%.config/sway/themes/([%w_-]+)%.conf")
-if active then
-	local c = template_vars(theme.colors(active))
-	write(root .. "/dunst/dunstrc.d/colors.conf", header:format(active) .. fill(dunst, c))
-	if vim.fn.executable("dunstctl") == 1 then
-		vim.system({ "dunstctl", "reload" }):wait() -- không chạy => lỗi, bỏ qua (D-Bus tự bật dunst lần sau)
-	end
-	write(root .. "/fzf/fzfrc", header:format(active) .. fill(fzf, c))
-	write(root .. "/yazi/theme.toml", header:format(active) .. fill(yazi, c)) -- yazi đang mở: thoát rồi mở lại
-	write(root .. "/yazi/plugins/palette.yazi/main.lua", header:format(active):gsub("^#", "--") .. fill(yazi_palette, c))
-	write(root .. "/swaylock/config", header:format(active) .. fill(swaylock, c))
-
-	-- lazygit: thay khối theme, giữ nguyên phần còn lại
-	local lg = root .. "/lazygit/config.yml"
-	local s, n = read(lg):gsub("  # theme:begin\n.-  # theme:end\n", function() return fill(lazygit, c) end)
-	if n ~= 1 then
-		io.stderr:write("lazygit/config.yml: cần đúng một khối # theme:begin … # theme:end\n")
-		os.exit(1)
-	end
-	write(lg, s)
-
-	-- btop.conf do btop tự ghi lại khi thoát => không để trong repo, chỉ sửa dòng color_theme (chưa có thì tạo)
-	local bc = vim.fn.expand("~/.config/btop/btop.conf")
-	local line = ('color_theme = "%s"'):format(active)
+-- btop.conf do btop tự ghi lại khi thoát => chỉ đặt dòng color_theme (chưa có file thì tạo)
+if vim.fn.executable("btop") == 1 then
+	local bc = cfg .. "/btop/btop.conf"
+	local line = 'color_theme = "dotfiles"'
 	local ok, cur = pcall(read, bc)
 	if not ok then
-		if vim.fn.executable("btop") == 1 then -- máy không có btop (vd server) => khỏi tạo ~/.config/btop
-			write(bc, line .. "\n")
-		end
-	else
+		write(bc, line .. "\n")
+	elseif not cur:find("\n" .. vim.pesc(line)) and not cur:find("^" .. vim.pesc(line)) then
 		local out, m = cur:gsub("\ncolor_theme = [^\n]*", "\n" .. line)
-		if m == 0 then
-			out = line .. "\n" .. cur
-		end
-		write(bc, out)
+		write(bc, m == 0 and line .. "\n" .. cur or out)
 	end
 end
+
+-- Mode server không có opacity.sh chạy => vẫn ghi state theme để nvim mở sau dùng đúng theme
+if use or not vim.uv.fs_stat(state.dir .. "/theme") then
+	state.write("theme", active)
+end
+print(("Đã sinh theme %s"):format(active))
 
 if not use then
 	return
 end
 
--- Đổi tên theme ở dòng chọn theme của từng config (mỗi file đúng một dòng khớp pattern)
-for _, edit in ipairs({
-	{ "nvim/lua/chadrc.lua", '(\n%s*theme = ")[%w_-]+(",)' },
-	{ "alacritty/alacritty.toml", '(import = %["~/%.config/alacritty/themes/)[%w_-]+(%.toml"%])' },
-	{ "ghostty/config", "(\ntheme = )[%w_-]+(\n)" },
-	{ "tmux/tmux.conf", "(source%-file ~/%.config/tmux/themes/)[%w_-]+(%.conf)" },
-	{ "sway/config", "(include ~/%.config/sway/themes/)[%w_-]+(%.conf)" },
-	{ "waybar/style.css", '(@import url%("themes/)[%w_-]+(%.css"%);)' },
-	{ "fuzzel/fuzzel.ini", "(include=~/%.config/fuzzel/themes/)[%w_-]+(%.ini)" },
-	{ "gtk-3.0/gtk.css", '(@import url%("themes/)[%w_-]+(%.css"%);)' },
-}) do
-	local path = root .. "/" .. edit[1]
-	local s, n = read(path):gsub(edit[2], "%1" .. use .. "%2")
-	if n ~= 1 then
-		io.stderr:write(("%s: tìm thấy %d dòng chọn theme (cần 1)\n"):format(edit[1], n))
-		os.exit(1)
-	end
-	write(path, s)
+-- Áp ngay cho app đang chạy
+local function running(cmd) return vim.fn.executable(cmd[1]) == 1 and vim.system(cmd):wait().code == 0 end
+if running({ "tmux", "info" }) then
+	vim.system({ "tmux", "source-file", cfg .. "/tmux/tmux.conf" }):wait()
 end
-
--- Áp ngay: tmux đang chạy, các nvim đang mở (alacritty tự nạp lại khi config đổi)
-if vim.fn.executable("tmux") == 1 and vim.system({ "tmux", "info" }):wait().code == 0 then
-	vim.system({ "tmux", "source-file", vim.fn.expand("~/.config/tmux/tmux.conf") }):wait()
-end
--- sway đang chạy: reload là đủ (màu client.*, nền; waybar tự nạp lại style.css)
-if vim.fn.executable("swaymsg") == 1 and vim.system({ "swaymsg", "-t", "get_version" }):wait().code == 0 then
+-- sway: reload (màu client.*, nền); waybar (swaybar_command) chạy lại theo
+if running({ "swaymsg", "-t", "get_version" }) then
 	vim.system({ "swaymsg", "reload" }):wait()
 end
+if vim.fn.executable("dunstctl") == 1 then
+	vim.system({ "dunstctl", "reload" }):wait() -- không chạy => lỗi, bỏ qua (D-Bus tự bật dunst lần sau)
+end
 -- GTK3 không tự nạp lại gtk.css (không có settings daemon): tắt Thunar (cả daemon), lần mở sau ăn màu mới
-if vim.fn.executable("thunar") == 1 and vim.system({ "pgrep", "-x", "Thunar" }):wait().code == 0 then
+if running({ "pgrep", "-x", "Thunar" }) then
 	vim.system({ "thunar", "-q" }):wait()
 end
--- nvim đang mở: đọc lại chadrc + nạp theme base46 (trừ nvim vừa gọi script từ theme picker: đã đổi rồi)
+-- nvim đang mở: nạp theme base46 (trừ nvim vừa gọi script từ theme picker: đã đổi rồi)
 for _, sock in ipairs(vim.fn.glob(vim.fn.stdpath("run") .. "/nvim.*.0", false, true)) do
 	if sock ~= vim.env.NVIM_THEMES_SKIP then
 		pcall(function()
@@ -720,6 +687,6 @@ for _, sock in ipairs(vim.fn.glob(vim.fn.stdpath("run") .. "/nvim.*.0", false, t
 		end)
 	end
 end
--- Ghostty (>= 1.2) nạp lại config khi nhận SIGUSR2
+-- Ghostty (>= 1.2) nạp lại config khi nhận SIGUSR2 (Alacritty tự theo dõi file import)
 vim.system({ "pkill", "-USR2", "-x", "ghostty" }):wait()
 print("Đã chuyển sang " .. use)

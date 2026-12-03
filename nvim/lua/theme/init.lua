@@ -1,4 +1,4 @@
--- Màu dùng chung cho nvim và rice, nguồn duy nhất = theme base46 (NvChad/base46) đang chọn ở lua/chadrc.lua.
+-- Màu dùng chung cho nvim và rice, nguồn duy nhất = theme base46 (NvChad/base46) đang chọn (state ngoài repo: lua/theme/state.lua).
 --
 --   base46 (plugins/nvchad.lua)   highlight của nvim: theme + integration (compile ra stdpath("data")/base46/)
 --   lua/theme/init.lua            base_30/base_16 của theme base46 => "Tên chung" (bg, fg, ansi0–15, mode_*…) + mọi
@@ -6,7 +6,7 @@
 --   lua/theme/highlights.lua      group RIÊNG của config (chip diagnostic/notify, icon blink, số dòng theo mode…),
 --                                 đặt sau base46 mỗi lần nạp theme (User NvThemeReload)
 --
--- Đổi theme: <leader>th (theme picker của NvChad, đổi luôn cả rice), hoặc `scripts/link-dotfiles.sh <tên>`.
+-- Đổi theme: <leader>th (theme picker của NvChad, đổi luôn cả rice), hoặc `scripts/theme.sh <tên>`.
 -- Thêm theme riêng: lua/themes/<tên>.lua theo đúng định dạng base46 (base_30, base_16, type, polish_hl).
 local M = {}
 

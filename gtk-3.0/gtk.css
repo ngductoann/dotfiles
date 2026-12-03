@@ -1,7 +1,7 @@
 /* GTK3 (Thunar…): đè màu Adwaita-dark bằng theme base46 (như nvim). Chỉ rule ở đây, màu (@define-color) ở
-   themes/<tên>.css sinh bởi scripts/themes.lua (đổi theme: scripts/theme.sh <tên>). Theo màu NvChad:
+   theme.css (~/.config/gtk-3.0/, ngoài repo) sinh bởi scripts/themes.lua (đổi theme: scripts/theme.sh <tên>). Theo màu NvChad:
    nền = Normal, sidebar/menu = NormalFloat (darker_black), dòng chọn one_bg2, viền focus = FloatBorder (blue). */
-@import url("themes/kanagawa.css");
+@import url("theme.css");
 
 /* Nền + chữ chung */
 window, .background, dialog, messagedialog .dialog-action-box,

@@ -18,8 +18,8 @@ vim.pack.add({
 local M = {}
 local theme = require("theme")
 
--- Cache highlight của base46 (stdpath("data")/base46/) chỉ dựng lại khi đổi theme / transparency / chadrc
--- (vd scripts/themes.lua đổi theme lúc nvim không chạy): khoá ghi ở file "key" cạnh cache
+-- Cache highlight của base46 (stdpath("data")/base46/) chỉ dựng lại khi đổi theme / transparency (file state ngoài
+-- repo, lua/theme/state.lua) / chadrc (vd scripts/theme.sh đổi theme lúc nvim không chạy): khoá ghi ở file "key"
 local function cache_key()
 	local st = vim.uv.fs_stat(vim.fn.stdpath("config") .. "/lua/chadrc.lua")
 	local base46 = vim.api.nvim_get_runtime_file("lua/base46/init.lua", false)[1]
@@ -78,8 +78,8 @@ vim.api.nvim_create_autocmd("User", {
 	end,
 })
 
--- Đồng bộ rice (terminal, tmux, sway, waybar…) sang theme `name`: scripts/themes.lua chạy nền, báo kết quả.
--- Bỏ qua nvim này khi script nạp lại theme cho các nvim đang mở (nó đã đổi rồi).
+-- Đồng bộ rice (terminal, tmux, sway, waybar…) sang theme `name`: scripts/themes.lua chạy nền (ghi state theme =>
+-- nvim mở sau cũng dùng theme này), báo kết quả. Bỏ qua nvim này khi script nạp lại theme cho các nvim đang mở.
 local script = vim.fs.joinpath(vim.fs.dirname(vim.uv.fs_realpath(vim.fn.stdpath("config"))), "scripts/themes.lua")
 function M.sync_rice(name)
 	if not vim.uv.fs_stat(script) then
@@ -105,7 +105,7 @@ function M.reload(name)
 	require("base46").load_all_highlights()
 end
 
--- Bật/tắt nền trong suốt (scripts/opacity.sh gọi qua RPC; transparency trong chadrc đọc từ ghostty/config)
+-- Bật/tắt nền trong suốt (scripts/opacity.sh gọi qua RPC; transparency trong chadrc đọc từ state opacity)
 function M.set_transparency(on)
 	require("nvconfig").base46.transparency = on
 	require("base46").load_all_highlights()
@@ -148,14 +148,13 @@ local function set_toggle_pair()
 	vim.g.toggle_theme_icon = vim.g.icon_toggled and " \u{f204}  " or " \u{f205}  "
 end
 
--- Theme picker: <CR> như mặc định (ghi chadrc, đóng) + đổi theme cho rice
+-- Theme picker: <CR> = đổi theme cho nvim này + rice + state (KHÔNG ghi chadrc như mặc định của NvChad)
 function M.picker_mappings(buf)
 	vim.keymap.set({ "i", "n" }, "<cr>", function()
 		local state = require("nvchad.themes.state")
 		local name = state.themes_shown[state.index]
 		state.confirmed = true
 		local old = theme.current()
-		require("nvchad.utils").replace_word('theme = "' .. old .. '"', 'theme = "' .. name .. '"')
 		require("nvconfig").base46.theme = name
 		require("volt").close()
 		if name ~= old then
@@ -169,7 +168,8 @@ require("nvchad")
 -- lại bản riêng (danh sách config/tools.lua, chỉ nạp mason khi gọi)
 pcall(vim.api.nvim_del_user_command, "MasonInstallAll")
 
--- toggle_theme của base46 chỉ đổi nvim (+ ghi chadrc): hàm này đổi luôn cả rice. Không bọc thẳng
+-- toggle_theme của base46 chỉ đổi nvim (+ thử thay `theme = "<cũ>"` trong chadrc: không có dòng đó => chadrc giữ
+-- nguyên): hàm này đổi luôn cả rice + state. Không bọc thẳng
 -- require("base46").toggle_theme: load_all_highlights() reload_module("base46") mỗi lần đổi theme => bản bọc mất
 -- sau lần toggle đầu. Gọi base46 qua require mỗi lần để luôn dùng module đang nạp.
 function M.toggle_theme()

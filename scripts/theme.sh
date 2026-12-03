@@ -6,15 +6,15 @@
 #   scripts/theme.sh next | prev     theme kế tiếp / trước đó (theo thứ tự tên)
 #   scripts/theme.sh random          theme ngẫu nhiên (khác theme đang dùng)
 #   scripts/theme.sh list | current  in danh sách / theme đang dùng
-# Gọi từ: sway $mod+Shift+t (picker). Theme có sẵn = tên file trong ghostty/themes/.
-# Không cần link lại file: file theme của mọi theme đã có sẵn trong repo; theme mới của base46 =>
-# scripts/link-dotfiles.sh <tên> (sinh + link file mới).
+# Gọi từ: sway $mod+Shift+t (picker). Theme có sẵn = mọi theme base46 (scripts/themes.lua --list).
+# Theme đang dùng lưu ở ${XDG_STATE_HOME:-~/.local/state}/dotfiles/theme, file màu sinh vào ~/.config/<app>/ (ngoài
+# repo) => đổi theme không tạo git diff.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd -P)"
 
-themes() { find "$repo/ghostty/themes" -type f -printf '%f\n' | sort; }
-current() { sed -n 's|^include ~/\.config/sway/themes/\(.*\)\.conf$|\1|p' "$repo/sway/config"; }
+themes() { nvim -l "$repo/scripts/themes.lua" --list; }
+current() { cat "${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/theme" 2>/dev/null || echo kanagawa; }
 
 notify() { # notify <tiêu đề> [<nội dung>]: thay thông báo cũ của script (không chồng nhiều cái)
 	command -v dunstify >/dev/null && dunstify -a theme -h string:x-dunst-stack-tag:theme -i preferences-desktop-theme "$@" || true

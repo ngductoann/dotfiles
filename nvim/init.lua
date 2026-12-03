@@ -49,8 +49,8 @@ end
 
 -- Theme: base46 của NvChad (plugins/nvchad.lua, cấu hình lua/chadrc.lua), nạp ngay sau mini-icons, trước snacks:
 --   highlight base46 có sẵn trước mọi plugin, icon kind lspkind của NvChad/ui có cho snacks picker (util.kind_icons).
---   <leader>th chọn theme => đổi luôn cho terminal, tmux, sway, waybar… (scripts/themes.lua). Nền trong suốt theo
---   background-opacity của Ghostty: $mod+o trong sway (scripts/opacity.sh).
+--   <leader>th chọn theme => đổi luôn cho terminal, tmux, sway, waybar… (scripts/themes.lua). Theme / nền trong suốt
+--   đang dùng nằm ở state ngoài repo (lua/theme/state.lua): $mod+o trong sway (scripts/opacity.sh).
 
 -- Mỗi file lua/plugins/<tên>.lua cấu hình một plugin hoặc module mini.nvim / snacks.nvim.
 -- Nạp mini.icons, NvChad (theme) và snacks (notifier) trước để các plugin sau dùng được.

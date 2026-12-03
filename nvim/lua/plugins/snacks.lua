@@ -205,7 +205,7 @@ toggle.line_number():map("<leader>ul")
 toggle
 	.option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2, name = "Conceal Level" })
 	:map("<leader>uK")
--- Nền trong suốt của base46 cho phiên này (không ghi chadrc: mặc định đọc từ ghostty/config, $mod+o đổi cả hai)
+-- Nền trong suốt của base46 cho phiên này (không ghi state: mặc định đọc state opacity, $mod+o đổi mọi app)
 toggle({
 	name = "Transparent Background",
 	get = function() return require("nvconfig").base46.transparency == true end,

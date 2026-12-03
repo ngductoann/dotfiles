@@ -1,4 +1,4 @@
-/* Waybar (GTK CSS) · bố cục ở config.jsonc · màu: themes/<tên>.css sinh từ theme base46 bởi scripts/themes.lua
+/* Waybar (GTK CSS) · bố cục ở config.jsonc · màu: theme.css (~/.config/waybar/, ngoài repo) sinh từ theme base46 bởi scripts/themes.lua
    (đổi theme: <leader>th trong nvim / $mod+Shift+t / scripts/theme.sh <tên>). Tên màu = tên base_30 của base46.
    = statusline "default" của NvChad (base46/integrations/statusline/default.lua), separator "block" (góc vuông):
      thanh nền statusline_bg trải hết bề ngang · khối mode St_NormalMode (chữ black đậm trên nord_blue) + khe grey
@@ -7,7 +7,10 @@
      âm lượng = St_Lsp (nord_blue) · ô giờ = St_pos_icon/text (green) ·
      nút cuối = TbThemeToggleBtn (one_bg3) + TbCloseAllBufsBtn (red). Tooltip = NormalFloat (darker_black).
    Mọi khối cao hết thanh (không margin) như ô của statusline nvim; rê chuột lên mục bấm được => sáng hơn một bậc. */
-@import url("themes/kanagawa.css");
+@import url("theme.css");
+/* @bar_bg = nền thanh: @statusline_bg hoặc alpha(@statusline_bg, 0.9) khi trong suốt (= glassy của base46).
+   opacity.css (ngoài repo) do scripts/opacity.sh ghi. */
+@import url("opacity.css");
 
 * {
 	font-family: "Maple Mono NF", "DejaVu Sans Mono", monospace;
@@ -21,9 +24,8 @@
 	background-image: none;
 }
 
-/* scripts/opacity.sh đổi dòng có đánh dấu giữa alpha(@statusline_bg, 0.9) và @statusline_bg (= glassy của base46) */
 window#waybar {
-	background-color: @statusline_bg; /* opacity.sh */
+	background-color: @bar_bg;
 	color: @fg;
 }
 

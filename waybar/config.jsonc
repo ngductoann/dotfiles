@@ -1,6 +1,6 @@
 // Waybar cho sway (sway/config: bar { swaybar_command waybar }) · man 5 waybar
 // = statusline "default" của NvChad trải hết đáy màn hình (cùng chỗ statusline của nvim), góc vuông (separator "block"),
-// màu ở waybar/style.css theo đúng group NvChad (themes/<tên>.css sinh từ base46):
+// màu ở waybar/style.css theo đúng group NvChad (theme.css sinh từ base46, ngoài repo):
 //   [  ]▌ 1 [2] 3 4 5 [ 󰈹 title ]            󰐊 bài hát            ‹ 󰻠 󰕾 40% 󰤨 󰂁 80% [󰅐][09:55] [󰂚]
 //   gọn: chỉ để lại thứ cần liếc thấy, chi tiết ở tooltip / ngăn kéo (group drawer, rê chuột để mở sang trái):
 //   ‹ = tray · 󰻠 = cpu (rê chuột => nhiệt độ + RAM; quá ngưỡng => tự hiện %) · wifi/dây mạng chỉ icon (tên, ip ở
@@ -16,7 +16,7 @@
 	"position": "bottom",
 	"height": 28,
 	"spacing": 0,
-	"reload_style_on_change": true, // scripts/opacity.sh, đổi theme => tự nạp lại CSS
+	"reload_style_on_change": true, // sửa style.css => tự nạp lại (theme.css: sway reload, opacity.css: SIGUSR2)
 
 	"modules-left": ["custom/launcher", "sway/mode", "sway/workspaces", "sway/window"],
 	"modules-center": ["mpris"],

@@ -1,23 +1,14 @@
 -- Cấu hình NvChad/ui + base46 (plugins/nvchad.lua nạp). Mặc định đầy đủ: nvconfig.lua của NvChad/ui.
--- `theme = "…"` bên dưới do theme picker (<leader>th) và scripts/themes.lua ghi lại => giữ đúng một dòng dạng này
--- và đừng ghi tên theme trong ngoặc kép ở chỗ khác của file (picker thay mọi chuỗi "<theme cũ>").
+-- Theme và nền trong suốt đang dùng KHÔNG nằm ở đây mà ở file state ngoài repo (lua/theme/state.lua): theme picker
+-- (<leader>th), nút toggle, scripts/theme.sh, scripts/opacity.sh đổi state => repo không có git diff khi đổi theme.
 ---@type ChadrcConfig
 local M = {}
 
--- Nền trong suốt theo Ghostty: background-opacity < 1 ở ghostty/config (scripts/opacity.sh bật/tắt cả hai)
-local function ghostty_transparent()
-	local f = io.open(vim.fn.expand("~/.config/ghostty/config"))
-	if not f then
-		return false
-	end
-	local opacity = f:read("a"):match("\nbackground%-opacity%s*=%s*([%d.]+)")
-	f:close()
-	return (tonumber(opacity) or 1) < 1
-end
+local state = require("theme.state")
 
 M.base46 = {
-	theme = "kanagawa",
-	transparency = ghostty_transparent(),
+	theme = state.theme(),
+	transparency = state.transparent(),
 	-- Integration ngoài danh sách mặc định của base46 (blink, defaults, devicons, git, lsp, mason,
 	-- statusline, syntax, treesitter, tbline…): plugin đang dùng
 	integrations = { "navic", "neotest", "render-markdown", "semantic_tokens", "snacks", "todo", "trouble" },

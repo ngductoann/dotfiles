@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Một nguồn duy nhất: mọi config nằm trong repo dotfiles, ~/.config (và vài file ở ~) trỏ symlink về đây.
-#   1. Sinh theme mọi app từ theme base46 của nvim (scripts/themes.lua)
-#   2. nvim/ => symlink cả thư mục ~/.config/nvim (vim.pack ghi nvim-pack-lock.json vào đây).
+#   1. nvim/ => symlink cả thư mục ~/.config/nvim (vim.pack ghi nvim-pack-lock.json vào đây).
 #      Mỗi file trong <dir>/ còn lại => ~/.config/<dir>/<cùng đường dẫn> (bin/, applications/ => ~/.local/...).
 #      Thêm file mới không cần sửa script. home_links: file lẻ => ~/<tên> (zsh/zprofile => ~/.zprofile)
-#   3. Có <theme>: đổi theme cho mọi app (áp luôn cho tmux, sway, dunst, Thunar + nvim đang mở)
+#   2. Sinh file màu của theme đang dùng (scripts/themes.lua) + độ đục (scripts/opacity.sh sync) vào ~/.config/<app>/
+#      (file thường, NGOÀI repo; theme / độ đục đang dùng = state ở ~/.local/state/dotfiles/). Có <theme>: đổi theme
+#      cho mọi app (áp luôn cho tmux, sway, dunst, Thunar + nvim đang mở)
 # Dùng: scripts/link-dotfiles.sh [-n] [-s | -p] [<theme>]   (-n: chỉ in, không đổi gì)
 #   -p, --pc      (mặc định) link mọi config: desktop sway + terminal + tmux + nvim + yazi…
 #   -s, --server  chỉ nvim, tmux, yazi (máy không có GUI)
 #   Mode được nhớ ở ~/.local/state/dotfiles/mode => lần sau (vd đổi theme) không cần gõ lại -s/-p.
-#   vd: scripts/link-dotfiles.sh -s kanagawa-wave · theme có sẵn = theme base46 (tên file trong ghostty/themes/)
+#   vd: scripts/link-dotfiles.sh -s kanagawa · theme có sẵn: nvim -l scripts/themes.lua --list
 # File cũ khác nội dung => backup *.bak.<timestamp>; symlink hỏng trỏ vào repo => xoá.
 set -euo pipefail
 
@@ -21,9 +22,8 @@ dry=0
 theme=""
 mode=""
 
-themes() { find "$repo/ghostty/themes" -type f -printf '%f\n' | sort | paste -sd' '; }
 usage() {
-	echo "Dùng: $0 [-n] [-s|--server | -p|--pc] [<theme>]   theme: $(themes)"
+	echo "Dùng: $0 [-n] [-s|--server | -p|--pc] [<theme>]   theme: nvim -l scripts/themes.lua --list"
 	exit "${1:-0}"
 }
 for a in "$@"; do
@@ -36,10 +36,6 @@ for a in "$@"; do
 	*) theme="$a" ;;
 	esac
 done
-if [[ -n "$theme" && ! -f "$repo/ghostty/themes/$theme" ]]; then
-	echo "Không có theme \"$theme\"" >&2
-	usage 1 >&2
-fi
 
 # Không ghi -s/-p => dùng mode lần trước, chưa có thì pc
 [[ -z "$mode" && -f "$mode_file" ]] && mode="$(<"$mode_file")"
@@ -65,7 +61,7 @@ echo "mode: $mode"
 
 run() { ((dry)) || "$@"; }
 
-# nvim cũ / chưa cài: bỏ qua bước sinh, vẫn link file theme đã có trong repo
+# nvim cũ / chưa cài: bỏ qua bước sinh (app dùng màu mặc định tới khi chạy lại)
 gen() { # gen [<theme>]
 	if ! nvim -l "$repo/scripts/themes.lua" "$@"; then
 		echo "! không chạy được scripts/themes.lua (cần nvim >= 0.11)" >&2
@@ -95,10 +91,7 @@ if ((! dry)); then
 	echo "$mode" >"$mode_file"
 fi
 
-# 1. Sinh theme trước khi link: theme base46 mới => file theme mới cũng được link luôn
-((dry)) || gen || true
-
-# 2. Link
+# 1. Link
 for d in "${dir_links[@]}"; do
 	dst="$cfg/$d"
 	if [[ -L "$dst" && "$(readlink -f "$dst")" == "$repo/$d" ]]; then
@@ -113,12 +106,14 @@ for d in "${dir_links[@]}"; do
 	echo "→ $dst -> $repo/$d"
 done
 
+# swaylock/, fzf/, btop/ chỉ có file sinh (ngoài repo) => thư mục repo có thể không còn, vẫn dọn symlink cũ ở đích
 for d in $(printf '%s\n' "${!dirs[@]}" | sort); do
-	[[ -d "$repo/$d" ]] || continue
 	dst="${dirs[$d]}"
-	while IFS= read -r -d '' src; do
-		link "$src" "$dst/${src#"$repo/$d/"}"
-	done < <(find "$repo/$d" -type f ! -name '*.sw?' ! -name '*~' -print0 | sort -z) # bỏ file swap/backup của vim
+	if [[ -d "$repo/$d" ]]; then
+		while IFS= read -r -d '' src; do
+			link "$src" "$dst/${src#"$repo/$d/"}"
+		done < <(find "$repo/$d" -type f ! -name '*.sw?' ! -name '*~' -print0 | sort -z) # bỏ file swap/backup của vim
+	fi
 
 	# File đã bỏ khỏi repo => symlink cũ thành hỏng, dọn đi
 	[[ -d "$dst" ]] || continue
@@ -126,6 +121,7 @@ for d in $(printf '%s\n' "${!dirs[@]}" | sort); do
 		if [[ "$(readlink "$l")" == "$repo/"* ]]; then
 			run rm "$l"
 			echo "✗ $l (hỏng)"
+			((dry)) || rmdir --ignore-fail-on-non-empty "$(dirname "$l")" # vd themes/ cũ chỉ chứa symlink
 		fi
 	done < <(find "$dst" -xtype l -print0)
 done
@@ -144,9 +140,14 @@ if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
 	git clone --depth 1 https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 fi
 
-# 3. Đổi theme (themes.lua tự nạp lại tmux + nvim đang mở), không thì chỉ nạp lại tmux
+# 2. File màu + độ đục (ngoài repo). Có <theme>: đổi theme (themes.lua tự nạp lại tmux + nvim đang mở), không thì
+# sinh lại theme đang dùng rồi nạp lại tmux
+"$repo/scripts/opacity.sh" sync
 if [[ -n "$theme" ]]; then
 	gen "$theme"
-elif [[ -n "${TMUX:-}" ]]; then
-	tmux source-file "$cfg/tmux/tmux.conf" && echo "tmux reloaded"
+else
+	gen || true
+	if [[ -n "${TMUX:-}" ]]; then
+		tmux source-file "$cfg/tmux/tmux.conf" && echo "tmux reloaded"
+	fi
 fi
