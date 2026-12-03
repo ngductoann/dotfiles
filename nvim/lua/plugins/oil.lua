@@ -1,9 +1,6 @@
 -- oil.nvim: file explorer, sửa thư mục như một buffer (đổi tên / tạo / xoá / chuyển file bằng cách sửa dòng rồi :w).
 -- Mở thư mục (nvim ., :e dir) => oil (default_file_explorer, netrw tắt ở init.lua).
---   -          mở oil float ở thư mục file đang mở (con trỏ trên file đó)
---   <leader>e  oil float ở root (LSP root > .git > cwd)
--- Float luôn mở kèm preview bên phải (tự cập nhật khi di con trỏ, <C-p> tắt / bật lại).
---   <leader>E  oil ở cửa sổ hiện tại (không float), thư mục file đang mở
+--   - mở oil float ở thư mục file đang mở (con trỏ trên file đó)
 -- Trong oil: g? xem mọi phím. <CR> mở, - lên thư mục cha, _ về cwd, g. file ẩn, gd bật cột chi tiết, <C-p> preview,
 -- <C-v>/<C-x> mở split, q / <Esc> đóng.
 --   <C-h> / <C-l>  (trong float) lên thư mục cha / vào thư mục, mở file. Oil ở cửa sổ thường: chuyển split như cũ
@@ -238,7 +235,5 @@ vim.api.nvim_create_autocmd({ "BufEnter", "BufNewFile" }, {
 
 local map = vim.keymap.set
 map("n", "-", function() oil().open_float(nil, { preview = {} }) end, { desc = "Oil (file dir)" })
-map("n", "<leader>e", function() oil().open_float(util.root(), { preview = {} }) end, { desc = "Explorer (root)" })
-map("n", "<leader>E", function() oil().open() end, { desc = "Explorer (file dir, window)" })
 
 return M

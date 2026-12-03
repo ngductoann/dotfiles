@@ -1,15 +1,29 @@
 -- Neovim config: nhẹ, đơn giản, tập trung coding (Ghostty + tmux)
 --
--- API experimental / nightly đang dùng (dễ vỡ nhất khi update nvim nightly => dò ở đây trước):
---   vim._core.ui2.enable           config/options.lua   (module nội bộ, đã pcall)
---   TextPutPost, vim.hl.hl_op      config/autocmds.lua  (0.13+, có nhánh fallback)
---   vim.lsp.codelens.enable        config/lsp.lua         (mặc định tắt)
---   vim.lsp.inline_completion      plugins/copilot.lua, plugins/blink.lua
---   vim.lsp.linked_editing_range   config/lsp.lua
---   vim.pack (*)                   mọi plugins/*.lua    (0.12+)
--- Kiểm tra nhanh sau khi update: scripts/check.sh
--- queries/{ecma,typescript}/injections.scm: bỏ pattern của các parser chưa cài để giảm thời gian compile.
-vim.g.user_start_ns = vim.uv.hrtime() -- footer nvdash (lua/chadrc.lua)
+-- Bố cục:
+--   init.lua                 thứ tự nạp: config/* rồi danh sách plugins bên dưới
+--   lua/config/              native + module tự viết (không cài plugin): options, keymaps, autocmds, diagnostic, lsp,
+--                            winbar, nvdash, picker layout (pick), lazy-loader (lazy), helper dùng chung (util)…
+--   lua/plugins/<tên>.lua    mỗi file một plugin: vim.pack.add (hoặc config.lazy.add) + setup + phím của nó
+--   lua/chadrc.lua           cấu hình NvChad/ui + base46 · lua/theme/: màu (nguồn chung cho cả rice)
+--   after/lsp/<tên>.lua      override cấu hình server của nvim-lspconfig · lua/overseer/: template task tự viết
+--   queries/                 bản rút gọn injections ecma/typescript (bỏ pattern của parser chưa cài, mở file nhanh hơn)
+--
+-- Dễ vỡ khi update (nvim nightly / vim.pack.update) => dò ở đây trước, rồi chạy scripts/check.sh.
+--   API nightly / nội bộ của nvim:
+--     vim._core.ui2 (+ vá check_targets)        config/options.lua    (đã pcall)
+--     TextPutPost, vim.hl.hl_op                 config/autocmds.lua   (0.13+, có nhánh fallback)
+--     vim.lsp.inline_completion                 plugins/copilot.lua, plugins/blink.lua
+--     vim.lsp.linked_editing_range, codelens    config/lsp.lua
+--     vim.pack (*)                              mọi plugins/*.lua     (0.12+)
+--   Vá vào nội bộ plugin (upstream đổi tên / xoá là hỏng):
+--     snacks.statuscolumn._get                  plugins/snacks.lua
+--     project_nvim.project.is_file              plugins/project.lua   (plugin đã ngừng cập nhật)
+--     TbToggle_theme, nvchad.themes.state, volt.highlights, :MasonInstallAll    plugins/nvchad.lua
+--     vim.api.nvim_get_keymap (thay tạm lúc setup)   plugins/mini-surround.lua
+--     vim.lsp.buf.hover (bọc thêm tiêu đề)      config/ui.lua
+--     vim.uri_from_bufnr / uri_to_fname (shim)  plugins/lazydev.lua   (xoá khi lazydev dùng vim.uri.*)
+vim.g.user_start_ns = vim.uv.hrtime() -- footer nvdash (lua/config/nvdash.lua)
 vim.loader.enable() -- cache bytecode Lua, giảm thời gian require
 
 vim.g.mapleader = " "
@@ -47,15 +61,11 @@ if vim.fn.has("nvim-0.12") == 0 then
 	return
 end
 
--- Theme: base46 của NvChad (plugins/nvchad.lua, cấu hình lua/chadrc.lua), nạp ngay sau mini-icons, trước snacks:
---   highlight base46 có sẵn trước mọi plugin, icon kind lspkind của NvChad/ui có cho snacks picker (util.kind_icons).
---   <leader>th chọn theme => đổi luôn cho terminal, tmux, sway, waybar… (scripts/themes.lua). Theme / nền trong suốt
---   đang dùng nằm ở state ngoài repo (lua/theme/state.lua): $mod+o trong sway (scripts/opacity.sh).
-
--- Mỗi file lua/plugins/<tên>.lua cấu hình một plugin hoặc module mini.nvim / snacks.nvim.
--- Nạp mini.icons, NvChad (theme) và snacks (notifier) trước để các plugin sau dùng được.
--- Thêm plugin mới: tạo file rồi thêm tên vào đây.
+-- Thêm plugin: tạo lua/plugins/<tên>.lua rồi thêm tên vào một trong hai danh sách dưới (thứ tự = thứ tự nạp).
 -- Lazy-load (event / ft / cmd / keys): require("config.lazy").add(...) thay cho vim.pack.add (xem config/lazy.lua).
+-- Ba file đầu phải đi trước: mini-icons (mock devicons cho NvChad) → nvchad (highlight base46 có trước mọi plugin,
+-- icon lspkind cho picker) → snacks (Snacks.toggle / notify mà các file sau gọi ngay lúc nạp).
+-- Theme / nền trong suốt đang dùng = state ngoài repo (lua/theme/state.lua); <leader>th đổi theme cho cả rice.
 local plugins = {
 	-- UI: icon, theme + statusline + tabufline + nvdash (NvChad/ui), notify / indent / picker (snacks.nvim), which-key thu gọn (mini.clue), oil (file explorer, sửa thư mục như buffer),
 	-- menu chuột phải + chọn màu (nvzone/menu, minty: volt của NvChad)

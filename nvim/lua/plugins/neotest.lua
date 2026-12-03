@@ -45,7 +45,7 @@ end
 
 local map = vim.keymap.set
 map("n", "<leader>tt", run(), { desc = "Run nearest test" })
-map("n", "<leader>tf", run(function() return vim.fn.expand("%:p") end), { desc = "Run file" })
+map("n", "<leader>tf", run(function() return vim.fn.expand("%:p") end), { desc = "Run test file" })
 map("n", "<leader>ta", run(function() return vim.uv.cwd() end), { desc = "Run all (cwd)" })
 map("n", "<leader>tl", function() neotest().run.run_last() end, { desc = "Run last" })
 map("n", "<leader>td", function()

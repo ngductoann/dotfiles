@@ -4,7 +4,7 @@
 --   khác:     <icon> tên file ●                       <E> 2 <W> 1   (chữ mờ; mép phải = diagnostic của split đó,
 --                                                                   vì statusline toàn cục chỉ nói về cửa sổ focus)
 -- Tên file: basename, thêm thư mục cha khi 2 split trong tab trùng tên (thư mục cha rút gọn kiểu pathshorten,
--- giữ đủ chỗ cần để không trùng: src/f/a.lua · spec/f/a.lua); ● (util.ICONS.modified) khi đã sửa. Split hẹp: tên dài cắt đầu thành …/x.lua.
+-- giữ đủ chỗ cần để không trùng: src/f/a.lua · spec/f/a.lua); ● khi đã sửa. Split hẹp: tên dài cắt đầu thành …/x.lua.
 -- Split focus: sau tên là breadcrumb symbol (nvim-navic, plugins/navic.lua):  › <icon> symbol › <icon> symbol
 --   (symbol trong cùng sáng đậm); hẹp thì %< cắt phần breadcrumb. Xem toàn bộ symbol: picker <leader>ss.
 -- Màu WinBar* ở lua/theme/highlights.lua (split khác: namespace user_inactive).
@@ -16,7 +16,7 @@ local util = require("config.util")
 local M = {}
 -- render() luôn mở đầu bằng %#..#: kết quả %{} bị bỏ khoảng trắng ở đầu
 local WINBAR = "%{%v:lua.require'config.winbar'.render()%}"
-local ICONS = util.ICONS
+local MODIFIED = "\u{f111}" -- nf-fa-circle (●)
 local escape, is_file_buffer = util.stl_escape, util.is_file_buffer
 local strwidth = vim.fn.strdisplaywidth
 
@@ -26,7 +26,6 @@ local function diagnostics()
 	return text ~= "" and "%=" .. text .. " " or ""
 end
 
--- Giữ phần cuối (tên file), cắt đầu: "lua/config/winbar.lua" => "…fig/winbar.lua"
 -- navic nạp cùng LSP (file_plugins trong init.lua) => chưa có thì chỉ tên file
 local CRUMB_SEP = "%#WinBarCrumbSep# › "
 local function breadcrumbs()
@@ -42,6 +41,7 @@ local function breadcrumbs()
 	return table.concat(out)
 end
 
+-- Giữ phần cuối (tên file), cắt đầu: "lua/config/winbar.lua" => "…fig/winbar.lua"
 local function truncate(s, max)
 	if strwidth(s) <= max then
 		return s
@@ -67,10 +67,10 @@ function M.render()
 	-- Trong %{}, cửa sổ hiện tại tạm là cửa sổ đang vẽ; g:actual_curwin là cửa sổ focus thật.
 	if api.nvim_get_current_win() ~= tonumber(vim.g.actual_curwin) then
 		-- Split khác (nền quanh = bg_inactive ở namespace riêng)
-		local modified = vim.bo.modified and " %#WinBarModified#" .. ICONS.modified .. "%#WinBarNC#" or ""
+		local modified = vim.bo.modified and " %#WinBarModified#" .. MODIFIED .. "%#WinBarNC#" or ""
 		return "%#WinBarNC# " .. icon .. name .. modified .. diagnostics()
 	end
-	local modified = vim.bo.modified and " %#WinBarModified#" .. ICONS.modified or ""
+	local modified = vim.bo.modified and " %#WinBarModified#" .. MODIFIED or ""
 	return "%#WinBarFile# " .. icon .. name .. modified .. "%#WinBar#%<" .. breadcrumbs() .. "%#WinBar# "
 end
 

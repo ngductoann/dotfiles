@@ -1,5 +1,5 @@
 -- Project gần đây (lịch sử của project.nvim, plugins/project.lua) + mở project: cd rồi load session nếu có,
--- không thì mở picker file. Dùng chung cho nvdash (lua/chadrc.lua) và <leader>fp.
+-- không thì mở picker file. Dùng chung cho nvdash (lua/config/nvdash.lua) và <leader>fp.
 -- Không require plugin: nvdash vẽ lúc khởi động, đọc thẳng file lịch sử (đồng bộ, vài trăm byte).
 local M = {}
 

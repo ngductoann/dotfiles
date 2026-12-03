@@ -71,27 +71,6 @@ function M.editor_rows()
 	return tabline and 1 or 0, o.lines - o.cmdheight - (o.laststatus > 0 and 1 or 0)
 end
 
--- Glyph UI dùng chung (statusline, winbar...). Nerd Font: codicons (nf-cod-*), md (nf-md-*).
-M.ICONS = {
-	vim = "\u{e62b}", -- nf-custom-vim
-	branch = "\u{e725}", -- nf-dev-git_branch
-	added = "\u{eadc}", -- nf-cod-diff_added
-	changed = "\u{eade}", -- nf-cod-diff_modified
-	removed = "\u{eadf}", -- nf-cod-diff_removed
-	modified = "\u{f111}", -- nf-fa-circle (●, đã sửa)
-	readonly = "\u{ea75}", -- nf-cod-lock
-	lsp = "\u{eaf8}", -- nf-cod-gear
-	loading = "\u{f0450}", -- nf-md-refresh
-	search = "\u{ea6d}", -- nf-cod-search
-	record = "\u{f044a}", -- nf-md-record
-	position = "\u{e0a1}", -- nf-pl-line_number
-	help = "\u{f0625}", -- nf-md-help_circle_outline
-	quickfix = "\u{eb17}", -- nf-cod-list_unordered
-	loclist = "\u{eb84}", -- nf-cod-list_flat
-	pick = "\u{ea6d}", -- nf-cod-search
-	terminal = "\u{ea85}", -- nf-cod-terminal
-}
-
 -- Màu tên file theo loại, cùng ý với yazi / dircolors (scripts/themes.lua): ảnh yellow, audio/video purple, nén red,
 -- tài liệu (pdf…) cyan. Group UserFile* ở lua/theme/highlights.lua. Dùng ở oil. Không khớp => nil.
 local file_kinds
@@ -113,34 +92,18 @@ function M.file_kind_hl(name)
 	return ext and file_kinds[ext:lower()]
 end
 
--- Hai đầu "viên" (khối đặc █ => mép vuông) cho kiểu góc vuông chung với tmux/waybar/yazi:
---   left = đầu trái (khối nằm bên phải glyph) · right = đầu phải (khối nằm bên trái glyph). Glyph tô màu = nền khối,
---   nền glyph = nền bên ngoài.
-M.ROUND = { left = "\u{2588}", right = "\u{2588}" }
-
 -- Ô màu đặt trước mã màu: hex và LSP documentColor (colorify, lua/chadrc.lua)
 M.COLOR_SWATCH = "\u{f14fb} "
 
--- Tiêu đề float trên viền: viên thuốc ( tên ). chunks: chuỗi hoặc list chunk {text, hl} (nền khối = nền của hl);
--- cap = group của 2 đầu tròn (fg = nền khối, bg = nền float). Mặc định FloatTitle / FloatTitleCap (FloatTitle của
--- base46: chữ white trên nền grey).
-function M.title(chunks, cap)
+-- Tiêu đề float trên viền: chip góc vuông "  tên  " (đệm 2 ô cùng nền chip, như separator "block" của NvChad).
+-- chunks: chuỗi (group FloatTitle của base46: chữ white trên nền grey) hoặc list chunk {text, hl}.
+function M.title(chunks)
 	if type(chunks) == "string" then
 		chunks = { { chunks, "FloatTitle" } }
 	end
-	cap = cap or "FloatTitleCap"
-	local out = { { M.ROUND.left, cap } }
-	for i, ch in ipairs(chunks) do
-		local text = ch[1]
-		if i == 1 then
-			text = " " .. text
-		end
-		if i == #chunks then
-			text = text .. " "
-		end
-		out[#out + 1] = { text, ch[2] }
-	end
-	out[#out + 1] = { M.ROUND.right, cap }
+	local out = vim.deepcopy(chunks)
+	out[1][1] = "  " .. out[1][1]
+	out[#out][1] = out[#out][1] .. "  "
 	return out
 end
 

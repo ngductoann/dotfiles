@@ -6,22 +6,18 @@ local M = {}
 local theme = require("theme")
 local blend = theme.blend
 
--- fg / bg (hex) của group base46 đang đặt (đi theo link; reverse => đảo fg/bg như Neovim vẽ)
-local function attr(name, key)
+-- Màu chữ (hex) của group base46 đang đặt (đi theo link; reverse => lấy bg như Neovim vẽ)
+local function foreground(name)
 	local hl = vim.api.nvim_get_hl(0, { name = name, link = false, create = false })
-	if hl.reverse then
-		key = key == "fg" and "bg" or "fg"
-	end
-	return hl[key] and ("#%06x"):format(hl[key]) or nil
+	local v = hl.reverse and hl.bg or hl.fg
+	return v and ("#%06x"):format(v) or nil
 end
-local function foreground(name) return attr(name, "fg") end
-local function background(name) return attr(name, "bg") end
 
 -- Chữ mờ (dim, faint, màu pha về nền) vẫn phải đọc được: mọi group có fg đạt tối thiểu MIN_CONTRAST với nền của nó
 -- (group không nền: cả nền editor lẫn nền float), thiếu thì kéo dần về phía chữ/nền tương phản hơn.
--- Bỏ qua nét trang trí cố ý hoà vào nền: cạnh chéo powerline (*Cap), vạch ngăn (*Sep*).
+-- Bỏ qua nét trang trí cố ý hoà vào nền: vạch ngăn (*Sep*).
 local MIN_CONTRAST = 3
-local function decorative(name) return name:find("Cap$") or name:find("Sep") end
+local function decorative(name) return name:find("Sep") end
 local function lift(g, c)
 	for name, spec in pairs(g) do
 		local fg = type(spec) == "table" and spec.fg
@@ -47,8 +43,6 @@ local function custom(c)
 	end
 	g.DiagnosticFloatSource = { fg = c.fg_muted }
 	g.DiagnosticFloatTitle = "FloatTitle"
-	-- Hai đầu khối quanh tiêu đề float (util.title): màu = nền FloatTitle của base46 (chữ white nền grey) trên nền float
-	g.FloatTitleCap = { fg = background("FloatTitle") or float_bg, bg = float_bg }
 
 	-- Thông báo snacks.notifier (style "toast" ở plugins/snacks.lua): khối nền float, vạch trái màu mức (viền
 	-- NotifyBorder*: chỉ cạnh trái có glyph, còn lại là đệm cùng nền), tiêu đề = chip màu mức. Màu mức như
@@ -56,7 +50,6 @@ local function custom(c)
 	for name, color in pairs({ Error = c.red, Warn = c.orange, Info = c.green, Debug = c.grey, Trace = c.purple }) do
 		g["NotifyBorder" .. name] = { fg = color, bg = float_bg }
 		g["NotifyChip" .. name] = chip(color)
-		g["NotifyChip" .. name .. "Cap"] = { fg = color, bg = float_bg }
 	end
 
 	-- Số dòng hiện tại và con trỏ cùng màu khối mode của statusline (config/autocmds.lua đổi link CursorLineNr theo mode,
@@ -74,7 +67,7 @@ local function custom(c)
 	end
 	g.CursorLineNr = "CursorLineNrNormal"
 
-	-- Màn hình khởi động nvdash (M.nvdash ở lua/chadrc.lua): logo khối █ gradient blue → purple trên nền bóng mờ,
+	-- Màn hình khởi động nvdash (lua/config/nvdash.lua): logo khối █ gradient blue → purple trên nền bóng mờ,
 	-- nút = icon màu + nhãn + phím là chip màu (như tiêu đề picker NvChad), vạch ngăn / dấu · mờ (decorative: *Sep)
 	for i = 1, 6 do
 		g["NvDashLogo" .. i] = { fg = blend(c.purple, c.blue, (i - 1) / 5), bold = true }

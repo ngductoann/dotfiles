@@ -162,7 +162,7 @@ do
 end
 
 -- ─── Tiêu đề float LSP ───────────────────────────────────────────────────────
--- Cùng kiểu tiêu đề khối chéo "Diagnostics" (config/diagnostic.lua, util.title), như pane title tmux. K mặc định gọi
+-- Cùng kiểu tiêu đề chip như float "Diagnostics" (config/diagnostic.lua, util.title). K mặc định gọi
 -- vim.lsp.buf.hover() lúc bấm => bọc hàm là đủ, không cần map lại. Gọi kèm title riêng vẫn được.
 -- Signature: blink.cmp tự vẽ (plugins/blink.lua) => không bọc signature_help.
 -- Bọc ở LspAttach đầu tiên: chạm vim.lsp.buf lúc khởi động sẽ nạp cả vim.lsp (~1.5ms) dù chưa mở file.

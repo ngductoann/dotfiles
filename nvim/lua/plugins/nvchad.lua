@@ -1,7 +1,7 @@
 -- NvChad/ui + base46: theme (base46), statusline, tabufline (buffer line), nvdash, theme picker, colorify.
 -- Cấu hình ở lua/chadrc.lua; màu dùng chung với rice + group riêng của config ở lua/theme/.
 --   <leader>th  theme picker (đổi theme cho nvim và mọi app: scripts/themes.lua)
---   ]b / [b  buffer kế / trước theo thứ tự tabufline · <leader>x đóng buffer · <leader>? cheatsheet
+--   ]b / [b  buffer kế / trước theo thứ tự tabufline · <leader>? cheatsheet (đóng buffer: <leader>bd, config/keymaps.lua)
 --   nút toggle (cạnh 󰅖) trên tabufline: đổi bản tối ↔ sáng của theme (gruvbox ↔ gruvbox_light…), cả rice
 -- Menu chuột phải / <leader>m + minty (chọn màu): plugins/menu.lua (volt, cùng bộ với theme picker)
 -- Phải nạp trước plugin khác kể cả snacks (thay colorscheme, icon lspkind cho picker) và sau mini-icons (mock
@@ -204,7 +204,6 @@ map("n", "<leader>th", function() require("nvchad.themes").open() end, { desc = 
 -- Không map <Tab>: trùng <C-i> (nhảy tới trong jumplist) ở terminal không phân biệt hai phím
 map("n", "]b", function() require("nvchad.tabufline").next() end, { desc = "Next buffer" })
 map("n", "[b", function() require("nvchad.tabufline").prev() end, { desc = "Previous buffer" })
-map("n", "<leader>x", function() require("nvchad.tabufline").close_buffer() end, { desc = "Close buffer" })
 map("n", "<leader>?", "<cmd>NvCheatsheet<cr>", { desc = "Cheatsheet" })
 
 -- au.lua của NvChad/ui hiện thông báo "blink integration" một lần (thư mục đánh dấu nvnotify1): bỏ qua

@@ -153,7 +153,7 @@ local source_layout = {
 	spelling = function() return M.cursor(9) end,
 }
 
--- Nhảy LSP (gd, grr, gri, gy) ở cửa sổ hiện tại như vim.lsp.buf.*, không chuyển sang split đang hiện file đích
+-- Nhảy LSP (gd, gr, gI, gy) ở cửa sổ hiện tại như vim.lsp.buf.*, không chuyển sang split đang hiện file đích
 local lsp_jump = { jump = { reuse_win = false } }
 
 local sources = {

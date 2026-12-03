@@ -21,7 +21,7 @@
 --   debug      dd(...) in giá trị ra notifier kèm vị trí gọi, bt() in backtrace (debug config Lua)
 -- Màu: Snacks* của base46 (lua/chadrc.lua): picker theo ui.telescope.style (integration "snacks"), indent theo
 -- hl_add (màu blankline của NvChad); thiếu thì link mặc định của snacks. Nạp sau NvChad (init.lua) => base46 đã đặt màu.
--- Màn hình khởi động = nvdash (NvChad/ui, lua/chadrc.lua). Icon: mini.icons (nạp trước, plugins/mini-icons.lua).
+-- Màn hình khởi động = nvdash (NvChad/ui, lua/config/nvdash.lua). Icon: mini.icons (nạp trước, plugins/mini-icons.lua).
 vim.pack.add({ "https://github.com/folke/snacks.nvim" })
 
 local util = require("config.util")
@@ -55,7 +55,7 @@ local BAR = "▎"
 local function toast(buf, notif, ctx)
 	local lvl = notif.level:sub(1, 1):upper() .. notif.level:sub(2)
 	local label = vim.trim(notif.icon .. " " .. (notif.title or ""))
-	ctx.opts.title = util.title({ { label, "NotifyChip" .. lvl } }, "NotifyChip" .. lvl .. "Cap")
+	ctx.opts.title = util.title({ { label, "NotifyChip" .. lvl } })
 	ctx.opts.title_pos = "left"
 	-- topleft, top, topright, right, botright, bottom, botleft, left
 	ctx.opts.border = { BAR, " ", " ", " ", " ", " ", BAR, BAR }
@@ -145,7 +145,7 @@ require("snacks").setup({
 		},
 		-- Khối đặc như mọi float (mặc định winblend 5: chữ bên dưới lộ qua)
 		notification = { wo = { winblend = 0 } },
-		-- Tiêu đề viên thuốc bên trái như hover / diagnostic float (util.title)
+		-- Tiêu đề chip bên trái như hover / diagnostic float (util.title)
 		-- Nền float như mọi float (gốc: SnacksNotifierHistory, theme không đặt => nền editor)
 		notification_history = {
 			title = util.title("Notifications"),

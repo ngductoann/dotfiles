@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Smoke test config: mở nvim headless (kèm 1 file lua để kích FileType/LSP/treesitter),
-# kiểm tra Blink với chuỗi gõ đầu tiên và báo lỗi từ :messages hoặc notify.
+# kiểm tra Blink với chuỗi gõ đầu tiên, phím <leader> che nhau (tiền tố) và báo lỗi từ :messages hoặc notify.
 # Dùng tool Mason đã cài sẵn (mason không tự cài, :MasonInstallAll), bỏ qua tự cài parser để smoke test không chờ mạng.
 # Thêm: stylua, shellcheck, shfmt (nếu có), cú pháp shell script, sway -C.
 # Dùng: scripts/check.sh   (exit 1 nếu có lỗi) — nên chạy sau khi sửa config / update nvim.
@@ -35,6 +35,23 @@ vim.defer_fn(function()
 	if not vim.tbl_contains(items, function(item) return item.label == word end, { predicate = true }) then
 		io.stderr:write("Blink không gợi ý từ trong buffer ở lượt gõ đầu tiên\n")
 		failed = true
+	end
+	-- Phím <leader> vừa là mapping vừa là tiền tố của mapping khác (vd <leader>x và <leader>xx): mini.clue phải chờ
+	-- thêm phím => mapping ngắn gần như không bấm được. Bỏ qua trigger của mini.clue ("Query keys after ...").
+	local leader, lhs = vim.fn.keytrans(vim.g.mapleader or "\\"), {}
+	for _, m in ipairs(vim.api.nvim_get_keymap("n")) do
+		local l = vim.fn.keytrans(m.lhsraw or m.lhs)
+		if vim.startswith(l, leader) and #l > #leader and not (m.desc or ""):find("^Query keys") then
+			lhs[#lhs + 1] = l
+		end
+	end
+	for _, a in ipairs(lhs) do
+		for _, b in ipairs(lhs) do
+			if a ~= b and vim.startswith(b, a) then
+				io.stderr:write(("Phím %s là tiền tố của %s\n"):format(a, b))
+				failed = true
+			end
+		end
 	end
 	for line in messages:gmatch("[^\n]+") do
 		if line:find("Lỗi load", 1, true) or line:find("^E%d+:") or line:find("Error detected", 1, true) then

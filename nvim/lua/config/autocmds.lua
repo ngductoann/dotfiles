@@ -168,7 +168,7 @@ au("QuickFixCmdPost", { pattern = "l*", nested = true, command = "lwindow" })
 
 -- Đóng nhanh các buffer phụ bằng q
 au("FileType", {
-	pattern = { "help", "qf", "checkhealth", "man", "lspinfo", "nvim-pack" },
+	pattern = { "help", "qf", "checkhealth", "man", "nvim-pack" },
 	callback = function(ev)
 		vim.bo[ev.buf].buflisted = false
 		vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = ev.buf, silent = true })

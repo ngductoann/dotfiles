@@ -148,4 +148,4 @@ Snacks.toggle({
 	set = function(state) vim.lsp.codelens.enable(state) end,
 }):map("<leader>uc")
 
--- Inlay hint: mặc định tắt (gopls/vtsls hiện rất nhiều), <leader>uh bật/tắt global (config/keymaps.lua)
+-- Inlay hint: mặc định tắt (gopls/vtsls hiện rất nhiều), <leader>uh bật/tắt global (plugins/snacks.lua)

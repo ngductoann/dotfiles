@@ -85,7 +85,7 @@ M.default = {
 	item("\u{f021e}  Find files", "<leader>ff"),
 	item("\u{f022d}  Grep", "<leader>/"),
 	item("\u{f04e9}  Buffers", "<leader>,"),
-	item("\u{f0645}  Explorer", "<leader>e"),
+	item("\u{f0645}  Explorer", "-"),
 	SEP,
 	{ name = "\u{f018f}  Copy buffer", cmd = "%y+" },
 	{ name = "\u{f0486}  Select all", cmd = "normal! ggVG" },
